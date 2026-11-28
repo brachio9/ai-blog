@@ -1,0 +1,45 @@
+---
+title: AI 에이전트의 메모리 시스템을 최적화하는 자동화 프레임워크 HoMe
+category: papers
+axis: agent
+format: explainer
+summary: AI 에이전트의 메모리 관리 구조를 효율적으로 개선하기 위한 평가 기반 프레임워크 HoMe가 제안되었다. 이 프레임워크는 반복적인 평가와 실행 추적을 통해 메모리 시스템의 구조적 개선을 자동화한다.
+publishedAt: 2026-11-28T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.34624
+  title: 'HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants'
+  author: Yifei Xu
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 17882
+  image: https://arxiv.org/html/2611.34624v1/sturcture3.png
+paper:
+  arxivId: '2611.34624'
+  authors:
+  - Yifei Xu
+  - Li Yu
+  - Zhaoyang Liu
+  - Ce Wang
+  - Sen Huang
+  - Yanyan Shen
+  - Yun Lin
+  - Linpeng Huang
+  - Hong Mei
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+AI 에이전트가 장기적인 대화를 유지하기 위해서는 메모리 구축, 유지, 검색 및 답변 생성을 관리하는 일종의 '하네스(harness)'가 필요하다. 하지만 현재까지 이 하네스를 최적화하는 과정은 주로 수동으로 이루어지며, 단순히 코드를 수정하는 것만으로는 시스템의 구조적 개선을 보장하기 어렵다는 한계가 있다.
+
+연구진은 이러한 문제를 해결하기 위해 평가 기반의 프레임워크인 HoMe를 도입했다. HoMe는 이전의 하네스에서 파생된 후보군을 반복적으로 평가하며, 세션 수준의 메모리 버전 관리와 실행 추적을 결합하여 오류의 원인을 특정한다. 이를 통해 시스템의 어느 부분에서 문제가 발생하는지 정확히 파악하고 개선할 수 있다.
+
+HoMe는 효율적인 탐색을 위해 후보군 게이팅과 스모크 테스트를 활용하며, 적응형 샘플링과 기존에 구축된 메모리의 재사용을 통해 평가 비용을 절감한다. 이러한 방식은 에이전트가 더 나은 구조를 빠르게 탐색할 수 있도록 돕는다.
+
+저자들의 주장에 따르면, 오픈소스 메모리 시스템인 ReMe를 활용해 HoMe를 검증한 결과 기존의 강력한 하네스보다 성능이 우수한 하네스를 발견했다. 특히 이 과정에서 쿼리 시 소비되는 토큰 수를 크게 줄이면서도 전체 작업 성능을 향상시켰다고 주장한다.
+
+---
+
+원문: [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](https://arxiv.org/abs/2611.34624)

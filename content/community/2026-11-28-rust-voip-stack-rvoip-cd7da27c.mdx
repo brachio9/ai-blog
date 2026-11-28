@@ -1,0 +1,31 @@
+---
+title: Rust로 구축한 통합 VoIP 스택 rvoip 소개
+category: community
+axis: voice
+format: explainer
+summary: rvoip는 별도의 서버 없이 시그널링부터 미디어 처리까지 포함하는 Rust 기반 VoIP 라이브러리다. SIP, WebRTC, QUIC 등 다양한 프로토콜을 통합 관리하며 소프트폰부터 PBX까지 폭넓은 애플리케이션 구현을 지원한다.
+publishedAt: 2026-11-28T22:00:02+0900
+draft: false
+source:
+  url: https://news.hada.io/topic?id=37954&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+  title: 'Rvoip: Rust로 구현한 VoIP 스택'
+  author: neo
+  publishedAt: 2026-11-27T19:33:01+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+rvoip는 별도의 SIP 서버나 미디어 서버를 구축할 필요 없이 통신 애플리케이션을 개발할 수 있도록 돕는 Rust 라이브러리다. 이 라이브러리는 시그널링, 미디어 처리, 코덱, NAT 통과 및 보안 기능을 모두 포함하고 있다.
+
+이 프로젝트는 공통 대화 모델과 오케스트레이터를 통해 SIP, WebRTC, QUIC, WebTransport, WebSocket 등의 연결을 통합적으로 다룬다. 이를 통해 서로 다른 전송 방식을 사용하는 통화 시스템이나 음성 AI 에이전트를 연결하는 것이 가능하다.
+
+사용자는 rvoip-sip를 통해 전화 기능을 시작할 수 있으며, 소프트폰, IVR, PBX, 등록 서버, 프록시, B2BUA 등 다양한 형태의 통신 인프라를 구성할 수 있는 API를 제공받는다.
+
+개발자는 0.5.0 버전의 성능 측정 결과에서 16 vCPU AWS 인스턴스의 단일 프로세스가 TLS 시그널링을 초당 8,340건 처리할 수 있다고 주장했다.
+
+---
+
+원문: [Rvoip: Rust로 구현한 VoIP 스택](https://news.hada.io/topic?id=37954&utm_source=geeknews&utm_medium=rss&utm_campaign=news)

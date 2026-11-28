@@ -1,0 +1,37 @@
+---
+title: 생성형 요약 없이도 정확한 장기 기억을 유지하는 MGMem 프레임워크
+category: papers
+axis: agent
+format: explainer
+summary: LLM 에이전트의 장기 기억 관리를 위해 생성형 요약 대신 결정론적 파싱 방식을 사용하는 MGMem 프레임워크를 제안한다. 비용과 비결정성 문제를 해결하면서 원본 대화의 맥락을 보존하는 것이 핵심이다.
+publishedAt: 2026-11-28T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.33174
+  title: 'MGMem: An Efficient, Deterministic, and Provenance-Preserving Framework for Long-Horizon Agent Memory'
+  author: Junhong Huang
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 16260
+  image: https://arxiv.org/html/2611.33174v1/figure_e_ablation_heatmap.png
+paper:
+  arxivId: '2611.33174'
+  authors:
+  - Junhong Huang
+  - Xin Tong
+  - Jun Xia
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 LLM 에이전트 시스템은 수천 번의 대화 기록 중 필요한 정보를 찾기 위해 생성형 모델을 호출하여 요약이나 지식 그래프를 구축하는 방식을 주로 사용했다. 하지만 이러한 방식은 매번 생성 호출을 반복해야 하므로 비용이 많이 들고, 실행 시마다 결과가 달라지는 비결정성 문제를 야기하며, 원본 대화의 맥락이 사라지는 단점이 있다.
+
+연구진은 이러한 문제를 해결하기 위해 생성형 호출이 전혀 없는 결정론적 판별 파서 파이프라인을 기반으로 하는 MGMem 프레임워크를 개발했다. 이 시스템은 세션 간 반복되는 언급을 발생 그래프로 구성하고, 질문에 포함된 언급을 주어 조건부 3단계 해결사로 처리하며, 사용자에게는 가공되지 않은 원본 대화 에피소드를 그대로 제공한다.
+
+저자들의 주장에 따르면 MGMem은 생성형 인덱싱 호출 없이도 LoCoMo의 매칭 프로토콜 베이스라인보다 우수한 성능을 보였다. 또한 전체 LongMemEval-S 평가에서 경쟁력 있는 성능을 유지했으며, 로컬 검색 비교 시 단일 세션 유형에서 우세하거나 대등한 결과를 기록했다고 주장한다.
+
+---
+
+원문: [MGMem: An Efficient, Deterministic, and Provenance-Preserving Framework for Long-Horizon Agent Memory](https://arxiv.org/abs/2611.33174)

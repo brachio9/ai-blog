@@ -1,0 +1,41 @@
+---
+title: RND의 과도한 일반화 문제를 해결하는 스펙트럼 타겟 설계 기법
+category: papers
+axis: agent
+format: explainer
+summary: 강화학습의 RND 알고리즘이 낯선 입력에서 노벨티 점수가 붕괴되는 과도한 일반화 문제를 분석했다. 연구진은 이를 커널 이론으로 해석하고 스펙트럼 타겟 설계를 통해 해결하는 방법을 제안한다.
+publishedAt: 2026-11-28T22:00:02+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.33850
+  title: Mitigating Overgeneralization in RND via Spectral Target Design
+  author: Minseok Jeong
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 22290
+  image: https://arxiv.org/html/2611.33850v1/Figures/nearood_simplified.png
+paper:
+  arxivId: '2611.33850'
+  authors:
+  - Minseok Jeong
+  - Yechan Lee
+  - Hyewon Choi
+  - Jeongyong Yang
+  - SooJean Han
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+강화학습에서 널리 쓰이는 Random Network Distillation(RND)은 고정된 랜덤 네트워크를 타겟으로 삼아 학습하지만, 데이터 분포를 벗어난 입력에서 예측기가 타겟을 잘못 추론하는 과도한 일반화 문제가 발생한다. 저자들은 이 현상을 커널 이론 관점에서 분석하여, RND의 노벨티 점수가 타겟의 공분산 커널과 예측기의 NTK에 의해 공동으로 결정되는 교차 커널 잔차(cross-kernel residual variance)임을 밝혀냈다.
+
+이러한 분석을 바탕으로 저자들은 노벨티 기하학을 형성하기 위한 원칙으로 스펙트럼 타겟 설계를 제안한다. 구체적으로는 기존의 암묵적인 랜덤 네트워크 타겟 대신 대역폭이 조절되는 Random Fourier Feature(RFF) 타겟을 도입한다. 이는 예측기에 의해 약화되는 모드보다 덜 약화되는 모드로 잔차 신호를 재분배하는 방식이다.
+
+저자들의 주장에 따르면, 이 방법은 오프라인 및 온라인 환경에서 노벨티 판별 능력을 개선하고 강화학습 성능을 향상시킨다. 연구진은 이를 검증하기 위해 다양한 벤치마크에서 실험을 수행했으며 관련 코드를 공개했다.
+
+---
+
+원문: [Mitigating Overgeneralization in RND via Spectral Target Design](https://arxiv.org/abs/2611.33850)

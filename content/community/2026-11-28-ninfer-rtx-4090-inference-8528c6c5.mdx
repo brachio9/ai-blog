@@ -1,0 +1,36 @@
+---
+title: RTX 4090에서 Qwen 27B를 초당 326토큰으로 돌리는 방법
+category: community
+axis: serving
+format: explainer
+summary: RTX 4090 사용자들을 위해 최적화된 NInfer-all의 윈도우용 빌드가 공개되었다. 단일 GPU에서 대규모 모델과 긴 컨텍스트를 처리하는 데 집중한 프로젝트다.
+publishedAt: 2026-11-28T22:00:02+0900
+tags:
+- quantization
+- speculative decoding
+- KV cache
+- prefix caching
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/ninfer-rtx-4090-native-cuda-llm-inference-on-windows-up-to-326-tok-s-with-qwen-27b-and-dflash2-in-short-benchmarks/192681
+  title: NInfer RTX 4090 – Native CUDA LLM inference on Windows, up to 326 tok/s with Qwen 27B and DFlash2 in short benchmarks
+  author: SPK1337
+  publishedAt: 2026-11-26T23:55:29+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+한 개발자가 RTX 4090의 SM89 아키텍처에 최적화된 NInfer-all의 독립적인 버전을 공개했다. 이 프로젝트는 24GB VRAM을 가진 단일 GPU에서 코딩 작업이나 긴 컨텍스트 처리에 필요한 대형 모델을 최대한 효율적으로 구동하는 것을 목표로 한다.
+
+개발자는 이번 v0.1.4 빌드에 Native C++/CUDA 13.4 기반의 추론 엔진을 포함했으며, DFlash2 및 MTP 추측성 디코딩과 양자화된 KV 캐시 기능을 넣었다. 또한 OpenAI 및 Anthropic과 호환되는 API를 지원하며 윈도우용 포터블 바이너리도 제공한다.
+
+개발자가 공개한 벤치마크 결과에 따르면, Qwen 27B 모델을 DFlash2 K7 설정으로 실행했을 때 초당 326.41토큰의 속도가 측정되었다. 다만 이는 2048개의 프롬프트 토큰과 128개의 디코딩 토큰을 사용한 짧은 합성 엔진 벤치마크 결과이며 실제 서비스 속도와는 다를 수 있다.
+
+개발자는 프로젝트 웹사이트를 통해 VRAM 계산기, 실행 명령 생성기, 설치 가이드 등을 제공하고 있다. 특히 64K에서 192K에 달하는 긴 컨텍스트를 사용하는 로컬 코딩 에이전트 사용자들의 피드백을 기다리고 있다.
+
+---
+
+원문: [NInfer RTX 4090 – Native CUDA LLM inference on Windows, up to 326 tok/s with Qwen 27B and DFlash2 in short benchmarks](https://discuss.huggingface.co/t/ninfer-rtx-4090-native-cuda-llm-inference-on-windows-up-to-326-tok-s-with-qwen-27b-and-dflash2-in-short-benchmarks/192681)
