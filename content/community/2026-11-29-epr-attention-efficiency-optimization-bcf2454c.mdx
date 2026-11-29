@@ -1,0 +1,33 @@
+---
+title: 파라미터는 줄이고 성능은 높인 EPR Attention 기법
+category: community
+axis: serving
+format: explainer
+summary: 한 개발자가 제안한 EPR Attention은 모델의 파라미터를 줄이면서도 추론 효율을 극대화하는 방식이다. 64차원 헤드 구조를 재설계하여 메모리 점유율을 낮추고 성능을 개선한 실험 결과가 포함되어 있다.
+publishedAt: 2026-11-29T22:00:04+0900
+tags:
+- distillation
+- KV cache
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/epr-attention-packing-distance-scoring-adaptive-decay-1-global-nope-head-into-64d-22-2m-params-72-1-paged-kv-tinyllama-1-1b-4k-fix/192775
+  title: 'EPR Attention: Packing distance scoring, adaptive decay & 1 global NoPE head into 64d (-22.2M params, -72.1% Paged KV, TinyLlama-1.1B 4K fix)'
+  author: DracenW
+  publishedAt: 2026-11-28T23:08:19+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/optimized/3X/4/e/4edd336fbe7fd9772ff0559bd65d25c9af204a5f_2_690x440.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+한 개발자가 NVIDIA L4 GPU를 활용해 테스트한 EPR Attention이라는 새로운 어텐션 모듈을 공개했다. 이 방식은 기존의 표준적인 어텐션 구조에 별도의 RNN 층을 추가하는 대신, 64차원의 헤드 구조를 48+14+2로 나누어 재구성하는 것이 핵심이다. 특히 14차원의 공유 거리 하위 공간과 2차원의 노름 슬롯을 활용해 Q/K 행렬의 가중치를 약 20% 절감했다.
+
+이 기술은 Triton 커널을 활용한 PagedAttention과 결합하여 시스템 효율을 극대화한다. 개발자는 이를 통해 연속 배치 처리 시의 KV 풀 크기를 기존 대비 약 72.1% 줄이는 데 성공했다고 주장한다. 또한 32개의 헤드 중 일부는 로컬/글로벌 분할을 통해 블록 마스킹을 적용하고, 나머지 헤드는 전역 조회를 유지하는 구조를 취한다.
+
+실험 결과에 따르면, 이 방식을 적용한 1.1B 모델은 기존 FlashAttention-2를 사용한 모델보다 낮은 검증 PPL을 기록했으며, 4배 확장 시의 PPL도 낮게 나타났다. 개발자는 이 모델이 표준 속도의 약 97.2%를 유지하면서도 더 적은 파라미터로 효율적인 학습과 추론이 가능함을 강조했다.
+
+---
+
+원문: [EPR Attention: Packing distance scoring, adaptive decay & 1 global NoPE head into 64d (-22.2M params, -72.1% Paged KV, TinyLlama-1.1B 4K fix)](https://discuss.huggingface.co/t/epr-attention-packing-distance-scoring-adaptive-decay-1-global-nope-head-into-64d-22-2m-params-72-1-paged-kv-tinyllama-1-1b-4k-fix/192775)

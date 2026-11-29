@@ -1,0 +1,40 @@
+---
+title: 그래프 데이터 분석을 위한 LLM 에이전트, GDS Agent 등장
+category: papers
+axis: agent
+format: explainer
+summary: 거대언어모델(LLM)이 복잡한 그래프 구조 데이터를 처리하는 데 겪는 한계를 극복하기 위해 GDS 에이전트가 개발되었다. 이 에이전트는 그래프 알고리즘을 도구로 활용하여 복잡한 데이터 분석과 추론을 수행한다.
+publishedAt: 2026-11-29T22:00:04+0900
+tags:
+- RAG
+- MCP
+draft: false
+source:
+  url: https://arxiv.org/abs/2508.20637
+  title: GDS Agent for Graph Algorithmic Reasoning
+  author: Borun Shi
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 15528
+  image: https://arxiv.org/html/2508.20637v3/database-ln-map.png
+paper:
+  arxivId: '2508.20637'
+  authors:
+  - Borun Shi
+  - Lusine Adunts
+  - Ioannis Panagiotas
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 2
+---
+
+현재의 LLM은 검색 증강 생성(RAG)이나 함수 호출을 통해 외부 데이터를 활용할 수 있지만, 대규모 그래프 구조를 분석하고 추론하는 작업에서는 여전히 어려움을 겪는다. 이를 해결하기 위해 등장한 GDS 에이전트는 그래프 알고리즘 세트와 전처리 및 후처리 기능을 포함하는 모델 컨텍스트 프로토콜(MCP) 서버를 제공한다.
+
+GDS 에이전트는 특정 모델에 종속되지 않고 다양한 최신 LLM과 즉시 통합하여 사용할 수 있다. 사용자는 데이터에 대한 그래프 알고리즘 추론이 필요한 질문을 던질 수 있으며, 에이전트는 이를 바탕으로 정확하고 근거 있는 답변을 제공한다. 시스템은 LLM이 그래프 분석 과정을 올바르게 수행하도록 가이드하는 전용 기술을 포함하고 있다.
+
+저자들은 새로운 벤치마크를 도입하여 중간 도구 호출과 최종 답변을 모두 평가했으며, GDS 에이전트가 광범위한 그래프 관련 과제를 해결할 수 있음을 확인했다고 주장한다. 또한 자금 세탁 추적이나 생물학적 패턴 마이닝과 같은 복잡한 분석 작업에서 도메인 전문가 수준의 성능을 보여준다는 결과도 제시한다.
+
+---
+
+원문: [GDS Agent for Graph Algorithmic Reasoning](https://arxiv.org/abs/2508.20637)

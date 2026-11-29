@@ -1,0 +1,32 @@
+---
+title: 'llama.cpp 업데이트: 반복 상태 처리 최적화로 토큰 생성 속도 향상'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp b12816 버전에서는 반복 상태(recurrent states)를 복사하지 않고 직접 읽어오는 최적화가 적용되었다. 이를 통해 대부분의 백엔드와 사례에서 토큰 출력 속도가 개선되었다.
+publishedAt: 2026-11-29T22:00:04+0900
+tags:
+- speculative decoding
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b12816
+  title: b12816
+  author: github-actions[bot]
+  publishedAt: 2026-11-28T02:02:01+0900
+  words: 945
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 그래프 구조의 변화를 통해 불필요한 데이터 복사 단계를 제거한 것이다. 기존에는 상태를 읽어올 때 복사 과정이 필요했지만, 이제는 캐시에서 직접 읽어오는 방식을 채택하여 효율성을 높였다. 특히 RWKV6 및 RWKV7 모델에서 이전 상태를 읽고 덮어쓰는 과정이 개선되었다.
+
+개발팀은 Vulkan과 Metal 환경에서 발생하던 메모리 할당 문제를 해결하기 위해 그래프 형태를 유지하면서도 캐시에서 상태를 읽도록 구조를 조정했다. 또한 추측성 디코딩(speculative decoding) 시 발생할 수 있는 성능 저하를 방지하기 위해 캐시 충돌 시 융합 단계를 건너뛰는 로직을 추가했다.
+
+이번 릴리스에는 성능 최적화 외에도 메모리 정리 후의 회귀 테스트 추가와 그래프 구조에 대한 문서화 및 주석 정리 등 안정성을 위한 여러 수정 사항이 포함되었다. 이번 업데이트는 전체 릴리스 노트 중 일부 핵심 변경 사항만을 요약한 것이며, 실제 변경 사항은 더 많을 수 있다.
+
+---
+
+원문: [b12816](https://github.com/ggml-org/llama.cpp/releases/tag/b12816)

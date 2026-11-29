@@ -1,0 +1,44 @@
+---
+title: AI를 활용한 선천성 심장질환 진단용 인터랙티브 벤치마크 CHD-Bench 공개
+category: papers
+axis: agent
+format: explainer
+summary: 선천성 심장질환(CHD) 진단을 위해 3D 구조와 공간적 관계를 분석하는 인터랙티브 진단 벤치마크인 CHD-Bench가 발표되었다. 이 연구는 기존의 정적인 분석 한계를 극복하기 위해 VLM을 활용한 진단 프레임워크와 평가 프로토콜을 제안한다.
+publishedAt: 2026-11-29T22:00:04+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.33775
+  title: 'CHD-Bench: Diagnosing Congenital Heart Disease through Interactive Examination'
+  author: Gautham Krishnan P
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 15484
+  image: https://arxiv.org/html/2611.33775v1/fig1_teaser_pop_3.png
+paper:
+  arxivId: '2611.33775'
+  authors:
+  - Gautham Krishnan P
+  - Shrisharanyan Vasu
+  - Aniketh Vijesh
+  - Rajagopalan Rameshbabu
+  - Harikrishnan Anil Maya
+  - Sarin Xavier
+  - Mahesh Kappanayil
+  - Gilad Gressel
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+선천성 심장질환은 심장 구조 간의 공간적 관계를 파악하는 것이 핵심이며, 임상의들은 이를 확인하기 위해 CT나 MRI 슬라이스를 넘겨보며 3D 재구성을 회전시키는 방식으로 진단한다. 기존의 자동화된 방식은 특정 해부학적 이상에 국한된 수동 규칙에 의존했기 때문에, 복잡한 부피 스캔에서 결함을 정확히 식별하는 것은 여전히 어려운 과제로 남아 있었다.
+
+연구진은 38가지 유형의 CHD를 포함하는 247개의 CT 및 MRI 스캔 데이터를 기반으로 한 CHD-Bench를 구축했다. 이는 단순한 정적 이미지 분석이 아니라 상호작용이 가능한 진단 환경을 제공하는 최초의 벤치마크다. 또한 3D Slicer 환경에서 VLM을 구동하고 22개의 도구를 관리하며 진단 결과와 근거가 되는 뷰를 기록하는 오픈소스 소프트웨어인 CHD-Harness를 함께 공개했다.
+
+연구진은 다양한 의료용 및 일반 모델을 3D CNN 분류기 및 기존 규칙 기반 결과와 비교 평가했다. 저자들의 주장에 따르면 Gemini 4 Argon 모델이 CHD-Harness와 결합했을 때 세 가지 코호트에서 각각 0.63, 0.63, 0.43의 가장 높은 매크로 F1 점수를 기록했다. 특히 인터랙티브 검사를 허용했을 때 정적 뷰보다 매크로 F1 점수가 최대 20점까지 상승한다는 결과가 제시되었다.
+
+이번 연구는 CHD-Bench와 CHD-Harness를 통해 인터랙티브 CHD 진단을 위한 VLM 개발 및 평가의 기초를 마련했다는 데 의의가 있다.
+
+---
+
+원문: [CHD-Bench: Diagnosing Congenital Heart Disease through Interactive Examination](https://arxiv.org/abs/2611.33775)

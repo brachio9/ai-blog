@@ -1,0 +1,47 @@
+---
+title: 웹 디자인만으로 작동하는 인터랙티브 웹사이트를 생성하는 WebVibe 기술
+category: papers
+axis: vibe-coding
+format: explainer
+summary: 기존 멀티모달 모델이 정적인 HTML 생성에 그쳤던 한계를 극복하고, 복잡한 페이지 전환과 상태 변화가 포함된 인터랙티브 웹사이트를 생성하는 기술이다. 역방향 합성(Reverse Synthesis)과 시각적 자기 증류를 통해 데이터 품질과 학습 효율을 동시에 개선했다.
+publishedAt: 2026-11-29T22:00:04+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.34292
+  title: 'WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation'
+  author: Tianxiang Jiang
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 8168
+  image: https://arxiv.org/html/2611.34292v1/fig1_webvibe_teaser.png
+paper:
+  arxivId: '2611.34292'
+  authors:
+  - Tianxiang Jiang
+  - Sheng Xia
+  - Yilin Long
+  - Kanghui Tian
+  - Linquan Wu
+  - Yongheng Zhang
+  - Daixian Liu
+  - Di Yin
+  - Yi Wang
+  - Yu Qiao
+  - Qinglong Zhang
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+기존의 멀티모달 대규모 언어 모델은 단일 스크린샷을 HTML로 변환하는 데는 유용하지만, 여러 페이지 간의 이동이나 위젯의 상태 변화가 포함된 복잡한 웹사이트를 구현하는 데는 어려움을 겪는다. 저자들은 기존 학습 파이프라인에서 설계 사양을 먼저 쓰고 코드를 실행하는 방식이 노이즈를 발생시키며, 강화 학습에서 스칼라 보상만 사용하는 방식이 풍부한 상태 변화 정보를 충분히 활용하지 못한다는 점을 지적했다.
+
+이러한 문제를 해결하기 위해 개발된 WebVibe는 데이터 생성 방식을 역방향으로 전환했다. 브라우저에서 실제 상호작용을 먼저 검증한 뒤 이를 바탕으로 멀티모달 입력을 추출하여 31,542개의 사이트로 구성된 WebVibe-32K 코퍼스를 구축했다. 여기에 Interactive-SDPO 기술을 더해 추가적인 추론 비용 없이 토큰 수준의 지도 학습을 제공하며 모델의 성능을 끌어올렸다.
+
+저자들의 주장에 따르면, InteractiveCoder-9B 모델은 Vision2Web L2 벤치마크에서 기본 모델 대비 기능 점수(FS)를 약 3배 향상시켰으며, 1조 파라미터 규모의 코딩 에이전트와 대등한 성능을 보여주었다. 또한 WebVibeBench에서도 기존의 베이스라인 모델들을 23점 이상 상회하는 성능을 기록했다고 주장한다.
+
+---
+
+원문: [WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation](https://arxiv.org/abs/2611.34292)

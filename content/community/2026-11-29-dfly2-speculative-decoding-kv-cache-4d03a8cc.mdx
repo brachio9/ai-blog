@@ -1,0 +1,37 @@
+---
+title: KV 캐시 공유로 긴 문맥의 추측 디코딩을 더 빠르게 만드는 DFly2
+category: community
+axis: serving
+format: explainer
+summary: Tencent Hy AI Infra 팀은 타깃 모델의 KV 캐시를 공유하여 추측 디코딩의 효율을 높이는 DFly2 방식을 제안했다. 이 방식은 초안 모델이 별도의 캐시를 유지하는 대신 타깃 모델이 선택한 특정 위치의 데이터만 읽어와서 중복 연산을 줄인다.
+publishedAt: 2026-11-29T22:00:04+0900
+tags:
+- vLLM
+- SGLang
+- LoRA
+- speculative decoding
+- prefix caching
+- SFT
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/dfly2-kv-top-k-drafter/12673
+  title: 'DFly2: 타깃 모델의 KV 캐시와 top-k 선택을 통해 긴 컨텍스트의 추측 디코딩을 가속하는 초안 모델(Drafter)'
+  author: 9bow
+  publishedAt: 2026-11-29T19:00:42+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/5/6/56dfdab8a3e2586950ea396682a578da9e2d9127_2_1028x693.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+추측 디코딩은 속도를 높이기 위해 초안 모델을 사용하지만, 기존 방식은 초안 모델이 별도의 KV 캐시를 유지해야 한다는 단점이 있었다. Tencent Hy AI Infra 팀은 이를 해결하기 위해 타깃 모델이 이미 생성한 KV 캐시를 초안 모델이 그대로 빌려 쓰는 DFly2 방식을 제안했다. 이는 마치 이미 요약된 문서를 공유하는 것과 같은 원리로 작동한다.
+
+최근 긴 문맥을 처리하는 모델들은 효율을 위해 희소 어텐션을 채택하며, 인덱서를 통해 상위 k개의 위치만 골라 어텐션을 수행한다. DFly2는 이 구조를 활용하여 컨텍스트 길이에 상관없이 고정된 위치의 데이터만 읽어오도록 설계되었다. 이를 통해 초안 모델의 메모리 부담을 줄이면서도 긴 문맥 처리에 최적화된 구조를 갖추게 된다.
+
+저자들은 실험을 통해 DFly2가 기존의 DFlash나 DSpark 방식보다 긴 컨텍스트와 에이전트 벤치마크에서 더 우수한 성능을 보였다고 주장했다. 다만 발표된 최대 4.2배의 속도 향상은 디코딩 구간에 한정된 수치이며, 프리필을 포함한 전체 속도 향상은 벤치마크에 따라 차이가 있을 수 있다. 현재 관련 학습 프레임워크와 일부 가중치는 공개되었으나, vLLM 서빙 지원은 준비 중인 상태다.
+
+---
+
+원문: [DFly2: 타깃 모델의 KV 캐시와 top-k 선택을 통해 긴 컨텍스트의 추측 디코딩을 가속하는 초안 모델(Drafter)](https://discuss.pytorch.kr/t/dfly2-kv-top-k-drafter/12673)

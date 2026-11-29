@@ -1,0 +1,36 @@
+---
+title: AI 에이전트에게 자금 관리 권한을 맡길 때 필요한 안전장치
+category: papers
+axis: agent
+format: explainer
+summary: AI 에이전트가 자율적으로 경제 활동을 수행할 때 발생할 수 있는 자산 통제 문제를 해결하기 위한 AESP 프로토콜을 제안한다. 이 프로토콜은 에이전트에게 경제적 실행 능력은 부여하되, 최종적인 경제적 주권은 인간이 보유하도록 설계되었다.
+publishedAt: 2026-11-29T22:00:04+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://arxiv.org/abs/2603.00318
+  title: 'AESP: A Human-Sovereign Economic Protocol for AI Agents with Privacy-Preserving Settlement'
+  author: Jian Sheng Wang
+  publishedAt: 2026-11-27T14:00:00+0900
+  words: 12286
+paper:
+  arxivId: '2603.00318'
+  authors:
+  - Jian Sheng Wang
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+AI 에이전트가 인간을 대신해 경제적 업무를 수행함에 따라 에이전트의 자율성과 인간의 자산 통제권 사이의 충돌이 중요한 과제로 떠오르고 있다. 연구진은 이를 해결하기 위해 에이전트가 암호화 기반 인프라에서 기계 수준의 속도로 거래를 수행하면서도 인간이 정의한 거버넌스 경계 내에서만 움직이도록 제한하는 에이전트 경제 주권 프로토콜(AESP)을 제시한다.
+
+AESP는 에이전트가 경제적으로 유능하지만 독립적인 주권은 가질 수 없다는 불변의 원칙을 유지하기 위해 다섯 가지 핵심 메커니즘을 활용한다. 여기에는 계층형 에스컬레이션을 포함한 8단계 정책 엔진, 생체 인식 등을 포함한 인간 개입 검토 단계, 에스크로를 포함한 이중 서명 커밋먼트, 그리고 개인정보 보호를 위한 컨텍스트 격리 기술 등이 포함된다.
+
+연구진은 보안 범위와 지연 시간 오버헤드에 대한 두 가지 검증 가능한 가설을 공식화하였으며, 이를 평가하기 위한 방법론과 베이스라인 및 어블레이션 설계를 정의했다. 해당 프로토콜은 오픈 소스 TypeScript SDK로 구현되었으며 MCP 및 A2A를 통한 상호운용성을 지원한다.
+
+---
+
+원문: [AESP: A Human-Sovereign Economic Protocol for AI Agents with Privacy-Preserving Settlement](https://arxiv.org/abs/2603.00318)
