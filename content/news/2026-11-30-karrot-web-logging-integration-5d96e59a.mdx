@@ -1,0 +1,32 @@
+---
+title: 당근이 웹 로그를 자체 시스템으로 통합한 이유
+category: news
+axis: domain
+format: explainer
+summary: 당근은 앱과 웹의 사용자 행동 로그를 통합 관리하기 위해 자체 분석 시스템인 KarrotAnalytics로 웹 로그를 통합했다. 서로 다른 데이터 플랫폼을 사용하며 발생하던 데이터 파편화 문제를 해결하고 분석 효율성을 높이기 위한 변화다.
+publishedAt: 2026-11-30T22:00:01+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://medium.com/daangn/collecting-web-behavior-logs-at-karrot-building-the-karrotanalytics-web-sdk-16b483ca404b?source=rss----4505f82a2dbd---4
+  title: 'Collecting Web Behavior Logs at Karrot: Building the KarrotAnalytics Web SDK'
+  author: Suyeon Kang
+  publishedAt: 2026-11-30T11:37:30+0900
+  image: https://cdn-images-1.medium.com/max/1024/1*KbkMJGVHy7QWOYjXlC6GsQ.png
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: low
+  crossSources: 1
+---
+
+당근은 그동안 앱 중심의 서비스로 성장해 왔으나, 최근 웹 서비스의 비중이 급격히 커지면서 앱과 웹 데이터를 통합적으로 분석해야 하는 필요성이 커졌다. 기존에는 앱 로그는 자체 시스템에, 웹 로그는 외부 분석 서비스에 저장되어 있어 데이터의 식별 모델이나 명명 규칙이 서로 달랐다. 이로 인해 두 데이터를 결합할 때마다 매번 별도의 작업을 수행해야 하는 번거로움이 발생했다.
+
+이를 해결하기 위해 당근은 웹 로그를 자체 시스템인 KarrotAnalytics로 통합하기로 결정했다. 통합을 통해 앱과 웹 로그를 동일한 위치에서 관리할 수 있게 되었으며, 로그인 사용자들의 앱과 웹을 넘나드는 여정을 추적할 수 있는 기반을 마련했다. 또한 기존에 구축된 내부 도구들을 웹 로그에도 그대로 활용할 수 있게 되었고, 외부 서비스의 샘플링 제한 없이 모든 데이터를 수집하며 데이터의 신뢰성을 확보할 수 있게 되었다.
+
+웹 로그를 통합하는 과정에서 고려해야 할 핵심적인 차이점도 정의되었다. 앱은 로그인을 기반으로 사용자 행동을 그룹화하지만, 웹은 로그인하지 않은 방문자가 많기 때문에 브라우저 단위의 식별이 필요하다. 또한 검색 엔진 크롤러나 자동화된 스크립트와 같은 봇 트래픽이 실제 사용자 로그와 섞이지 않도록 관리하는 것이 중요한 과제로 다뤄졌다.
+
+---
+
+원문: [Collecting Web Behavior Logs at Karrot: Building the KarrotAnalytics Web SDK](https://medium.com/daangn/collecting-web-behavior-logs-at-karrot-building-the-karrotanalytics-web-sdk-16b483ca404b?source=rss----4505f82a2dbd---4)

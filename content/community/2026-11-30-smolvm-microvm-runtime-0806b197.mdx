@@ -1,0 +1,37 @@
+---
+title: AI 에이전트 실행을 위한 안전한 마이크로VM 런타임, smolvm
+category: community
+axis: serving
+format: explainer
+summary: smolvm은 Docker 이미지를 기반으로 독립적인 게스트 커널을 가진 마이크로VM을 실행하는 Rust 기반 런타임이다. AI 에이전트가 코드를 실행할 때 보안을 유지하면서도 실행 중인 상태를 그대로 복제하거나 저장할 수 있는 기능을 제공한다.
+publishedAt: 2026-11-30T22:00:01+0900
+tags:
+- Claude Code
+- OpenCode
+- vLLM
+- DPO
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/smolvm-ai-vm/12692
+  title: 'smolvm: 로컬에서 AI 에이전트를 자체 커널 마이크로VM에 격리하고 실행 중인 상태 그대로 분기하는 런타임'
+  author: 9bow
+  publishedAt: 2026-11-30T20:00:40+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/6/8/681e73889bafe0aa41a71548265b9411ac097687_2_1028x659.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+LLM이 생성한 코드를 실행하거나 에이전트에게 권한을 부여할 때, 호스트 시스템의 파일이나 네트워크에 영향을 주지 않는 안전한 격리 환경이 필수적이다. Docker는 가볍지만 커널을 공유한다는 한계가 있고, 일반 VM은 부팅이 무겁다는 단점이 있다. smolvm은 이러한 간극을 메우기 위해 Firecracker 기반의 마이크로VM을 활용하면서도 macOS, Linux, Windows를 모두 지원하는 환경을 제공한다.
+
+smolvm은 별도의 데몬 없이 실행되며, OCI 표준 이미지를 사용하여 Docker Hub의 이미지를 그대로 활용할 수 있다. 특히 실행 중인 VM의 메모리와 프로세스 상태를 그대로 복사하여 자식 VM으로 분기하거나 체크포인트 파일로 저장할 수 있는 기능이 특징이다. 이는 코딩 에이전트의 병렬 시도나 강화학습의 롤아웃 작업처럼 동일한 출발점에서 여러 경로를 탐색해야 하는 작업에 최적화되어 있다.
+
+보안과 편의성을 위한 세부 기능도 포함되어 있다. 기본적으로 네트워크는 차단되어 있으며, API 키와 같은 민감한 정보는 VM 내부에 실제 값을 남기지 않고 호스트가 요청 헤더에만 삽입하는 자격증명 치환 방식을 사용한다. 또한 GPU를 VM에 직접 할당하는 대신 호스트에서 CUDA API 호출을 대신 처리하는 방식을 채택하고 있다.
+
+개발사는 smolvm을 통해 로컬 환경에서 1초 이내의 빠른 부팅 속도를 구현했다고 주장한다. 현재 로컬 실행은 무료로 제공되며, 개발사는 동일한 SDK를 사용하여 smol cloud라는 유료 관리형 서비스도 운영하고 있다. 다만 GPU 기능은 현재 로컬 환경에서만 지원된다.
+
+---
+
+원문: [smolvm: 로컬에서 AI 에이전트를 자체 커널 마이크로VM에 격리하고 실행 중인 상태 그대로 분기하는 런타임](https://discuss.pytorch.kr/t/smolvm-ai-vm/12692)

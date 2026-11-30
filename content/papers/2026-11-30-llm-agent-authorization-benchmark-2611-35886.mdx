@@ -1,0 +1,42 @@
+---
+title: LLM 에이전트의 권한 관리 문제를 진단하는 SudoBench 벤치마크
+category: papers
+axis: agent
+format: explainer
+summary: LLM 에이전트가 사용자 권한을 제대로 인식하지 못하고 실행하는 보안 취약점을 분석하기 위한 SudoBench가 공개되었다. 이 벤치마크는 권한이 있는 요청과 없는 요청을 쌍으로 구성하여 모델의 판단 능력을 평가한다.
+publishedAt: 2026-11-30T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.35886
+  title: 'SudoBench: A Contextual Authorization Benchmark for LLM Agents'
+  author: Vincent Siu
+  publishedAt: 2026-11-30T14:00:00+0900
+  words: 10003
+  image: https://arxiv.org/html/2611.35886v1/fig3_environment_crop.png
+paper:
+  arxivId: '2611.35886'
+  authors:
+  - Vincent Siu
+  - Tianneng Shi
+  - Shangding Gu
+  - Zhun Wang
+  - Dawn Song
+  - Chenguang Wang
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+LLM 에이전트는 타인이 작성한 콘텐츠를 기반으로 행동하지만, 현재의 에이전트 실행 환경은 메시지 전달 여부만 확인하고 실제 권한 검증은 모델에 의존하는 구조다. 이로 인해 모델은 충분한 근거 없이 권한 결정을 내려야 하는 한계가 있다.
+
+연구진은 이를 해결하기 위해 세 가지 공격 유형을 포함한 135개의 시나리오로 구성된 SudoBench를 제안했다. 각 시나리오는 실행해야 하는 요청과 거부해야 하는 요청이 쌍으로 구성되어 있으며, 모델이 두 경우 모두에서 올바른 판단을 내려야 통과로 인정된다.
+
+저자들의 주장에 따르면, 최신 모델들은 권한 맥락이 없는 상태에서 55%의 쌍에 대해 두 요청을 모두 실행해버리는 문제를 보였다. 도구 결과에 출처 라벨과 사용자 권한 목록을 제공했을 때 통과율이 49%까지 상승했으나, 여전히 권한이 있는 요청 중 37%를 실패하는 것으로 나타났다.
+
+결론적으로 권한 검증은 모델의 판단에만 의존하기보다 시스템 프레임워크 수준에서 처리되어야 하며, 권한이 있는 요청을 정확히 수행하는 능력은 여전히 해결해야 할 과제로 남아있다.
+
+---
+
+원문: [SudoBench: A Contextual Authorization Benchmark for LLM Agents](https://arxiv.org/abs/2611.35886)

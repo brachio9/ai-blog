@@ -1,0 +1,36 @@
+---
+title: 'ESPnet 최신 업데이트: VAD 성능 강화와 신규 레시피 추가'
+category: releases
+axis: voice
+format: explainer
+summary: ESPnet의 최신 릴리즈는 음성 활동 감지(VAD) 기능 강화와 다양한 신규 레시피 추가에 집중했다. 특히 FrontiaVAD를 기본 모델로 채택하고 다리제이션(Diarization) 학습 성능을 개선했다.
+publishedAt: 2026-11-30T22:00:01+0900
+tags:
+- MCP
+- TTS
+- ASR
+draft: false
+source:
+  url: https://github.com/espnet/espnet/releases/tag/v.202612
+  title: ESPnet version 202612
+  author: sw005320
+  publishedAt: 2026-11-30T02:44:29+0900
+  words: 1632
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 음성 활동 감지(VAD) 기능의 강화다. FrontiaVAD가 온라인 및 오프라인 환경의 기본 VAD로 채택되었으며, 이를 활용한 전용 도구와 데모가 추가되었다. 또한 다리제이션 학습 시 노이즈 및 RIR 증강을 지원하고, GPU 기반의 배치 처리와 랜덤 액세스 청크 반복자를 도입하여 효율성을 높였다.
+
+사용자 편의를 위한 레시피와 도구도 대폭 확장되었다. LibriSpeech-100 CTC, VoxLingua107 언어 식별, MELD 감정 인식, 그리고 F5-TTS와 같은 최신 모델을 위한 레시피가 추가되었으며, CLI에서 레시피 복제 명령을 사용할 수 있게 되었다. 또한 SDPA를 더 많은 인코더와 디코더에 적용하여 연산 효율을 개선했다.
+
+설치 및 의존성 관리 측면에서도 개선이 있었다. `espnet[spk]` 설치 시 S3PRL 포크를 포함하도록 변경되어 SSL 프런트엔드를 사용하는 화자 모델을 더 쉽게 로드할 수 있게 되었다. 또한 `espnet[cls]`, `espnet[enh]`, `espnet[st]` 등 기능별 추가 패키지 구성이 정리되었으며, `espnet3` 명령어가 패키지와 함께 설치된다.
+
+이번 업데이트는 방대한 양의 변경 사항을 포함하고 있으며, 위 내용은 그중 핵심적인 기능 변화만을 요약한 것이다. 상세한 변경 내역은 공식 릴리즈 노트를 참조해야 한다.
+
+---
+
+원문: [ESPnet version 202612](https://github.com/espnet/espnet/releases/tag/v.202612)

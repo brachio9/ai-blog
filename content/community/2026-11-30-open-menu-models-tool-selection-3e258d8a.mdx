@@ -1,0 +1,33 @@
+---
+title: 프롬프트 없이 도구 선택이 가능한 Open-Menu Models 실험
+category: community
+axis: agent
+format: explainer
+summary: 프롬프트 토큰을 소모하지 않고도 모델이 외부 옵션을 선택하게 만드는 Open-Menu Models(OMM) 실험 결과다. Qwen2.5-0.5B와 SmolLM3-3B 모델을 활용해 구현되었으며, 별도의 텍스트 가이드 없이도 도구 선택과 행동 제어가 가능하다.
+publishedAt: 2026-11-30T22:00:01+0900
+tags:
+- LoRA
+- KV cache
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/open-menu-models-omm-hobbyist-experiment-on-0-prompt-token-tool-selection-silent-steering-qwen2-5-0-5b-smollm3-3b/192856
+  title: 'Open-Menu Models (OMM): hobbyist experiment on 0-prompt-token tool selection & silent steering (Qwen2.5-0.5B & SmolLM3-3B)'
+  author: Techburst36
+  publishedAt: 2026-11-30T03:24:10+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/optimized/3X/5/7/5736eb0716f8a31286384422e7db4de4a97c1375_2_690x344.png
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+한 개발자가 공유한 Open-Menu Models(OMM)는 LLM을 특정 토큰 집합에 고정된 시스템으로 보지 않고, 더 넓은 옵션 공간에서 선택을 수행하는 모델로 재해석한 실험이다. 이 방식의 핵심은 모델이 텍스트를 생성하는 과정에서 실시간으로 정의된 옵션 중 하나를 선택하거나 일반적인 토큰을 생성하도록 만드는 것이다. 이를 위해 프롬프트에 메뉴를 나열하는 토큰을 전혀 사용하지 않고도 동작하도록 설계되었다.
+
+구현 방식은 고정된 백본 모델에 세 가지 학습 가능한 모듈을 결합하는 형태다. 먼저 소프트맥스 대신 독립적인 시그모이드를 사용하여 토큰이 아닌 옵션이 경쟁할 수 있는 공간을 확보했다. 여기에 실행 시점의 옵션 설명을 인코딩하는 LoRA 레이어를 추가하고, 선택된 옵션 벡터를 입력 임베딩 슬롯으로 투영하여 자기회귀적 디코딩을 이어가는 구조다.
+
+실험 결과, 개발자는 Qwen2.5-0.5B 모델에서 92.6%, SmolLM3-3B 모델에서 85.7%의 높은 도구 선택 정확도를 기록했다고 주장했다. 또한 텍스트 힌트 없이도 모델의 행동을 제어하는 실험에서도 높은 성공률을 보였다. 다만 자율적인 폐쇄 루프 실행에서는 기존 프롬프트 기반 방식보다 낮은 성능을 보여 한계도 드러났다.
+
+---
+
+원문: [Open-Menu Models (OMM): hobbyist experiment on 0-prompt-token tool selection & silent steering (Qwen2.5-0.5B & SmolLM3-3B)](https://discuss.huggingface.co/t/open-menu-models-omm-hobbyist-experiment-on-0-prompt-token-tool-selection-silent-steering-qwen2-5-0-5b-smollm3-3b/192856)
