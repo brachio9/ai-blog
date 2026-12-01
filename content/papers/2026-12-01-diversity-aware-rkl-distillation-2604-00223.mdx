@@ -1,0 +1,41 @@
+---
+title: LLM 지식 증류의 한계를 넘는 다양성 인식형 RKL 기법
+category: papers
+axis: serving
+format: explainer
+summary: 기존의 Reverse Kullback-Leibler(RKL) 손실 함수가 가진 과잉 확신과 낮은 다양성 문제를 해결하는 새로운 방법론을 제안한다. 연구진은 그래디언트 분석을 통해 RKL의 구조적 한계를 규명하고 이를 개선한 DRKL 기법을 선보였다.
+publishedAt: 2026-12-01T22:00:02+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2604.00223
+  title: Diversity-Aware Reverse Kullback-Leibler Divergence for Large Language Model Distillation
+  author: Hoang-Chau Luong
+  publishedAt: 2026-11-30T14:00:00+0900
+  words: 15167
+  image: https://arxiv.org/html/2604.00223v2/1000.png
+paper:
+  arxivId: '2604.00223'
+  authors:
+  - Hoang-Chau Luong
+  - Dat Ba Tran
+  - Lingwei Chen
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+최근 대규모 언어 모델(LLM)의 지식 증류 과정에서 RKL은 기존의 Forward KL보다 우수한 성능을 보여주는 주요 목적 함수로 자리 잡았다. RKL은 모델 간의 용량 차이가 크거나 어휘 사전이 방대한 상황에서 밀접한 정렬보다는 주요 모드 학습에 집중하는 특성을 보이기 때문이다. 하지만 이러한 구조적 특징은 학생 모델이 지나치게 확신에 찬 예측을 하도록 유도하는 부작용을 낳는다.
+
+저자들은 RKL의 그래디언트를 타겟과 비타겟 성분으로 분해하여 분석을 진행했다. 분석 결과, 학생 모델이 이미 교사 모델과 일치하는 상태임에도 불구하고 비타겟 그래디언트가 타겟 로짓을 계속해서 밀어 올리는 현상이 발견되었다. 이는 결과적으로 출력의 다양성을 저해하며, 비타겟 클래스에 대한 약한 감독으로 인해 꼬리 부분의 정렬이 제대로 이루어지지 않는 문제를 야기한다.
+
+이러한 문제를 해결하기 위해 저자들은 다양성을 인식하는 RKL(DRKL)을 제안했다. DRKL은 RKL이 가진 최적화의 이점은 유지하면서도, 불필요한 그래디언트 효과를 제거하고 비타겟에 대한 감독을 강화하는 방식을 취한다. 이를 통해 모델이 더 풍부하고 정확한 표현력을 학습할 수 있도록 돕는다.
+
+저자들의 주장에 따르면, 다양한 데이터셋과 모델 제품군에서 실험한 결과 DRKL은 FKL, RKL 및 기타 강력한 증류 목적 함수들보다 일관되게 우수한 성능을 보였다. 특히 DRKL은 모델의 충실도와 다양성 사이에서 최적의 균형을 달성하는 것으로 나타났다.
+
+---
+
+원문: [Diversity-Aware Reverse Kullback-Leibler Divergence for Large Language Model Distillation](https://arxiv.org/abs/2604.00223)

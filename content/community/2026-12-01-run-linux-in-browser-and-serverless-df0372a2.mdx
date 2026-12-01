@@ -1,0 +1,30 @@
+---
+title: 브라우저와 서버리스 환경에서 리눅스를 실행하는 unkernel 프로젝트
+category: community
+axis: agent
+format: explainer
+summary: unkernel은 실제 리눅스 커널을 WebAssembly로 컴파일하여 브라우저나 Node.js 환경에서 실행하는 프로젝트다. 기존 에뮬레이션 방식과 달리 커널 자체를 WASM으로 실행하여 시스템 콜 성능을 확보하면서도, 수정되지 않은 리눅스 프로그램을 그대로 실행할 수 있는 특징을 갖는다.
+publishedAt: 2026-12-01T22:00:02+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/unkernel-linux-cloudflare-workers-feat/12689
+  title: 'unkernel: 실제 Linux 커널을 브라우저 및 Cloudflare Workers에서 부팅하는 프로젝트 (feat. 에이전트용 격리 환경)'
+  author: 9bow
+  publishedAt: 2026-11-30T16:00:20+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/c/6/c6ba24a9985798ee5c83b06b842f6f6339889908_2_1028x685.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+기존에 브라우저나 서버리스 환경에서 리눅스 프로그램을 실행하려면 전체 시스템을 에뮬레이션하여 속도가 느려지거나, 실행 환경에 맞춰 프로그램을 다시 빌드해야 하는 한계가 있었다. unkernel은 이러한 문제를 해결하기 위해 실제 리눅스 커널을 WebAssembly로 컴파일하고, 사용자 프로그램만 에뮬레이터 위에서 실행하는 방식을 채택했다.
+
+이 프로젝트는 리눅스 커널의 시스템 콜, 스케줄러, 메모리 관리 및 TCP/IP 스택 등을 WASM으로 직접 실행한다. 덕분에 시스템 콜이나 fork 비용이 네이티브에 가까운 수준으로 유지되지만, 계산 위주의 작업은 네이티브보다 느리다는 특징이 있다. 사용자 프로그램은 Zig로 작성된 CPU 에뮬레이터 위에서 동작하며, 이를 통해 Alpine이나 Debian의 arm64 패키지를 재빌드 없이 그대로 사용할 수 있다.
+
+최근 한 개발자는 unkernel을 수정하여 Cloudflare Workers의 Durable Object 환경에서 Debian을 부팅하는 사례를 공개했다. 비록 메모리 제한이나 JIT 미사용 같은 제약이 따르지만, 컨테이너 없이 서버리스 환경에서 실제 리눅스 사용자 공간을 활용할 수 있다는 가능성을 보여준다. 현재 unkernel은 초기 단계로 API 변화가 잦을 수 있으며, 브라우저 데모 외에도 CLI 및 TypeScript SDK를 함께 제공하고 있다.
+
+---
+
+원문: [unkernel: 실제 Linux 커널을 브라우저 및 Cloudflare Workers에서 부팅하는 프로젝트 (feat. 에이전트용 격리 환경)](https://discuss.pytorch.kr/t/unkernel-linux-cloudflare-workers-feat/12689)

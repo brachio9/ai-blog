@@ -1,0 +1,44 @@
+---
+title: 모델의 추론 능력을 깨우는 스위치, 교사는 지식이 아니라 사고를 조절한다
+category: papers
+axis: serving
+format: explainer
+summary: 모델 학습에서 교사 모델은 지식을 전달하는 존재가 아니라 사고의 양을 조절하는 스위치 역할을 한다. 연구 결과에 따르면 모델을 교사의 답변과 멀어지게 유도할 때 오히려 더 깊은 추론이 발생한다.
+publishedAt: 2026-12-01T22:00:02+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://huggingface.co/papers/2611.38946
+  title: Privileged Teachers Were Never About Teaching Knowledge:They Were Thinking Switches All Along
+  author: Qiangqiang He
+  publishedAt: 2026-11-28T09:00:00+0900
+  words: 8036
+paper:
+  arxivId: '2611.38946'
+  authors:
+  - Qiangqiang He
+  - Jin Li
+  - Mingxuan Du
+  - Benfeng Xu
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 3
+---
+
+기존의 On-Policy Self-Distillation(OPSD) 방식은 교사 모델이 가진 지식을 학생 모델에게 전달하는 과정으로 해석되어 왔다. 하지만 이번 연구는 이러한 해석에 의문을 제기한다. 단순히 교사의 답변을 모방하도록 학습시키면 오히려 추론 성능이 저하되고 답변의 길이가 짧아지는 현상이 관찰되었다. 반면 OPSD에서 채택한 방식은 학생 모델을 교사의 답변과 의도적으로 멀어지게 유도하며 성능을 개선했다.
+
+저자들은 이러한 현상의 핵심 원인을 분석했다. 교사의 답변에 지나치게 맞추려 하면 모델이 덜 생각하게 되지만, 교사의 답변에서 벗어나려 할 때 모델은 더 많이 생각하게 된다는 것이다. 이를 검증하기 위해 연구팀은 학생 모델을 교사의 답변으로부터 의도적으로 멀어지게 만드는 Teacher Reversal Alignment(TRA) 기법을 도입했다.
+
+저자들의 주장에 따르면 TRA를 적용했을 때 Qwen3 모델 시리즈에서 추론 성능과 답변 길이가 일관되게 향상되었다. 특히 주목할 점은 교사의 정답이 완전히 무관한 경우에도 이러한 성능 향상이 유지되었다는 것이다. 이는 특정 작업에 대한 정답 지식이 없더라도 모델의 사고 과정을 자극할 수 있음을 시사한다.
+
+결론적으로 교사 모델은 학생에게 무엇을 생각해야 하는지 가르치는 지식 제공자가 아니다. 대신 모델이 얼마나 깊게 생각할지를 결정하는 '사고의 스위치' 역할을 수행한다. 이 연구는 모델의 추론 능력을 극대화하기 위해 지식의 전수보다 사고의 자극이 중요하다는 사실을 보여준다.
+
+---
+
+원문: [Privileged Teachers Were Never About Teaching Knowledge:They Were Thinking Switches All Along](https://huggingface.co/papers/2611.38946)

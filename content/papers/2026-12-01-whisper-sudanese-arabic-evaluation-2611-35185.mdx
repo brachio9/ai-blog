@@ -1,0 +1,40 @@
+---
+title: 수단 아랍어 음성 인식 성능 평가의 함정과 정확한 측정 방법
+category: papers
+axis: voice
+format: explainer
+summary: 기존의 아랍어 음성 인식 성능 지표는 텍스트 정규화나 데이터 분할 방식이 불투명하여 비교가 어려운 경우가 많았다. 본 연구는 Whisper 모델을 활용해 수단 아랍어 인식 성능을 엄격한 프로토콜로 재평가하고 데이터 품질 문제를 지적한다.
+publishedAt: 2026-12-01T22:00:02+0900
+tags:
+- LoRA
+- ASR
+- Whisper
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.35185
+  title: What Is in a WER? Reproducible Evaluation of Whisper for Sudanese Arabic
+  author: Saifuddin Ahmed Abdelgadir Hamed
+  publishedAt: 2026-11-30T14:00:00+0900
+  words: 5011
+paper:
+  arxivId: '2611.35185'
+  authors:
+  - Saifuddin Ahmed Abdelgadir Hamed
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 2
+---
+
+아랍어 방언 음성 인식 연구에서 발표되는 단어 오류율(WER)은 텍스트 정규화나 디코딩 설정, 데이터 분할 방식이 명시되지 않아 실제 모델 선택에 활용하기 어려운 측면이 있다. 연구진은 이를 해결하기 위해 수단 아랍어 데이터를 기반으로 Whisper 모델의 성능을 재평가하는 표준화된 프로토콜을 수립했다.
+
+연구진은 공개된 파인튜닝 체크포인트를 독립적으로 실행하여 기존 보고된 수치와 유사한 결과를 재현하는 데 성공했다. 특히 아랍어 철자 정규화가 인식 성능에 미치는 영향을 분석한 결과, 정규화 적용 시 교차 코퍼스 WER이 10.8~12.7포인트 낮아지는 것을 확인했다. 이는 많은 오류가 실제 인식 실패가 아니라 철자 관습의 차이에서 발생함을 시사한다.
+
+모델 비교 측면에서 Zero-shot 기반의 Whisper large-v3는 파인튜닝된 small 모델과 유사한 WER을 기록했으나 문자 오류율(CER)에서는 차이를 보였다. 또한 LoRA 적응 기술이 동일 코퍼스 내의 미학습 화자에게는 도움이 되지만, 서로 다른 수단 아랍어 테스트 세트에서는 유의미한 성능 향상을 가져오지 못했다는 점을 확인했다.
+
+마지막으로 연구진은 널리 사용되는 데이터셋 중 일부가 잘못된 전사 데이터와 매칭되어 있다는 사실을 발견했다. 분석 결과 약 85개의 행만이 올바르게 정렬되어 있었으며, 연구진은 이를 바로잡기 위한 데이터 분할과 정규화 도구, 평가 체크리스트를 공개했다.
+
+---
+
+원문: [What Is in a WER? Reproducible Evaluation of Whisper for Sudanese Arabic](https://arxiv.org/abs/2611.35185)

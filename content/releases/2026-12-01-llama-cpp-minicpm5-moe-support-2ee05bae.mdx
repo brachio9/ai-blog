@@ -1,0 +1,33 @@
+---
+title: llama.cpp에 MiniCPM5 MoE 모델 지원 추가
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp 최신 릴리스에서 MiniCPM5 MoE 모델에 대한 공식 지원이 추가되었다. 이번 업데이트를 통해 해당 모델의 토크나이저 설정 및 Gating 메커니즘이 최적화되었다.
+publishedAt: 2026-12-01T22:00:02+0900
+tags:
+- Codex
+- speculative decoding
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b12847
+  title: b12847
+  author: github-actions[bot]
+  publishedAt: 2026-11-30T03:11:59+0900
+  words: 798
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 llama.cpp b12847 업데이트의 핵심은 MiniCPM5 MoE 모델의 통합이다. 개발팀은 해당 모델을 원활하게 실행할 수 있도록 전용 지원을 추가했으며, 특히 모델 변환 과정에서 사용되는 토크나이저 설정과 Hugging Face의 BOS(Beginning of Sentence) 설정을 유지하는 기능을 포함했다.
+
+기술적인 세부 사항으로는 MiniCPM5 MoE의 Gating 메커니즘이 기본적으로 sigmoid로 설정되었으며, DSpark 시작 옵션에 대한 설명이 보강되었다. 또한 Metal Fusion 기반라인의 업데이트와 더불어 모델 변환 및 그래프 검토 과정이 개선되었다.
+
+이번 업데이트는 MiniCPM5 MoE 모델을 사용하는 사용자들에게 중요한 변화를 제공한다. 다만 이번 릴리스에서는 모델 및 추측성 디코딩(Speculative Decoding) 관련 문서 변경 사항은 제외되었으며, 일부 테스트 코드의 수정이 포함되었다. 이번 업데이트는 전체 변경 사항 중 일부만을 요약한 것이며 상세 내용은 공식 릴리스 노트를 참조해야 한다.
+
+---
+
+원문: [b12847](https://github.com/ggml-org/llama.cpp/releases/tag/b12847)
