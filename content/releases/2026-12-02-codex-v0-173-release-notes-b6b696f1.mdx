@@ -1,0 +1,35 @@
+---
+title: 'Codex 0.173.0 업데이트: 터미널 렌더링 개선 및 MCP 연결 최적화'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: Codex 0.173.0 버전에서는 터미널 내 마크다운 렌더링과 상태 표시줄 정렬 기능이 강화되었다. 또한 MCP 연결 공유 및 보안 정책 관련 기능이 추가되어 개발 환경의 편의성과 안정성이 향상되었다.
+publishedAt: 2026-12-02T22:00:01+0900
+tags:
+- Codex
+- MCP
+draft: false
+source:
+  url: https://github.com/openai/codex/releases/tag/rust-v0.173.0
+  title: 0.173.0
+  author: github-actions[bot]
+  publishedAt: 2026-12-02T11:16:28+0900
+  words: 1109
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 터미널 환경에서의 시각적 요소 개선이다. 이제 사용자 정의 상태 표시줄에서 항목을 왼쪽, 중앙, 오른쪽으로 정렬하거나 터미널 너비에 맞춰 배치할 수 있다. 또한 Mermaid 플로우차트의 다중 행 레이블이나 수식의 특정 기호 렌더링이 개선되어 복잡한 다이어그램을 더 정확하게 표현할 수 있게 되었다.
+
+개발 생산성을 높이는 기능도 포함되었다. MCP 연결을 기본적으로 공유하며 이전 방식의 로컬 서버를 지원하도록 변경되었고, 도구 실행 전 검사(PreToolUse) 실패 시 도구 실행을 차단하는 기능이 추가되었다. 관리자는 설정 파일을 통해 데몬 업데이트를 제어할 수 있으며, OAuth 엔드포인트 자동 탐색 기능도 강화되었다.
+
+사용자 경험을 개선하는 버그 수정과 성능 최적화도 이루어졌다. 파일 변경 시 사이드바 미리보기가 즉각 갱신되고, 이미지 경로 붙여넣기 시 원본 삭제와 관계없이 파일이 유지되는 등 파일 처리 관련 안정성이 확보되었다. 또한 설치 시 다운로드 크기를 줄이기 위해 npm 패키지 구조를 최적화하는 작업이 포함되었다.
+
+이 요약은 릴리즈 노트의 주요 변경 사항 중 일부만을 발췌한 것이며, 전체 변경 사항은 공식 릴리즈 노트를 통해 확인할 수 있다.
+
+---
+
+원문: [0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0)

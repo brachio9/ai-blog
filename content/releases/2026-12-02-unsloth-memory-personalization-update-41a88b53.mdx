@@ -1,0 +1,39 @@
+---
+title: 'Unsloth 업데이트: 메모리 기능과 개인화 설정 강화'
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 메모리 및 개인화 기능을 대폭 강화한 대규모 업데이트를 발표했다. 이번 업데이트는 대화의 맥락 유지와 모델 설정의 지속성을 개선하는 데 중점을 두었다.
+publishedAt: 2026-12-02T22:00:01+0900
+tags:
+- MCP
+- vLLM
+- quantization
+- LoRA
+- GRPO
+- DPO
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta
+  title: Memory + Personalization
+  author: shimmyshimmer
+  publishedAt: 2026-11-30T23:57:29+0900
+  words: 296
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Unsloth는 이번 업데이트를 통해 사용자가 대화 중에 메모리 기능을 직접 켜고 끌 수 있는 기능을 도입했다. 특히 개인적인 기억과 프로젝트 기반의 기억을 구분하여 관리할 수 있게 되어, 복잡한 작업 환경에서도 더욱 정교한 컨텍스트 관리가 가능해졌다.
+
+성능 측면에서는 다양한 모델과 작업에서 속도 향상이 확인되었다. Unsloth 측은 A100 환경에서 GRPO 디코딩이 최대 7배, L4에서 온라인 DPO/GKD가 최대 7.7배 빨라졌다고 주장한다. 또한 FLUX.3 및 Wan 모델의 생성 속도 개선과 더불어 이미지 및 비디오 생성 최적화도 포함되었다.
+
+사용자 편의성을 위한 인터페이스 개선도 눈에 띈다. 새로운 커맨드 팔레트를 통해 모델, 기술, 권한 등에 빠르게 접근할 수 있으며, 시스템 프롬프트와 모델 설정이 새로운 대화에서도 유지되도록 개선되었다. 대화 압축 시 도구 기반 답변이나 첨부 파일을 유지하는 기능도 추가되어 긴 대화의 흐름을 끊지 않도록 돕는다.
+
+이번 업데이트는 메모리 및 개인화 기능 외에도 수백 개의 변경 사항을 포함하고 있다. 여기에는 GPU 메모리 관리 개선, 멀티 GPU 학습 지원, 그리고 Windows 및 Mac 등 다양한 OS와의 호환성 개선이 포함되어 있으나, 이번 글에서는 핵심적인 메모리 및 성능 개선 사항 위주로만 다룬다.
+
+---
+
+원문: [Memory + Personalization](https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta)

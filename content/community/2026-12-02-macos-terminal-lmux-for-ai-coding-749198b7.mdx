@@ -1,0 +1,31 @@
+---
+title: Claude Code와 Codex를 위한 가벼운 macOS 터미널 lmux
+category: community
+axis: vibe-coding
+format: explainer
+summary: Claude Code와 Codex를 사용할 때 발생하는 터미널의 무거움을 해결하기 위해 개발된 macOS 전용 터미널 앱이다. 불필요한 기능을 제거하고 핵심 기능에 집중하여 리소스 소모를 최소화했다.
+publishedAt: 2026-12-02T22:00:01+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://news.hada.io/topic?id=38223&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+  title: 'Show GN: lmux - 가볍고 한글 입력이 안 깨지는 Claude Code·Codex용 macOS 터미널'
+  author: sooftware
+  publishedAt: 2026-12-02T11:15:10+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+개발자는 Claude Code와 Codex를 여러 세션에서 동시에 실행할 때 터미널이 점점 무거워지는 문제를 해결하기 위해 lmux를 직접 제작했다. 기존에 사용하던 cmux는 M4 Pro 기준에서 가만히 두어도 CPU를 7~8% 점유하는 문제가 있었고, 개발자는 내장 브라우저나 SSH 워크스페이스 같은 기능이 필요하지 않다고 판단했다.
+
+lmux는 libghostty를 기반으로 Swift를 사용하여 처음부터 새로 짠 네이티브 앱이다. macOS 14 이상 및 Apple silicon 환경에서 작동하며 MIT 라이선스로 공개되었다. 개발자는 매일 사용하는 핵심 기능만 남겨서 성능을 최적화했다.
+
+이 소프트웨어는 brew를 통해 설치하거나 GitHub Releases에서 dmg 파일을 내려받아 사용할 수 있다. 가벼운 환경에서 AI 코딩 도구를 활용하려는 사용자에게 적합한 선택지다.
+
+---
+
+원문: [Show GN: lmux - 가볍고 한글 입력이 안 깨지는 Claude Code·Codex용 macOS 터미널](https://news.hada.io/topic?id=38223&utm_source=geeknews&utm_medium=rss&utm_campaign=news)

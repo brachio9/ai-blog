@@ -1,0 +1,53 @@
+---
+title: '데이터 없이 스스로 진화하는 LLM 학습법: OPSE'
+category: papers
+axis: serving
+format: explainer
+summary: 데이터 없이 모델 스스로 문제를 생성하고 해결하며 성능을 높이는 OPSE 기법을 소개한다. 모델이 스스로 놓칠 수 있는 전략을 힌트로 포함한 문제로 변환하여 학습 효율을 극대화한다.
+publishedAt: 2026-12-02T22:00:01+0900
+tags:
+- distillation
+- GRPO
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.00577
+  title: Zero-Data On-Policy Self-Evolution of Large Language Models
+  author: Jiashuo Sun
+  publishedAt: 2026-11-30T09:00:00+0900
+  words: 18089
+  image: https://arxiv.org/html/2612.00577v1/method.png
+paper:
+  arxivId: '2612.00577'
+  authors:
+  - Jiashuo Sun
+  - Xueqiang Xu
+  - Hao Zhang
+  - Chengsong Huang
+  - Shaokun Zhang
+  - Yixuan Xie
+  - Heng Wang
+  - Pengcheng Jiang
+  - Tao Feng
+  - Jiaxuan You
+  - Jiaxin Huang
+  - Shaowen Wang
+  - Jiawei Han
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 4
+  popularity:
+    kind: hf-upvotes
+    count: 18
+---
+
+기존의 온폴리시 자기 증류(OPSD) 방식은 모델의 자체 생성 결과에 감독 역할을 할 특권 정보가 필요하며, 모델의 상태에 따라 효과적인 학습 쌍을 구성하기 어렵다는 한계가 있다. 이를 해결하기 위해 제안된 OPSE는 모델이 스스로 문제를 생성하는 합성기 역할을 수행하며, 해결사로서 간과할 수 있는 전략을 힌트로 포함하는 방식이다.
+
+OPSE는 모델이 생성한 답변 중 가장 빈번한 답변을 유지하면서도 정답의 비중을 높이는 방향으로 보상을 설계한다. 학습 과정에서 학생 모델은 생성된 문제와 힌트 쌍을 통해 학습하며, 매 라운드 업데이트된 학생 모델이 다음 라운드의 기초가 된다. 이 과정은 학생 모델의 초기 응답에서 낮은 차이를 보이는 문제와 힌트 쌍을 우선적으로 활용한다.
+
+저자들의 주장에 따르면, OPSE는 세 가지 모델 제품군과 네 가지 수학 벤치마크에서 단 한 번의 학습으로 평균 정확도를 1.5~3.3점 향상시켰다. 이는 기존의 제로 데이터 베이스라인이나 OPSD 방식보다 높은 수치이다. 특히 Qwen3-4B 모델의 경우, 학습 전 55.7%였던 정확도가 한 번의 학습 후 59.0%, 세 번 후 62.6%로 상승한 것으로 보고되었다.
+
+---
+
+원문: [Zero-Data On-Policy Self-Evolution of Large Language Models](https://huggingface.co/papers/2612.00577)

@@ -1,0 +1,41 @@
+---
+title: Cholesky 업데이트 비용을 획기적으로 줄이는 $O(r^2)$ 알고리즘
+category: papers
+axis: serving
+format: explainer
+summary: 순차적 베이지안 방법에서 발생하는 $O(r^3)$ 재계산 비용을 $O(r^2)$로 줄이는 새로운 업데이트 기법이 제안되었다. 이 방법은 기존의 불필요한 연산을 제거하여 대규모 행렬 계산의 효율성을 극대화한다.
+publishedAt: 2026-12-02T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.00246
+  title: 'It Cancels: $O(r^2)$ Cholesky Updates for Whitened Operators'
+  author: Anupama Sridhar
+  publishedAt: 2026-12-02T14:00:00+0900
+  words: 40287
+paper:
+  arxivId: '2612.00246'
+  authors:
+  - Anupama Sridhar
+  - Jack Shi
+  - Ravi Deshpande
+  - Jack Li
+  - Michael Snyder
+  - Alexander Johansen
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+많은 순차적 베이지안 방법은 커널이나 정밀도 행렬의 Cholesky 인자인 $L$을 활용하여 화이트닝된 연산자 $A_w$를 유지한다. 하지만 행렬이 랭크-1 변화를 일으킬 때마다 기존 방식은 전체를 다시 계산해야 했으며, 이는 특히 내추럴 그래디언트 방법에서 전체 반복 시간의 상당 부분을 차지하는 병목 현상의 원인이 되었다.
+
+저자들은 이러한 높은 계산 비용이 불필요하다는 점을 증명했다. 일단 $A_w$가 형성되면 $L$의 중간 인자들이 증강된 Givens 회전에서 양쪽으로 정확히 상쇄된다. 이를 활용하면 업데이트된 연산자를 $O(r^2)$ 시간 내에 복구할 수 있으며, 이는 기존의 $O(r^3)$ 재계산 방식보다 훨씬 효율적이다.
+
+저자들의 주장에 따르면, 이 방법은 스트리밍 희소 가우시안 프로세스 회귀, 온라인 베이지안 최적화, 내추럴 그래디언트 전처리 등 다양한 시나리오에서 전체 재계산과 동일한 정확도를 유지하면서도 최대 5.4배의 속도 향상을 달성했다. 특히 대규모 행렬에서 성능 차이가 두드러지며, 특정 조건에서는 최대 113.4배의 속도 향상을 기록했다고 주장한다.
+
+이 연구는 이론적 유도뿐만 아니라 C++, CUDA/Triton, MLX/Metal 등 다양한 환경에서의 구현을 포함하고 있다. 이를 통해 더 큰 곡률 차트와 낮은 테스트 MSE를 동일한 시간 예산 내에서 확보할 수 있게 된다.
+
+---
+
+원문: [It Cancels: $O(r^2)$ Cholesky Updates for Whitened Operators](https://arxiv.org/abs/2612.00246)
