@@ -1,0 +1,33 @@
+---
+title: 'Claude Code v2.1.335 업데이트: 터미널 기반 MCP 연결 및 개발 편의성 강화'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: Claude Code의 최신 업데이트는 터미널에서 원격 MCP 서버를 추가하는 기능과 개발 생산성을 높이는 UI 개선에 집중했다. 또한 리눅스 데스크톱 지원 및 조직 관리용 플러그인 기능이 강화되었다.
+publishedAt: 2026-12-03T22:00:06+0900
+tags:
+- Claude Code
+- MCP
+draft: false
+source:
+  url: https://github.com/anthropics/claude-code/releases/tag/v2.1.335
+  title: v2.1.335
+  author: claude-code-publisher[bot]
+  publishedAt: 2026-12-03T09:17:36+0900
+  words: 2782
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 터미널 환경에서의 확장성이다. 이제 유료 플랜 사용자는 `claude mcp add --web` 명령어를 통해 원격 MCP 서버를 claude.ai 커넥터로 간편하게 추가할 수 있다. 또한 `/model`, `/effort`, `/mcp` 등 주요 명령어에 탭 완성 기능이 도입되어 입력 편의성이 개선되었으며, VS Code 외부나 넓은 창 환경에서 파일 경로를 클릭하면 해당 파일이 채팅 옆에 바로 표시되는 기능이 추가되었다.
+
+개발자 경험을 위한 세부적인 기능 개선도 포함되었다. `/claude-api harness-audit` 명령어를 통해 이전 모델용으로 작성된 에이전트 코드의 루프 제한이나 컨텍스트 관리 문제를 찾아내고 수정 제안을 받을 수 있다. 또한 리눅스 데스크톱 사용자들을 위한 `/desktop` 및 `claude --desktop` 명령 지원이 추가되었으며, 조직 단위에서 필수적으로 요구하는 플러그인을 확인하는 기능이 강화되었다.
+
+시스템 안정성 및 버그 수정 측면에서도 많은 개선이 이루어졌다. 모바일 앱에서 모델 버튼이 제대로 갱신되지 않던 문제나, 자가 호스팅 러너에서 세션이 아카이브될 때 발생하는 오류, 그리고 차트 데이터가 잘못 표시되던 버그들이 수정되었다. 이번 업데이트는 전체 변경 사항 중 핵심적인 기능 개선 위주로 요약된 것이며, 세부적인 버그 수정 사항은 공식 릴리즈 노트를 참조해야 한다.
+
+---
+
+원문: [v2.1.335](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)

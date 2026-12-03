@@ -1,0 +1,34 @@
+---
+title: k-means의 속도를 획기적으로 높이는 미니배치 클러스터링 기법, e-means
+category: community
+axis: serving
+format: explainer
+summary: Meta FAIR 연구진이 발표한 e-means는 미니배치와 지수 이동 평균(EMA)을 활용해 k-means의 학습 속도를 개선한 알고리즘이다. 기존 Lloyd 알고리즘 대비 훨씬 적은 반복으로 유사한 성능을 낼 수 있다.
+publishedAt: 2026-12-03T22:00:06+0900
+tags:
+- quantization
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/e-means-meta-fair-k-means-25-epoch-10-1-epoch/12726
+  title: 'e-means: Meta FAIR가 공개한, k-means의 25 epoch 오차를 10분의 1 epoch로 따라잡는 미니배치 클러스터링 기법에 대한 연구'
+  author: 9bow
+  publishedAt: 2026-12-03T20:00:50+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/1/e/1ef7f8f9b53a9c0c87b4bb6972b745cae7484e8f_2_1028x637.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 표준적인 k-means 알고리즘인 Lloyd 방식은 데이터 전체를 한 번 훑는 단위를 1 epoch로 계산하며, 보통 25회 정도의 반복을 거친다. 하지만 Meta FAIR 연구진은 이를 전체 배치 최적화에 의존하는 방식이라 정의하고, 미니배치 기반의 새로운 갱신 규칙을 제안했다.
+
+e-means는 VQ-VAE의 코드북 학습에서 사용되는 지수 이동 평균(EMA) 갱신 방식을 k-means에 도입했다. 연구진은 이를 고정된 데이터셋에 맞게 조정했으며, 배치 크기와 스텝 크기를 데이터 수와 클러스터 수에 따라 결정하는 스케일링 법칙을 적용했다. 여기에 코사인 스케줄과 dead cluster 복구 기능을 더해 성능을 끌어올렸다.
+
+Meta FAIR 연구진은 이 기법을 통해 임베딩 데이터셋에서 Lloyd 알고리즘이 25 epoch에 도달하는 테스트 오차를 0.7~1.6 epoch 만에 달성했다고 주장한다. 또한 GPU 환경에서 Flash-KMeans 대비 최대 102.1배 빠른 속도를 기록했다는 연구 결과를 발표했다.
+
+해당 알고리즘은 Faiss 라이브러리에 포함되어 있으며, 누구나 사용할 수 있도록 공개되었다. 다만 논문 v2에서 설명하는 비용 기반의 dead cluster 복구 기능은 최신 메인 브랜치에서만 확인 가능하다.
+
+---
+
+원문: [e-means: Meta FAIR가 공개한, k-means의 25 epoch 오차를 10분의 1 epoch로 따라잡는 미니배치 클러스터링 기법에 대한 연구](https://discuss.pytorch.kr/t/e-means-meta-fair-k-means-25-epoch-10-1-epoch/12726)

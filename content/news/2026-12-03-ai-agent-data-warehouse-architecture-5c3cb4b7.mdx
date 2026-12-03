@@ -1,0 +1,44 @@
+---
+title: AI 에이전트 구축 시 모든 사내 시스템을 직접 연결하면 안 되는 이유
+category: news
+axis: agent
+format: explainer
+summary: 데이터 회사 Fivetran의 CEO George Fraser는 모든 사내 툴을 AI에 직접 연결하는 방식을 '안티 패턴'으로 정의한다. 대신 기존 데이터 웨어하우스와 dbt 모델을 활용하여 AI에게 데이터 지도를 제공하는 구조를 제안한다.
+publishedAt: 2026-12-03T22:00:06+0900
+draft: false
+source:
+  url: https://www.youtube.com/watch?v=3SD5XFUoA0o
+  title: AI에 회사 시스템을 전부 연결하면 안 되는 이유 | George Fraser
+  publishedAt: 2026-12-03T07:00:20+0900
+  image: https://i.ytimg.com/vi/3SD5XFUoA0o/hqdefault.jpg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Tech Bridge 채널의 영상이다. 이 글은 **영상 설명란만 보고** 추린 것이다 — 영상에서 실제로 무슨 말을 하는지는 확인하지 않았다.
+
+많은 기업이 AI에게 회사 데이터를 학습시키기 위해 세일즈포스, 지라, 슬랙과 같은 다양한 툴을 MCP로 직접 연결하려 한다. 하지만 George Fraser는 이러한 방식이 효율적이지 않다고 지적하며, 데이터 팀이 이미 구축해 놓은 인프라를 활용하는 것이 핵심임을 강조한다.
+
+그는 데이터 팀이 관리하는 웨어하우스와 dbt 모델 위에 AI를 얹는 방식을 권장한다. AI에게는 데이터베이스 내부의 AGENTS 스키마를 통해 데이터의 지도를 제공하는 것이 훨씬 효과적이며, 비정형 데이터 역시 동일한 데이터베이스 내에서 관리되어야 한다고 주장한다.
+
+이러한 구조를 바탕으로 Fivetran은 5시간 만에 F1 분석 에이전트 데모를 제작하는 데 성공했다. 이는 데이터 팀이 데이터의 맥락을 관리하고 AI가 이를 활용하게 만드는 구조가 중요하다는 것을 보여준다.
+
+**목차** (영상 설명란의 챕터)
+
+- 00:00 다 연결하지 마라
+- 00:23 BI는 죽었다, 데이터 팀의 새 일
+- 01:08 Ramp·Stripe·DoorDash·OpenAI·Anthropic의 공통점
+- 02:09 MCP로 다 붙이면 안 되는 이유
+- 04:07 Fivetran은 이렇게 쓴다
+- 04:44 지도는 데이터베이스 안에: AGENTS 스키마
+- 06:31 비정형 데이터도 같은 DB에
+- 06:57 5시간 만에 만든 F1 분석가
+- 08:48 가장 발전한 드라이버는?
+- 10:26 데이터 팀이 맥락을 맡아라
+
+---
+
+원문: [AI에 회사 시스템을 전부 연결하면 안 되는 이유 | George Fraser](https://www.youtube.com/watch?v=3SD5XFUoA0o)

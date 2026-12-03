@@ -1,0 +1,45 @@
+---
+title: 멀티모달 모델이 왜 자꾸 엉뚱한 소리를 할까? 프롬프트 유도 환각 현상 분석
+category: papers
+axis: serving
+format: explainer
+summary: 멀티모달 모델(LVLM)이 시각 정보보다 텍스트 지시사항에 과도하게 의존하여 발생하는 환각 현상을 분석했다. 연구진은 이를 해결하기 위해 프롬프트의 영향력을 억제하고 시각적 근거에 집중하도록 만드는 학습 프레임워크를 제안한다.
+publishedAt: 2026-12-03T22:00:06+0900
+tags:
+- fine-tuning
+- DPO
+draft: false
+source:
+  url: https://arxiv.org/abs/2604.21911
+  title: 'When Prompts Override Vision: Prompt-Induced Hallucinations in LVLMs'
+  author: Pegah Khayatan
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 12757
+  image: https://arxiv.org/html/2604.21911v2/Figures/MitigatingHallucinations/hallilu2.png
+paper:
+  arxivId: '2604.21911'
+  authors:
+  - Pegah Khayatan
+  - Jayneel Parekh
+  - Arnaud Dapogny
+  - Mustafa Shukor
+  - Alasdair Newson
+  - Matthieu Cord
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 3
+---
+
+최근 멀티모달 모델은 뛰어난 성능을 보여주고 있지만, 입력된 이미지와 상관없는 내용을 출력하는 환각 현상에는 여전히 취약하다. 기존 연구들은 이러한 원인을 시각 모델의 한계나 언어 모델의 지배력 때문으로 꼽았으나, 어떤 요소가 결정적인 역할을 하는지에 대한 명확한 분석은 부족했다.
+
+연구진은 환각의 원인을 파악하기 위해 HalluScope라는 벤치마크를 구축하여 분석을 진행했다. 분석 결과, 환각은 주로 텍스트 기반의 사전 지식이나 배경 지식에 과도하게 의존할 때 발생하며, 특히 텍스트 지시사항을 통해 주입되는 정보가 큰 영향을 미치는 것으로 나타났다.
+
+이러한 문제를 해결하기 위해 연구진은 HalluVL-DPO라는 미세 조정 프레임워크를 제안했다. 이는 모델이 환각이 포함된 답변보다 시각적 근거가 확실한 답변을 선호하도록 유도하는 선호도 최적화 방식이다.
+
+저자들의 주장에 따르면, 이 최적화 기법을 적용한 모델은 특정 환각 사례를 효과적으로 억제하면서도 다른 환각 벤치마크나 시각적 능력 평가에서 성능을 유지하거나 오히려 개선하는 결과를 보여주었다.
+
+---
+
+원문: [When Prompts Override Vision: Prompt-Induced Hallucinations in LVLMs](https://arxiv.org/abs/2604.21911)

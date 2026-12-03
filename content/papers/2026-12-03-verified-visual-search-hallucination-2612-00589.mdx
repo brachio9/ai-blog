@@ -1,0 +1,43 @@
+---
+title: 시각적 검색의 고질적 문제인 환각 현상을 해결하는 VERVE 프레임워크
+category: papers
+axis: retrieval
+format: explainer
+summary: 고해상도 이미지 검색에서 발생하는 환각 현상을 측정하고 완화하기 위한 VERVE 프레임워크를 제안한다. 이 프레임워크는 타겟 존재 여부를 검증하는 능력을 강화하여 모델의 변별력을 높인다.
+publishedAt: 2026-12-03T22:00:06+0900
+tags:
+- GRPO
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.00589
+  title: 'VERVE: Verified Visual Search'
+  author: Rui Xiao
+  publishedAt: 2026-12-01T09:00:00+0900
+  words: 25531
+  image: https://arxiv.org/html/2612.00589v1/verve_teaser.png
+paper:
+  arxivId: '2612.00589'
+  authors:
+  - Rui Xiao
+  - Yiran Huang
+  - Stephan Alaniz
+  - Zeynep Akata
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 17
+---
+
+최근의 시각적 검색 기술은 고해상도 이미지에서 인식 성능을 높였으나, 검색 결과가 없는 상황에서도 억지로 결과를 찾아내려는 환각 현상의 부작용을 초래했다. 연구진은 이러한 인식과 환각 사이의 트레이드오프를 측정하고 완화하기 위한 프레임워크인 VERVE를 도입했다.
+
+연구진은 긍정적인 검색 쿼리와 대응하는 대상이 없는 부정적 쿼리를 쌍으로 구성한 VERVE-MCQ 벤치마크를 구축했다. 이를 통해 최신 시각적 검색 모델들이 오히려 기본 모델보다 낮은 성능을 보인다는 점을 발견했으며, 이는 모델이 변별력을 잃고 있음을 시사한다.
+
+이 문제를 해결하기 위해 연구진은 GRPO 기반의 VERVE-Train 방식을 제안했다. 이는 모델이 대상이 존재한다고 가정하는 대신, 존재 여부를 검증하도록 학습시키는 방식이다. 저자들의 주장에 따르면, 이 방식으로 학습된 Qwen3.5-9B 모델이 Gemini-3.7-Flash보다 VERVE-MCQ에서 13.8% 높은 성능을 기록했으며, 다양한 벤치마크에서 환각 현상을 효과적으로 줄였다.
+
+---
+
+원문: [VERVE: Verified Visual Search](https://huggingface.co/papers/2612.00589)

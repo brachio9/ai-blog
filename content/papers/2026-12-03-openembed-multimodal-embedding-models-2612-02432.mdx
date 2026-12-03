@@ -1,0 +1,44 @@
+---
+title: 오픈 데이터로 학습한 고성능 멀티모달 임베딩 모델 OpenEmbed 공개
+category: papers
+axis: retrieval
+format: explainer
+summary: 연구진은 데이터와 학습 레시피를 모두 공개한 멀티모달 임베딩 모델 시리즈인 OpenEmbed를 발표했다. 이 모델은 Qwen3.5를 기반으로 하며 다양한 시각적 과제에서 뛰어난 성능을 보여준다.
+publishedAt: 2026-12-03T22:00:06+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.02432
+  title: 'OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights'
+  author: Yanqing Liu
+  publishedAt: 2026-12-02T14:00:00+0900
+  words: 25373
+  image: https://arxiv.org/html/2612.02432v1/fig2_pipeline.png
+paper:
+  arxivId: '2612.02432'
+  authors:
+  - Yanqing Liu
+  - Letian Zhang
+  - Huaxiu Yao
+  - Zeyu Zheng
+  - Yuyin Zhou
+  - Cihang Xie
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 3
+---
+
+현재 멀티모달 임베딩 모델 시장은 대형 기업의 폐쇄형 API나 일부 오픈 가중치 모델에 의존하고 있다. 하지만 많은 경우 학습 데이터나 세부 학습 과정이 공개되지 않아 재현성이 떨어진다는 한계가 있다. 연구진은 이러한 문제를 해결하기 위해 데이터와 코드, 가중치를 모두 공개하는 OpenEmbed 모델 시리즈를 선보였다.
+
+OpenEmbed는 0.8B에서 9B 규모의 모델로 구성되며, 122개의 데이터셋과 5,100만 개의 쿼리-타겟 쌍을 활용해 학습되었다. 연구진은 대조 학습과 디커플링 증류를 결합한 2단계 학습 방식을 사용하여 모델의 성능을 끌어올렸다. 특히 광범위한 과제 커버리지와 경량화된 시각적 적응 기술이 성능 향상의 핵심 요소로 작용했다.
+
+저자들의 주장에 따르면 OpenEmbed-9B 모델은 MMEB-V2 및 시각적 문서 관련 벤치마크에서 업계 선두 모델과 대등하거나 이를 능가하는 성능을 기록했다. 특히 OpenEmbed-2B 모델은 기존의 강력한 오픈 모델이었던 VLM2Vec-V2보다 이미지 및 시각적 문서 과제에서 더 높은 점수를 기록한 것으로 나타났다.
+
+연구진은 모델의 재현성을 보장하기 위해 학습에 사용된 데이터와 코드, 가중치를 모두 공개했다. 이는 멀티모달 임베딩 연구 분야에서 투명한 연구 환경을 조성하는 데 기여할 것으로 기대된다.
+
+---
+
+원문: [OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights](https://arxiv.org/abs/2612.02432)
