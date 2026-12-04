@@ -1,0 +1,36 @@
+---
+title: 'Claude Code v2.1.333 업데이트: 워크플로우 제어 및 플러그인 개발 기능 강화'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: Claude Code의 새로운 업데이트는 워크플로우 실행 제어와 플러그인 생태계 확장에 집중한다. 특히 멀티 에이전트 환경에서의 개별 제어와 개발자를 위한 세밀한 UI/데이터 접근 권한이 대폭 강화되었다.
+publishedAt: 2026-12-04T22:00:01+0900
+tags:
+- Claude Code
+- Copilot
+- MCP
+draft: false
+source:
+  url: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
+  title: v2.1.333
+  author: claude-code-publisher[bot]
+  publishedAt: 2026-12-01T07:30:49+0900
+  words: 5923
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 워크플로우 실행의 유연성이다. 이제 Claude는 여러 에이전트가 동시에 작동하는 워크플로우에서 특정 에이전트 하나만 중단시키고 나머지는 계속 실행할 수 있는 능력을 갖췄다. 이는 복잡한 태스크를 수행할 때 불필요한 리소스 낭비를 줄이고 작업의 연속성을 유지하는 데 큰 도움을 줄 것이다.
+
+플러그인 개발 환경도 대폭 개선되었다. 개발자들은 이제 `$.ui.render`를 통해 다른 플러그인을 감싸거나 스타일을 변경하는 등 더 정교한 UI 조작이 가능해졌으며, `$.http.stream`을 통해 실시간 스트리밍 응답을 처리할 수 있다. 또한 세션 데이터의 유지력과 접근성이 강화되어, 리와인드나 압축 과정에서도 플러그인의 상태 값이 보존되는 등 개발 편의성이 크게 향상되었다.
+
+사용자 경험과 시스템 안정성을 위한 세부 조정도 포함되었다. 코드 리뷰 시 기본 브랜치의 `REVIEW.md`를 자동으로 참조하는 기능이 추가되었고, PowerShell 파서의 중복 실행을 방지하는 설정이 도입되었다. 또한 사용자의 지출 한도에 도달했을 때 명확한 에러 코드를 제공하고, 응답이 없는 메시지가 만료될 때 알림을 표시하는 등 운영 안정성이 강화되었다.
+
+이번 릴리스 노트에는 수많은 변경 사항이 포함되어 있으나, 핵심은 에이전트 제어권의 세분화와 플러그인 개발자들에게 제공되는 인터페이스의 확장이다. 이번 업데이트는 Claude Code가 단순한 도구를 넘어 복잡한 워크플로우를 관리하는 플랫폼으로 진화하고 있음을 보여준다.
+
+---
+
+원문: [v2.1.333](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)

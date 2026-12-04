@@ -1,0 +1,39 @@
+---
+title: 'Hugging Face Transformers v5.25.0 업데이트: 신규 모델 및 로봇 제어 모델 추가'
+category: releases
+axis: serving
+format: explainer
+summary: Hugging Face의 Transformers 라이브러리가 v5.25.0으로 업데이트되며 새로운 대규모 언어 모델과 로봇 제어 모델을 지원한다. 이번 업데이트는 소프트웨어 엔지니어링용 모델부터 시각-언어-행동 모델까지 폭넓은 범위를 포괄한다.
+publishedAt: 2026-12-04T22:00:01+0900
+tags:
+- vLLM
+- SGLang
+- quantization
+- distillation
+- KV cache
+draft: false
+source:
+  url: https://github.com/huggingface/transformers/releases/tag/v5.25.0
+  title: Release v5.25.0
+  author: vasqu
+  publishedAt: 2026-12-02T03:05:19+0900
+  words: 5298
+  image: https://github.com/user-attachments/assets/54729412-44ef-48f6-8ea1-4b8d3d5c88bc
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 Amazon Ergo의 추가다. Ergo는 소프트웨어 엔지니어링과 에이전트 워크플로우를 위해 설계된 프런티어급 오픈 웨이트 모델이다. 1.1조 개의 파라미터를 가진 Mixture-of-Experts(MoE) 구조를 채택했으며, 100만 토큰의 긴 컨텍스트 창을 지원하여 복잡하고 긴 실행이 필요한 작업을 효율적으로 처리한다.
+
+Aleph Alpha의 후속 모델인 Kolibri 1.1과 MiniCPM5-15B-A2.5B 모델도 새롭게 포함되었다. Kolibri 1.1은 MoE 레이어와 슬라이딩 윈도우 어텐션을 유지하면서도 효율적인 인덱스 어텐션을 활용하며, MiniCPM5는 150억 개의 파라미터 중 25억 개를 활성화하는 MoE 구조를 통해 최적화된 성능을 제공한다.
+
+기술적인 측면에서 주목할 만한 것은 Physical Intelligence에서 개발한 로봇 조작용 시각-언어-행동 모델인 PI0.5의 지원이다. 이 모델은 PaliGemma 백본을 사용하여 카메라 이미지와 프롬프트를 읽고, Gemma 기반의 액션 전문가가 동작을 예측하는 구조를 가진다. 로봇 상태를 이산화하여 텍스트 프롬프트에 포함하는 방식 등 기존 모델 대비 개선된 구조를 갖추고 있다.
+
+이번 릴리즈는 다양한 최신 모델을 통합함으로써 개발자들이 더 넓은 범위의 태스크에서 최신 모델을 활용할 수 있는 기반을 마련했다. 이번 업데이트에는 위에서 언급한 주요 모델 외에도 여러 변경 사항이 포함되어 있으나, 핵심적인 추가는 소프트웨어 엔지니어링 및 로봇 제어 분야의 모델 지원이다.
+
+---
+
+원문: [Release v5.25.0](https://github.com/huggingface/transformers/releases/tag/v5.25.0)

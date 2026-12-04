@@ -1,0 +1,34 @@
+---
+title: 로컬 LLM 성능 평가를 위한 새로운 벤치마크 도구 공개
+category: community
+axis: domain
+format: explainer
+summary: 로컬 환경에서 LLM을 평가할 때 발생하는 불투명성과 비용 문제를 해결하기 위한 'Lokal LLM Bench'가 공개되었다. 이 도구는 단순 점수 제공을 넘어 상세한 추론 로그와 하드웨어 지표를 포함한다.
+publishedAt: 2026-12-04T22:00:01+0900
+tags:
+- vLLM
+- MMLU
+- LLM-as-a-judge
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/lokal-llm-bench-a-local-first-byok-benchmark-with-detailed-judge-reasoning/193030
+  title: 'Lokal LLM Bench: A local-first, BYOK benchmark with detailed judge reasoning'
+  author: Maximus1a
+  publishedAt: 2026-12-03T05:28:26+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/optimized/3X/4/f/4f710126a4aecaa89fb51fc0126d57c5c23059d6_2_690x296.png
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+Maximus1a는 기존 벤치마크가 결과만 보여주는 블랙박스 형태이거나 고비용 클라우드 API에 의존한다는 문제를 지적하며 Lokal LLM Bench를 개발했다. 이 도구는 8개 카테고리, 132개 태스크로 구성된 로컬 우선 벤치마크 세트이며 Docker 컨테이너를 통해 실행 환경과 UI를 한 번에 제공한다.
+
+이 벤치마크는 OpenRouter나 vLLM, Ollama 같은 로컬 서버를 연결해 사용할 수 있는 BYOK 방식을 지원한다. 평가 방식 또한 결정론적 방식과 LLM-as-a-judge 방식을 선택할 수 있으며, 단순 점수 외에도 각 태스크에 대한 상세한 추론 로그와 결과 매트릭스를 제공하는 것이 특징이다.
+
+개발자는 이 도구가 단순 암기 위주의 MMLU 스타일이 아니라 실제 추론과 지시 이행 능력을 확인하는 데 유용하다고 주장한다. 현재 Docker Hub와 Hugging Face를 통해 데이터셋과 실행 환경이 공개되어 있으며, 개발자는 아키텍처나 점수 산정 로직에 대한 피드백을 환영한다는 입장을 밝혔다.
+
+---
+
+원문: [Lokal LLM Bench: A local-first, BYOK benchmark with detailed judge reasoning](https://discuss.huggingface.co/t/lokal-llm-bench-a-local-first-byok-benchmark-with-detailed-judge-reasoning/193030)

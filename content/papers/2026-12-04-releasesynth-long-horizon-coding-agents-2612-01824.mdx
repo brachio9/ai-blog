@@ -1,0 +1,48 @@
+---
+title: 복잡한 소프트웨어 개발 과제를 학습 데이터로 변환하는 ReleaseSynth
+category: papers
+axis: agent
+format: explainer
+summary: 기존의 코딩 에이전트 학습 데이터가 단일 수정 사항에 치중되어 있다는 한계를 극복하기 위해 소프트웨어 버전 변화를 활용하는 방법론이다. ReleaseSynth는 대규모 버전 업데이트를 개별 실행 가능한 학습 태스크로 분해하고 합성하는 파이프라인을 제공한다.
+publishedAt: 2026-12-04T22:00:01+0900
+tags:
+- Claude Code
+- SWE-bench
+- fine-tuning
+- Terminal-bench
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.01824
+  title: 'ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents'
+  author: Man Ho Lam
+  publishedAt: 2026-12-02T14:00:00+0900
+  words: 13960
+  image: https://arxiv.org/html/2612.01824v1/overview.png
+paper:
+  arxivId: '2612.01824'
+  authors:
+  - Man Ho Lam
+  - Chaozheng Wang
+  - Zongjie Li
+  - Ting Peng
+  - Yulun Wu
+  - Hange Liu
+  - Jen-tse Huang
+  - Terry Yue Zhuo
+  - Michael R. Lyu
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+현재 코딩 에이전트의 평가 범위가 단순한 이슈 해결을 넘어 장기적인 소프트웨어 개발로 확장되고 있지만, 기존 학습 데이터는 여전히 작은 단위의 코드 수정에 집중되어 있다. 소프트웨어 릴리스는 더 넓은 범위의 개발 흐름과 핵심 기능을 포함하고 있으나, 전체 버전의 변화는 학습 태스크로 활용하기에는 너무 방대하다는 문제가 있다.
+
+연구진은 이러한 문제를 해결하기 위해 ReleaseSynth라는 파이프라인을 제안한다. 이 방식은 버전 간의 변화를 개별적인 변경 사항으로 분해하고, 핵심 기능의 씨앗을 추출하여 실행 가능한 학습 태스크로 합성하는 과정을 거친다. 연구진은 6,062개의 저장소에서 추출한 8,604개의 버전 변화를 활용하여 약 45,262개의 태스크를 구축했으며, 이들 태스크는 평균적으로 7개 파일에 걸쳐 400라인의 수정 사항을 포함한다.
+
+저자들의 주장에 따르면, DeepSeek-V4.1-Flash-1017 모델과 Claude Code를 활용해 이 중 19,461개의 태스크를 성공적으로 생성할 수 있었다. 이를 기반으로 Qwen 시리즈 모델을 파인튜닝한 결과, DeepSWE v1.1에서 Qwen3.6-27B 모델의 성능이 13.3%에서 33.3%로 상승했다는 결과가 제시되었다. 또한 이 학습 방식은 SWE-Bench Pro v2, Terminal-Bench 2.1, NL2Repo-Bench 등 다양한 벤치마크에서 성능 향상을 이끌어내며 기본 Qwen3.8-27B 모델을 능가했다고 저자들은 주장한다.
+
+---
+
+원문: [ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents](https://arxiv.org/abs/2612.01824)

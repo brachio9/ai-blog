@@ -1,0 +1,39 @@
+---
+title: 환각 현상으로 망가지는 AI 에이전트, 스스로 치유하게 만드는 ReAgent
+category: papers
+axis: agent
+format: explainer
+summary: 언어 모델 에이전트가 데이터베이스를 수정할 때 발생하는 환각 문제를 해결하기 위한 폐쇄 루프 학습 프레임워크인 ReAgent를 소개한다. 이 시스템은 오류를 감지하고 교정하며 모델을 재학습시키는 과정을 자동화한다.
+publishedAt: 2026-12-04T22:00:01+0900
+tags:
+- QLoRA
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.02795
+  title: 'ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors'
+  author: Charlie Galvin
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 10155
+  image: https://arxiv.org/html/2612.02795v1/figures/heal-loop.png
+paper:
+  arxivId: '2612.02795'
+  authors:
+  - Charlie Galvin
+  - Katie Kitchen
+  - Chiara Picardi
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+언어 모델 기반의 에이전트가 데이터베이스를 수정하는 역할을 수행할 때, 환각 현상은 단순한 텍스트 오류를 넘어 잘못된 행동으로 이어지는 문제를 야기한다. 연구진은 Aya Expanse 32B 모델을 활용해 테스트한 결과, 모델이 존재하지 않는 도구를 호출하거나 잘못된 인수를 생성하는 등 높은 빈도의 오류를 범한다는 것을 확인했다.
+
+이를 해결하기 위해 제안된 ReAgent는 규칙 기반 분류기를 통해 오류를 식별하고, 벤치마크로 검증된 교정 데이터를 바탕으로 학생 모델을 QLoRA로 재학습시키는 폐쇄 루프 구조를 가진다. 업데이트된 어댑터는 사전에 등록된 게이트를 통해 배포 여부가 결정된다. 저자들의 주장에 따르면, 이 방식을 통해 환각 대화 비율을 95%에서 10%로 낮췄으며 작업 성공률을 51.5%까지 끌어올렸다.
+
+연구진은 환각 현상은 줄었으나 여전히 발생하는 오류를 의사결정 오류로 정의했다. 이를 개선하기 위해 검증된 데이터로 추가 학습을 진행한 결과, 작업 성공률이 60.0%에 도달했으며 이는 GPT-4.1과 유사한 수준이면서도 비용은 3분의 1 수준이라는 것이 저자들의 주장이다. 또한 고객의 동의 없이 발생하는 상태 변화를 획기적으로 줄이면서도 모델의 일반적인 성능을 유지했다.
+
+---
+
+원문: [ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors](https://arxiv.org/abs/2612.02795)

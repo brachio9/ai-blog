@@ -1,0 +1,38 @@
+---
+title: 얼굴이 안 보여도 괜찮은 다자간 대화의 발화 전환 예측 기술
+category: papers
+axis: voice
+format: explainer
+summary: 다자간 대화에서 화자가 바뀔 때를 예측하는 기술은 매우 중요하다. 기존 방식은 얼굴 인식에 의존해 시야를 벗어나면 성능이 떨어졌으나, 이번 연구는 음성 프로파일을 추가하여 이를 개선했다.
+publishedAt: 2026-12-04T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.03513
+  title: Guided Speaker Embedding Based Multiparty VAP
+  author: Hien Ohnaka
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 5206
+  image: https://arxiv.org/html/2612.03513v1/proposed_architecture.png
+paper:
+  arxivId: '2612.03513'
+  authors:
+  - Hien Ohnaka
+  - Koichiro Yoshino
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+다자간 대화 시스템에서 화자의 차례를 예측하는 것은 실제 환경에서 매우 중요한 과제다. 기존의 MuVAP 방식은 단일 채널 혼합 음성과 얼굴 임베딩을 활용해 여러 화자의 대화 상황을 예측해 왔으나, 얼굴이 가려지거나 카메라 프레임 밖으로 나가는 상황에서는 성능이 급격히 저하되는 한계가 있었다.
+
+연구진은 이러한 문제를 해결하기 위해 얼굴 임베딩 외에도 혼합 음성에서 추출한 각 화자의 프로파일을 식별자로 사용하는 gMuVAP를 제안했다. 이 방식은 모델이 예측한 각 화자의 음성 활동을 가이드로 삼아 화자 프로파일을 반복적으로 업데이트하며 식별 능력을 강화한다.
+
+또한 모델의 강건성을 높이기 위해 학습 과정에서 얼굴 임베딩이나 화자 프로파일을 무작위로 제거하는 식별자 드롭아웃(identifier dropout) 기법을 도입했다. 이를 통해 특정 식별 정보가 누락되는 상황에서도 안정적인 성능을 유지하도록 설계했다.
+
+저자들의 주장에 따르면 gMuVAP는 얼굴이 보일 때 기존 MuVAP와 유사한 성능을 유지하면서도, 시각 정보가 없는 상황에서는 더 높은 정확도를 달성하는 것으로 나타났다.
+
+---
+
+원문: [Guided Speaker Embedding Based Multiparty VAP](https://arxiv.org/abs/2612.03513)

@@ -1,0 +1,41 @@
+---
+title: 국산 모델 Motif-3에 최적화된 터미널 코딩 에이전트 Motifcode
+category: community
+axis: vibe-coding
+format: explainer
+summary: 모티프테크놀로지스의 Motif-3 모델을 위해 설계된 터미널 코딩 에이전트 Motifcode가 공개되었다. 이 프로젝트는 범용 하네스를 사용하는 대신 모델의 특성에 맞춘 프롬프트 배치와 도구 호출 방식을 채택했다.
+publishedAt: 2026-12-04T22:00:01+0900
+tags:
+- Claude Code
+- Codex
+- Aider
+- OpenCode
+- Gemini CLI
+- SWE-bench
+- MCP
+- vLLM
+- Terminal-bench
+- aider polyglot
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/motifcode-motif-3/12715
+  title: 'Motifcode: 국산 오픈 웨이트 모델 Motif-3의 도구 호출 특성에 맞춰 만든 터미널 코딩 에이전트'
+  author: 9bow
+  publishedAt: 2026-12-03T08:30:37+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/3/9/39a82896d412555f21869bdbbc75294f3e47616e_2_1028x677.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Motifcode는 국산 오픈 웨이트 모델인 Motif-3의 성능을 극대화하기 위해 개발된 개인 오픈소스 프로젝트다. 개발자는 모델의 지능보다 이를 활용하는 하네스(Harness)의 설계가 실제 사용성에 큰 영향을 미친다고 주장하며, Motif-3의 특성에 맞춰 도구 구성과 응답 파싱 방식을 최적화했다.
+
+이 에이전트는 Claude Code와 유사한 터미널 인터페이스를 제공하며, 단순한 API 연결을 넘어 Motif-3의 채팅 템플릿 특성을 반영한다. 예를 들어 서버의 프롬프트 캐시를 유지하기 위해 도구 목록의 순서를 고정하는 등의 세부적인 최적화가 포함되어 있다.
+
+개발자의 테스트 결과에 따르면, Motifcode를 통해 Motif-3를 실행했을 때 Aider polyglot 213문제에서 92.0%의 통과율을 기록했다. 이는 OpenCode(83.1%)나 Codex CLI(79.8%)보다 높은 수치이나, 이는 단일 시드와 벤치마크에 기반한 결과이므로 추가적인 검증이 필요하다.
+
+---
+
+원문: [Motifcode: 국산 오픈 웨이트 모델 Motif-3의 도구 호출 특성에 맞춰 만든 터미널 코딩 에이전트](https://discuss.pytorch.kr/t/motifcode-motif-3/12715)
