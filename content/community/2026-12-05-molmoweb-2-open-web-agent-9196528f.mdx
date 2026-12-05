@@ -1,0 +1,31 @@
+---
+title: 화면을 보고 웹을 조작하는 오픈 웹 에이전트 MolmoWeb 2 공개
+category: community
+axis: agent
+format: explainer
+summary: Ai2가 브라우저 화면을 인식하고 클릭이나 스크롤 등의 동작을 수행하는 MolmoWeb 2를 공개했다. 4B, 9B, 27B 세 가지 크기로 제공되며 27B 모델의 가중치는 Apache-2.0 라이선스로 공개되었다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- vLLM
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/molmoweb-2-27b/12742
+  title: 'MolmoWeb 2: 화면을 보고 브라우저를 조작하는 오픈 웹 에이전트, 27B 가중치 공개 (실행 조건과 주의점)'
+  author: yoon731
+  publishedAt: 2026-12-04T14:35:23+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+MolmoWeb 2는 사용자의 과제 문장과 이전 행동 기록, 현재 화면 스크린샷을 입력받아 동작한다. 모델은 매 단계마다 생각을 기록하고 하나의 행동 도구를 호출하며, 화면 크기에 상관없는 상대 좌표를 사용하여 클릭이나 입력을 수행한다. 학습 과정에서는 SFT를 두 번 거친 후 실제 웹 환경에서 2만 개의 과제를 수행하며 강화학습을 진행했다.
+
+작성자는 모델의 성능 지표에 대해 주의를 기울일 필요가 있다고 주장한다. 27B 모델 기준 헤드라인 수치는 Opus 4.6보다 높게 나타나지만, 부록 표의 수치는 두 비교 모두에서 낮게 측정되었기 때문이다. 작성자는 이러한 차이가 평가 설정의 차이에서 기인했을 가능성이 높다고 추정한다.
+
+모델을 직접 실행하려면 vLLM과 특정 버전의 transformers를 사용해야 하며, 학습 당시의 템플릿을 유지하는 것이 중요하다. 27B 모델은 80GB GPU 두 장을 기준으로 실행 가능하며, 특정 환경에서는 Triton 백엔드를 설정해야 서버가 멈추지 않는다. 다만 판정기나 벤치마크 채점을 위해서는 외부 API 키가 필요하다.
+
+---
+
+원문: [MolmoWeb 2: 화면을 보고 브라우저를 조작하는 오픈 웹 에이전트, 27B 가중치 공개 (실행 조건과 주의점)](https://discuss.pytorch.kr/t/molmoweb-2-27b/12742)

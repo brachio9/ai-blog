@@ -1,0 +1,31 @@
+---
+title: CPU에서 가볍게 실행되는 프롬프트 주입 탐지 모델 ArsGuard
+category: community
+axis: domain
+format: explainer
+summary: 프롬프트 주입 공격을 탐지하기 위한 mDeBERTa 기반의 분류 모델 ArsGuard가 공개되었다. 이 모델은 로컬 CPU 환경에서 작동하며 오픈 소스로 제공된다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://discuss.pytorch.org/t/arsguard-an-mdeberta-classifier-that-flags-prompt-injections-on-cpu/226203
+  title: ArsGuard - an mDeBERTa classifier that flags prompt injections on CPU
+  author: arsentev-ai
+  publishedAt: 2026-12-05T08:52:59+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+개발자는 프롬프트 주입이 이메일이나 웹 페이지에 숨겨진 지시사항을 통해 AI 에이전트를 조종하는 방식이라고 설명했다. 이를 방어하기 위해 개발자는 mDeBERTa-v3-base 모델을 미세 조정하여 자체적인 테스트 세트에서 영어 공격을 98.8% 탐지했다고 주장했다.
+
+ArsGuard는 인터넷 연결 없이 로컬 CPU에서 실행 가능하며 약 1GB의 메모리를 점유한다. 개발자는 이 모델을 MIT 라이선스로 공개했으며, Python 라이브러리, 명령줄 도구, MCP 서버 형태로 제공한다. 
+
+다만 개발자는 이 모델이 프롬프트 주입에 관한 기사나 경고 문구를 포함한 텍스트에서 오탐을 일으킬 수 있다는 한계를 밝혔다. 따라서 이 모델은 에이전트의 권한을 제한하는 대체 수단이 아니라 필터로 활용해야 한다고 강조했다.
+
+---
+
+원문: [ArsGuard - an mDeBERTa classifier that flags prompt injections on CPU](https://discuss.pytorch.org/t/arsguard-an-mdeberta-classifier-that-flags-prompt-injections-on-cpu/226203)

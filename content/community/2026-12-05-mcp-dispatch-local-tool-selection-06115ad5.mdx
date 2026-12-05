@@ -1,0 +1,32 @@
+---
+title: 로컬에서 실행되는 가벼운 MCP 도구 선택 모델, mcp-dispatch
+category: community
+axis: agent
+format: explainer
+summary: Vivek Parikh는 로컬 환경에서 MCP 도구를 선택하고 호출을 생성하는 1.7B 규모의 모델을 공개했다. 이 모델은 클라우드 모델 없이도 도구 호출의 정확성을 높이는 데 집중한다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- MCP
+- vLLM
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/mcp-dispatch-a-1-7b-model-that-picks-the-mcp-tool-and-writes-the-call-locally/193015
+  title: 'Mcp-dispatch: a 1.7B model that picks the MCP tool and writes the call, locally'
+  author: vivekparikh-ideas
+  publishedAt: 2026-12-02T22:50:25+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+기존에는 수많은 MCP 도구 중 적절한 것을 골라 호출을 생성할 때마다 클라우드 모델을 호출해야 했다. 하지만 mcp-dispatch는 이 과정을 사용자 기기에서 직접 처리할 수 있게 한다. 이 모델은 요청과 최대 5개의 도구 목록을 입력받아 JSON-RPC 호출, 추가 정보 요청, 또는 도구 없음 중 하나를 출력한다.
+
+Vivek Parikh는 이 모델이 학습 과정에서 보지 못한 도구에 대해서도 높은 정확도를 보인다고 주장한다. 그는 테스트 결과로 91.7%의 엄격한 정확도를 기록했으며, Claude Haiku나 Qwen3-8B보다 높은 수치를 보여주었다고 밝혔다. 또한 필요한 인자가 빠졌을 때 94%의 확률로 질문을 던지며, 외부 지시사항을 따르지 않는 견고함을 갖췄다고 강조한다.
+
+성능 측면에서 이 모델은 NVIDIA L4 환경에서 vLLM을 사용할 때 요청당 약 0.7초의 처리 속도를 보여준다. 이는 클라우드 호출과 유사한 수준이다. 모델은 Qwen3-1.7B를 기반으로 구축되었으며, 코드와 가중치, 그리고 198개의 테스트 세트를 포함하여 Apache-2.0 라이선스로 공개되었다.
+
+---
+
+원문: [Mcp-dispatch: a 1.7B model that picks the MCP tool and writes the call, locally](https://discuss.huggingface.co/t/mcp-dispatch-a-1-7b-model-that-picks-the-mcp-tool-and-writes-the-call-locally/193015)

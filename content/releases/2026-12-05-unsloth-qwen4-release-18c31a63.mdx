@@ -1,0 +1,36 @@
+---
+title: Unsloth에서 Qwen4 35B-A3B 모델 지원 및 GGUF 학습 기능 업데이트
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 Qwen4 35B-A3B 모델을 지원하며, GGUF 형식의 모델에 대한 LoRA 학습 기능을 추가했다. 이번 업데이트는 로컬 환경에서의 효율적인 모델 실행과 학습 경험을 개선하는 데 중점을 둔다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- LoRA
+- fine-tuning
+- speculative decoding
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.927-beta
+  title: Qwen4
+  author: shimmyshimmer
+  publishedAt: 2026-12-04T11:03:36+0900
+  words: 617
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Unsloth는 이번 업데이트를 통해 Qwen4 35B-A3B 모델을 공식 지원한다. 이 모델은 MoE 구조를 채택하여 3B의 활성 파라미터를 가지며, 비전 기능과 100만 토큰의 긴 컨텍스트를 지원한다. 특히 Unsloth는 최적의 성능을 위해 엔그램 설정을 자동으로 구성하며, 사용자들은 최소 9.3GB의 메모리 환경에서도 모델을 실행할 수 있다.
+
+학습 측면에서는 GGUF 파일에 직접 LoRA 학습을 진행할 수 있는 기능이 추가되었다. 학습이 완료되면 어댑터는 llama.cpp용 LoRA GGUF로 저장되며, 이를 기본 GGUF 모델 위에 얹어 대화에 활용할 수 있다. 또한 AdamW 4비트 최적화와 Muon 옵티마이저 지원, 그리고 L4 및 RTX 40 GPU에서의 FP8 전체 미세 조정 기능이 강화되었다.
+
+추론 성능과 편의성도 대폭 개선되었다. ExLlamaV3와 Strata 엔진이 새롭게 추가되었으며, 4비트 양자화 모델이 BF16 대비 높은 정확도를 유지한다는 점이 Unsloth의 평가에서 확인되었다. 또한 지식 베이스에서 이미지와 비디오를 검색할 수 있는 기능이 추가되어 멀티모달 데이터 활용도가 높아졌다.
+
+이번 업데이트는 방대한 양의 변경 사항을 포함하고 있으나, 핵심은 Qwen4 모델의 원활한 로컬 실행과 GGUF 기반의 학습 워크플로우 구축에 있다. 특히 메모리 효율을 고려한 동적 관리와 다양한 최신 모델에 대한 GGUF 지원은 로컬 환경 사용자들에게 큰 이점이 될 것이다.
+
+---
+
+원문: [Qwen4](https://github.com/unslothai/unsloth/releases/tag/v0.1.927-beta)

@@ -1,0 +1,40 @@
+---
+title: 코드 생성 성능을 극대화하는 모델·프롬프트·디코딩 통합 최적화 기법
+category: papers
+axis: serving
+format: explainer
+summary: 기존 코드 생성 최적화가 개별 요소에 치중했던 한계를 극복하고 모델, 프롬프트, 디코딩 설정을 동시에 고려하는 COMPAS 프레임워크를 제안한다. 작업의 난이도에 따라 최적의 설정이 달라진다는 점을 활용하여 비용 효율적인 코드 생성을 구현한다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- SWE-bench
+draft: false
+source:
+  url: https://arxiv.org/abs/2608.04336
+  title: 'COMPAS: Difficulty-Aware Joint Search for Optimizing Code Generation'
+  author: Jingzhi Gong
+  publishedAt: 2026-12-03T14:00:00+0900
+paper:
+  arxivId: '2608.04336'
+  authors:
+  - Jingzhi Gong
+  - Jie M. Zhang
+  - Gunel Jahangirova
+  - Dong Huang
+  - Mohammad Reza Mousavi
+  - Mark Harman
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+기존의 코드 생성 최적화 방식은 모델 선택, 프롬프트 조정, 디코딩 설정 중 하나에만 집중하거나 모든 작업에 동일한 설정을 적용하는 경향이 있었다. 하지만 저자들은 프롬프트와 디코딩 설정이 서로 상호작용하며, 모델에 따라 튜닝 효과가 다르고 작업의 난이도에 따라 최적의 구성이 달라진다는 점을 발견했다.
+
+이러한 관찰을 바탕으로 개발된 COMPAS는 모델, 프롬프트, 디코딩 설정을 통합적으로 고려하는 난이도 인식형 최적화 방법이다. 이 방식은 저비용 모델 선택과 프롬프트-디코딩 결합 탐색을 통해 그룹별 품질-비용 경계(fronts)를 학습하며, 테스트 시에는 추가 탐색 없이 각 작업에 맞는 경계로 라우팅한다.
+
+저자들의 주장에 따르면 COMPAS는 LiveCodeBench에서 기존 베이스라인 대비 pass@1 성능을 45.9%에서 52.8%로 높이는 동시에 비용을 36.57달러에서 4.92달러로 대폭 절감했다. 또한 SWE-bench의 저장소 수준 코드 생성에서도 기존 베이스라인의 70.0% 대비 76.0%의 과제를 해결하는 성능을 보였다고 주장한다.
+
+---
+
+원문: [COMPAS: Difficulty-Aware Joint Search for Optimizing Code Generation](https://arxiv.org/abs/2608.04336)

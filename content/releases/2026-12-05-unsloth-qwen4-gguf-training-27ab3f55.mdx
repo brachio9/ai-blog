@@ -1,0 +1,36 @@
+---
+title: Unsloth에서 Qwen4 35B-A3B 모델 지원 및 GGUF 학습 기능 업데이트
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 Qwen4 35B-A3B 모델을 지원하며 비전 기능과 100만 토큰 컨텍스트를 제공한다. GGUF 파일에서 직접 LoRA 학습이 가능해졌으며 새로운 추론 엔진이 추가되었다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- LoRA
+- fine-tuning
+- speculative decoding
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta
+  title: Qwen4 is here!
+  author: danielhanchen
+  publishedAt: 2026-12-04T15:30:35+0900
+  words: 631
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Unsloth는 이번 업데이트를 통해 Qwen4 35B-A3B 모델을 공식 지원한다. 이 모델은 MoE 구조를 채택하여 3B의 활성 파라미터를 가지며, 비전 기능과 대규모 컨텍스트 처리가 가능하다. 특히 Unsloth는 최적의 성능을 위해 엔그램 설정을 자동으로 구성하며, 다양한 양자화 수준을 지원하여 메모리 효율성을 높였다.
+
+주요 변화 중 하나는 GGUF 포맷에서 직접 LoRA 학습을 수행할 수 있게 된 점이다. 사용자는 다운로드한 GGUF 파일을 기반으로 학습을 진행하고, 학습이 완료되면 어댑터를 llama.cpp용 LoRA GGUF로 저장하여 사용할 수 있다. 또한 ExLlamaV3와 Strata 같은 새로운 추론 엔진이 추가되어 Windows 환경에서의 활용성이 개선되었다.
+
+학습 성능 측면에서도 개선이 있었다. adamw_4bit_unsloth 설정을 통해 메모리 점유율을 줄였으며, L4 및 RTX 40 GPU에서 FP8 전체 미세 조정이 가능해졌다. Unsloth 측의 테스트 결과에 따르면 Qwen3-1.7B 모델의 FP8 학습 단계가 bf16 대비 약 8.9% 빠른 시간이 소요되었다고 한다.
+
+이번 업데이트에는 Qwen4 모델의 버그 수정과 더불어 Mac 및 Windows 환경에서의 호환성 개선이 포함되었다. 도구 호출(Tool calling) 기능이 엔진에서 일반 텍스트로 남는 경우를 자동으로 수정하는 기능이 추가되었으며, 지식 베이스 및 프로젝트 관리 기능도 강화되었다. 단, GGUF 학습 기능은 현재 Mac 환경에서는 지원되지 않는다.
+
+---
+
+원문: [Qwen4 is here!](https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta)

@@ -1,0 +1,48 @@
+---
+title: 멀티모달과 다국어를 지원하는 고성능 오픈소스 검색 모델 Nemotron 3 시리즈 공개
+category: papers
+axis: retrieval
+format: explainer
+summary: NVIDIA는 텍스트와 이미지 검색을 지원하는 Nemotron 3 Embed 및 Rerank 모델을 공개했다. 이 모델들은 1B 및 8B 규모로 제공되며, 효율적인 추론과 높은 검색 품질을 동시에 목표로 한다.
+publishedAt: 2026-12-05T22:00:01+0900
+tags:
+- reranking
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.02850
+  title: 'Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval'
+  author: Yauhen Babakhin
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 13838
+  image: https://arxiv.org/html/2612.02850v1/figures/training_methodology.png
+paper:
+  arxivId: '2612.02850'
+  authors:
+  - Yauhen Babakhin
+  - Jiarui Cai
+  - Ronay Ak
+  - Gabriel Moreira
+  - Vinay Raman
+  - Oliver Holworthy
+  - Radek Osmulski
+  - Bo Liu
+  - Even Oldridge
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+Nemotron 3 시리즈는 다국어 텍스트 검색부터 시각적 문서 검색, 그리고 리랭킹까지 아우르는 오픈 웨이트 모델 제품군이다. 이 모델들은 백본 모델의 적응과 검색 학습을 통해 다국어 표현력을 확보했으며, 특히 Nemotron 3.5 Embed는 기존 텍스트 인덱스를 그대로 유지하면서 문서 이미지까지 검색 범위로 확장한 것이 특징이다.
+
+모델의 효율성을 높이기 위해 검색 인식 프루닝과 지식 증류 기술을 적용했다. 이를 통해 모델 크기와 추론 비용을 줄이면서도 우수한 검색 품질을 유지하는 컴팩트한 모델을 제작했다. 또한 Nemotron 3.5 Rerank는 텍스트와 이미지, 그리고 결합된 모달리티에 대해 포인트별 관련성 점수를 부여하여 검색 정확도를 높이는 역할을 수행한다.
+
+저자들의 주장에 따르면, 이 모델들은 RTEB에서 최첨단 성능을 달성했으며 ViDoRe v3의 단일 벡터 검색 모델 중에서도 우수한 성적을 기록했다. 또한 리랭킹을 추가함으로써 검색 정확도를 개선하는 동시에 에이전트의 추론 토큰 사용량을 줄일 수 있다는 점이 실험을 통해 확인되었다.
+
+이번 모델들은 상업적 이용이 가능한 라이선스로 공개되었으며, 사용자가 특정 도메인에 맞춰 모델을 조정할 수 있는 레시피도 함께 제공된다.
+
+---
+
+원문: [Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval](https://arxiv.org/abs/2612.02850)
