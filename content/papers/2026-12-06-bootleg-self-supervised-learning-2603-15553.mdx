@@ -1,0 +1,41 @@
+---
+title: 생성형과 예측형의 장점을 결합한 자기지도학습 기법, Bootleg
+category: papers
+axis: serving
+format: explainer
+summary: 기존 자기지도학습의 생성형 방식과 예측형 방식이 가진 한계를 동시에 극복하기 위한 새로운 학습 프레임워크인 Bootleg이 제안되었다. 이 방법은 모델이 다양한 계층의 은닉 표현을 동시에 예측하게 함으로써 고차원적 특징을 효과적으로 학습하도록 유도한다.
+publishedAt: 2026-12-06T22:00:01+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2603.15553
+  title: Self-Distillation of Hidden Layers for Masked Self-Supervised Representation Learning
+  author: Scott C. Lowe
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 38034
+  image: https://arxiv.org/html/2603.15553v3/diagram13.png
+paper:
+  arxivId: '2603.15553'
+  authors:
+  - Scott C. Lowe
+  - Anthony Fuller
+  - Sageev Oore
+  - Evan Shelhamer
+  - Graham W. Taylor
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+현재 자기지도학습(SSL)은 데이터를 직접 재구성하는 생성형 방식과 추상적인 임베딩을 예측하는 예측형 방식으로 나뉜다. 생성형 방식은 학습 목표가 명확하여 안정적이지만 이미지와 같은 고중복 데이터에서 계산 효율이 떨어지고 고차원적 개념 학습에 취약하다는 단점이 있다. 반면 예측형 방식은 최종 층의 자기 증류에 의존하기 때문에 학습 과정에서 불안정성이 발생하는 문제가 있다.
+
+연구진은 이러한 두 방식의 간극을 메우기 위해 Bootleg이라는 방법론을 도입했다. Bootleg은 모델이 교사 모델의 여러 은닉 층에서 추출된 잠재 표현을 예측하도록 과제를 부여한다. 이러한 계층적 목표 설정은 모델이 서로 다른 추상화 수준의 특징들을 동시에 포착하도록 강제하는 역할을 한다.
+
+저자들의 주장에 따르면 Bootleg은 단일 뷰 기반의 베이스라인 모델보다 성능이 우수하다. 특히 ImageNet-1K, iNaturalist-21, VTAB에서의 고정된 프로브 분류 및 ADE20K, Cityscapes, COCO-Stuff에서의 의미론적 분할 작업에서 I-JEPA 대비 약 10% 향상된 성능을 보였다고 주장한다.
+
+---
+
+원문: [Self-Distillation of Hidden Layers for Masked Self-Supervised Representation Learning](https://arxiv.org/abs/2603.15553)

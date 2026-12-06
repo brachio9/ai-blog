@@ -1,0 +1,38 @@
+---
+title: 'Pipecat v1.18.0 업데이트: Deepgram LLM 지원 및 오디오 처리 기능 강화'
+category: releases
+axis: voice
+format: explainer
+summary: Pipecat v1.18.0 버전에서는 Deepgram 호스팅 LLM 서비스가 새롭게 추가되었으며, 오디오 채널 처리와 TTS 서비스가 대폭 확장되었다. 또한 데이터 보안을 위한 개인정보 보호 기능과 세밀한 음성 합성 제어 옵션이 포함되었다.
+publishedAt: 2026-12-06T22:00:01+0900
+tags:
+- MCP
+- TTS
+- ASR
+- speech-to-speech
+- Whisper
+draft: false
+source:
+  url: https://github.com/pipecat-ai/pipecat/releases/tag/v1.18.0
+  title: v1.18.0
+  author: github-actions[bot]
+  publishedAt: 2026-12-05T15:26:55+0900
+  words: 6188
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 주목할 만한 변화는 Deepgram LLM 서비스의 도입이다. 이제 Deepgram에서 호스팅하는 LLM을 통해 도구 호출 및 추론 기능(reasoning_effort)을 사용할 수 있게 되었다. 이는 기존의 LLM 서비스 외에 추가적인 선택지를 제공하며, 특히 Deepgram의 OpenAI 호환 엔드포인트를 활용한다는 점이 특징이다.
+
+오디오 처리 및 품질 개선을 위한 기능도 대폭 강화되었다. 16비트 PCM 채널을 모노로 믹싱하거나 반복하는 유틸리티 함수가 추가되었으며, 퍼센트 수치 읽기 방식에 세부 옵션이 도입되었다. 예를 들어 '1.10%'를 읽을 때 소수점 이하를 한 자리씩 읽도록 설정하는 등의 세밀한 조정이 가능해졌다. 또한 HeyGen과 Plivo 등 주요 TTS 서비스에 대한 제어권이 확대되어 속도, 피치, 표현력 등을 더욱 정교하게 조절할 수 있다.
+
+보안과 운영 편의성 측면에서도 유의미한 개선이 있었다. Deepgram STT 서비스에 개인정보 보호를 위한 데이터 마스킹(redact_usage) 설정이 추가되어 특정 키워드를 자동으로 가릴 수 있게 되었다. 또한 SIP 연결 시 고정된 로컬 포트를 사용할 수 있는 기능이 추가되어, 등록 절차 없이 트렁크 모드로 작동하는 봇의 배포가 용이해졌다.
+
+이 외에도 Sarvam LLM 및 TTS 서비스에 대한 다양한 설정 옵션과 평가 세션의 함수 호출 보고 수준을 조정하는 기능 등 다양한 개선 사항이 포함되었다. 이번 릴리스는 전체 업데이트 내용 중 핵심적인 기능 변화를 중심으로 요약한 것이며, 상세한 변경 사항은 공식 릴리스 노트를 참조해야 한다.
+
+---
+
+원문: [v1.18.0](https://github.com/pipecat-ai/pipecat/releases/tag/v1.18.0)

@@ -1,0 +1,46 @@
+---
+title: 시각-언어 모델이 3D 움직임을 제대로 이해하고 있을까?
+category: papers
+axis: domain
+format: explainer
+summary: 멀티모달 모델이 2D 이미지의 외형적 특징에만 의존하는지, 실제 3D 기하학적 움직임을 이해하는지 분석한 연구다. 연구진은 다양한 시점과 환경 변화를 포함한 MEANDER 벤치마크를 구축하여 모델의 한계를 검증했다.
+publishedAt: 2026-12-06T22:00:01+0900
+tags:
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.02737
+  title: 'MEANDER: Diagnosing and Bridging the Motion-Geometry Gap in Vision-Language Models'
+  author: Raphi Kang
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 16209
+  image: https://arxiv.org/html/2612.02737v1/fig2_meander_overview.png
+paper:
+  arxivId: '2612.02737'
+  authors:
+  - Raphi Kang
+  - Junhwa Hur
+  - Maks Ovsjanikov
+  - Pietro Perona
+  - Deqing Sun
+  - Leonidas Guibas
+  - Ming-Hsuan Yang
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+현재의 시각-언어 모델(VLM)이 3D 궤적을 제대로 추론하는지 아니면 단순히 2D 이미지의 외형적 단서에 의존하는지 확인하기 위해 MEANDER라는 평가 체계가 제안되었다. 이 체계는 제3자 시점, 1인칭 시점, 이동 카메라 등 다양한 환경에서 생성된 인간의 이동 궤적 데이터를 포함한다.
+
+연구진이 19개의 오픈소스 및 상용 모델을 평가한 결과, 최신 모델들은 외형 변화에는 강하지만 카메라 시점이나 1인칭/3인칭 시점 변화에서는 성능이 급격히 저하되는 특징을 보였다. 특히 대부분의 모델이 1인칭 시점의 설명보다 화면 공간 중심의 설명에 치중하는 경향이 확인되었다.
+
+이러한 기하학적 이해의 격차를 줄이기 위해 연구진은 지표면, 이미지 평면, 카메라의 자체 움직임을 구조화된 텍스트 지도로 재구성하는 MapMaker를 제안했다. 이는 기존 모델을 수정하지 않고도 결합하여 사용할 수 있는 모듈형 프런트엔드 방식이다.
+
+저자들의 주장에 따르면 MapMaker를 적용했을 때 MEANDER 벤치마크에서 평균 정확도가 6.8% 향상되었으며, 다른 이동 및 주행 관련 벤치마크에서도 성능 개선이 확인되었다. 또한 LoRA 파인튜닝을 병행할 경우 추가적인 성능 향상이 가능하다고 주장한다.
+
+---
+
+원문: [MEANDER: Diagnosing and Bridging the Motion-Geometry Gap in Vision-Language Models](https://arxiv.org/abs/2612.02737)

@@ -1,0 +1,50 @@
+---
+title: 복잡한 소프트웨어 개발을 학습하는 AI 에이전트를 위한 자동화 환경 구축법
+category: papers
+axis: agent
+format: explainer
+summary: 실제 소프트웨어 저장소를 활용해 AI 에이전트의 장기적 개발 능력을 학습시키는 ProgramGen 프레임워크를 소개한다. 사양에 따른 구현과 역공학을 포함한 두 가지 학습 모드를 통해 효율적인 학습 환경을 제공한다.
+publishedAt: 2026-12-06T22:00:01+0900
+tags:
+- SWE-bench
+- Terminal-bench
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.03336
+  title: 'ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents'
+  author: Conghao Xiong
+  publishedAt: 2026-12-03T14:00:00+0900
+  words: 14644
+paper:
+  arxivId: '2612.03336'
+  authors:
+  - Conghao Xiong
+  - Chaofan Tao
+  - Jierun Chen
+  - Yuxin Jiang
+  - Ruoyu Wang
+  - Sidi Yang
+  - Xiao-Hui Li
+  - Lifeng Shang
+  - Hao Chen
+  - Joseph J. Y. Sung
+  - Haoli Bai
+  - Irwin King
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 3
+---
+
+최근 코딩 에이전트는 단순한 버그 수정에서 벗어나 복잡한 프로젝트를 다루는 장기적 개발 단계로 나아가고 있다. 하지만 실제 프로젝트의 복잡성을 반영하면서도 실행 가능한 작업 공간과 명확한 목표, 그리고 신뢰할 수 있는 평가 지표를 갖춘 학습 환경은 여전히 부족한 실정이다.
+
+연구진은 이러한 문제를 해결하기 위해 실제 저장소를 학습 환경으로 변환하는 파이프라인인 ProgramGen을 제안한다. 이 시스템은 저장소 구축, 작업 생성, 결과 검증의 3단계로 구성된다. 에이전트는 사양을 바탕으로 저장소를 구현하는 포워드 모드와, 소스 코드 없이 참조 프로그램을 재구현하는 리버스 모드를 통해 학습하며, 시스템은 규칙 기반 프로그램을 활용해 의존성 설치와 인터페이스 추출을 자동화하여 비용을 절감한다.
+
+저자들의 주장에 따르면 ProgramGen을 통해 생성된 2,585개의 궤적을 학습시킨 결과, Qwen3.8-27B 모델의 성능이 유의미하게 향상되었다. 구체적으로 NL2Repo에서 39.3%에서 46.6%로, ProgramBench에서 48.0%에서 61.0%로 성능이 개선되었다고 주장한다.
+
+또한 이 모델은 다양한 소프트웨어 엔지니어링 관련 벤치마크에서도 우수한 일반화 성능을 보였다. 저자들은 DeepSWE에서 41.6%에서 60.2%로, Terminal-Bench 2.1에서 60.7%에서 70.8%로, 그리고 SWE-bench Pro V2 Hard에서 76.5%에서 84.3%로 성능이 향상되었다고 주장하며, 연구를 위해 관련 데이터와 코드를 공개했다.
+
+---
+
+원문: [ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents](https://arxiv.org/abs/2612.03336)

@@ -1,0 +1,29 @@
+---
+title: 보안을 위해 오래된 256비트 타원곡선 키를 교체해야 하는 이유
+category: community
+axis: domain
+format: explainer
+summary: 구글이 2027년부터 ECDSA P-256 인증서 수용을 중단함에 따라 보안 점검이 필요하다. 장기 사용 중인 SSH 및 PGP 키 중 256비트 타원곡선 기반 키를 확인하고 교체할 것을 권고한다.
+publishedAt: 2026-12-06T22:00:01+0900
+draft: false
+source:
+  url: https://news.hada.io/topic?id=38405&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+  title: P-256, ED25519, Curve25519를 사용하는 SSH 및 PGP 키를 찾아 교체하는 방법
+  author: neo
+  publishedAt: 2026-12-05T14:32:33+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+구글은 2027년 3월 17일부터 ECDSA P-256 루트 및 중간 CA 인증서 수용을 중단할 예정이다. 이는 256비트 타원곡선에 대한 고비용 공격 가능성을 시사하지만, 아직 구체적인 공격 사례가 확인된 것은 아니다.
+
+사용자는 SSH 에이전트와 GPG 키 목록을 필터링하여 교체 대상이 되는 키를 식별할 수 있다. 실제 점검 사례에서는 SSH의 ED25519 키가 발견되었으나, PGP의 RSA-4096 키는 현재의 우려 대상에서 제외되었다.
+
+작성자는 장기 사용 중인 키 중에서 256비트 타원곡선을 사용하는 키를 점검하고 교체할 것을 권고한다. 다만 모든 작업을 즉시 중단하기보다는 향후 3개월 이내에 대응하는 것이 신중한 접근 방식이다.
+
+---
+
+원문: [P-256, ED25519, Curve25519를 사용하는 SSH 및 PGP 키를 찾아 교체하는 방법](https://news.hada.io/topic?id=38405&utm_source=geeknews&utm_medium=rss&utm_campaign=news)
