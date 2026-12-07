@@ -1,0 +1,43 @@
+---
+title: 실제 환경의 돌발 상황에서도 잘 작동하는 GUI 에이전트를 위한 새로운 데이터셋
+category: papers
+axis: agent
+format: explainer
+summary: 기존 GUI 에이전트 데이터셋이 이상적인 환경에 치중되어 있다는 한계를 극복하기 위해 GUI-Robust 데이터셋이 공개되었다. 이 데이터셋은 실제 사용 환경에서 발생하는 7가지 유형의 이상 현상을 포함하며, 효율적인 데이터 구축 방법론을 함께 제시한다.
+publishedAt: 2026-12-07T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2506.14477
+  title: 'GUI-Robust: A Comprehensive Dataset for Testing GUI Agent Robustness in Real-World Anomalies'
+  author: Jingqi Yang
+  publishedAt: 2026-12-07T14:00:00+0900
+  words: 7260
+  image: https://arxiv.org/html/figures/comparison_v4.png
+paper:
+  arxivId: '2506.14477'
+  authors:
+  - Jingqi Yang
+  - Zhilong Song
+  - Jiawei Chen
+  - Mingli Song
+  - Sheng Zhou
+  - Linjun Sun
+  - Xiaogang Ouyang
+  - Chun Chen
+  - Can Wang
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+현재 GUI 에이전트 연구는 고품질 데이터셋 확보가 필수적이지만, 기존 데이터셋은 실제 배포 환경에서 마주치는 다양한 예외 상황을 충분히 반영하지 못하고 있다. 이를 해결하기 위해 연구진은 일상적인 GUI 상호작용에서 발견되는 7가지 주요 이상 유형을 포함한 GUI-Robust 데이터셋을 구축했다.
+
+데이터 구축 과정에서는 RPA 도구를 활용해 실제 사용자 행동 시퀀스를 수집하고, 멀티모달 거대언어모델(MLLM)의 도움을 받아 단계 및 작업 설명을 생성하는 반자동 방식을 도입했다. 저자들의 주장에 따르면 이 방식은 기존 방식보다 데이터 주석 작업 시간을 19배 이상 단축할 수 있다.
+
+연구진은 GUI-Robust 데이터셋을 활용해 최신 GUI 에이전트들의 성능을 평가했으며, 이상 상황이 발생했을 때 에이전트의 성능이 크게 저하된다는 점을 확인했다. 이번 연구는 GUI 에이전트의 강건성(Robustness) 확보가 중요하다는 점을 시사하며 향후 관련 연구의 기반이 될 것으로 기대된다.
+
+---
+
+원문: [GUI-Robust: A Comprehensive Dataset for Testing GUI Agent Robustness in Real-World Anomalies](https://arxiv.org/abs/2506.14477)

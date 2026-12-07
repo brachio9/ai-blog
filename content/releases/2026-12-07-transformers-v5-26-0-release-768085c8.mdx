@@ -1,0 +1,33 @@
+---
+title: 'Hugging Face Transformers v5.26.0 업데이트: Qwen4와 Molmo3 지원'
+category: releases
+axis: serving
+format: explainer
+summary: Hugging Face Transformers 라이브러리 v5.26.0이 공개되었다. 이번 업데이트에서는 Qwen4 시리즈와 Molmo3, WeatherNext 2 모델에 대한 공식 지원이 추가되었다.
+publishedAt: 2026-12-07T22:00:01+0900
+draft: false
+source:
+  url: https://github.com/huggingface/transformers/releases/tag/v5.26.0
+  title: Release v5.26.0
+  author: LysandreJik
+  publishedAt: 2026-12-04T11:09:29+0900
+  words: 1271
+  image: https://github.com/user-attachments/assets/a8d39373-304f-42be-aa6e-bf883798e5e3
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 Qwen4 모델의 추가다. Qwen4는 Gated DeltaNet과 Qwen Sparse Attention을 결합하고 GatedResidual 연결 및 dense SwiGLU 피드포워드 네트워크를 사용하는 구조를 갖췄다. 사용자는 Qwen4ForCausalLM을 통해 텍스트 생성을, Qwen4ForConditionalGeneration을 통해 이미지와 비디오 입력을 처리할 수 있다. 또한 MoE(Mixture-of-Experts) 구조를 채택한 Qwen4 MoE 모델도 함께 지원된다.
+
+멀티모달 모델인 Molmo3도 새롭게 추가되었다. Allen Institute for AI에서 개발한 이 모델은 공간 및 3D 이해와 그라운딩에 특화되어 있으며, 단일 이미지뿐만 아니라 여러 이미지와 비디오를 처리할 수 있다. 특히 MolmoPoint에서 도입된 그라운딩 헤드를 통해 객체 포인팅, 추적, 세그멘테이션, 깊이 추정 및 3D 박스 예측 등의 기능을 수행한다.
+
+기상 예측 모델인 WeatherNext 2에 대한 지원도 포함되었다. Google DeepMind와 Google Research가 개발한 이 모델은 6시간 단위의 앙상블 예보를 생성하며 대기 상태와 열대성도 분석을 수행한다. 이번 업데이트를 통해 고해상도 0.25° 체크포인트와 경량화된 1° Mini 모델을 모두 지원하게 되었다.
+
+이번 릴리즈는 주요 모델들의 라이브러리 통합에 집중하고 있으며, 위에서 언급한 모델들은 이번 업데이트의 핵심적인 변화 중 일부다.
+
+---
+
+원문: [Release v5.26.0](https://github.com/huggingface/transformers/releases/tag/v5.26.0)

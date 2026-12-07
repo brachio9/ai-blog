@@ -1,0 +1,47 @@
+---
+title: 멀티 테넌트 환경에서 LLM 파인튜닝 비용과 메모리를 줄이는 Twinkle 프레임워크
+category: papers
+axis: serving
+format: explainer
+summary: Twinkle은 여러 사용자가 하나의 거대 모델을 공유하며 파인튜닝할 수 있는 Training-as-a-Service 인프라다. 학습 루프 대신 개별 연산을 실행 단위로 분리하여 메모리 효율을 극대화했다.
+publishedAt: 2026-12-07T22:00:01+0900
+tags:
+- LoRA
+- GRPO
+- DPO
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.07153
+  title: 'Twinkle: A Composable Training-as-a-Service Infrastructure for Multi-Tenant Post-Training'
+  author: Yuze Zhao
+  publishedAt: 2026-12-07T14:00:00+0900
+  words: 11618
+paper:
+  arxivId: '2612.07153'
+  authors:
+  - Yuze Zhao
+  - Peixiang Tan
+  - Yunlin Mao
+  - Kaiwen Wei
+  - Jinghan Hu
+  - Jialin Li
+  - Lingchen Cai
+  - Yingda Chen
+  - Meiqing Zhang
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 LLM 파인튜닝 시스템은 SFT나 DPO 같은 서로 다른 학습 알고리즘을 처리할 때마다 별도의 모델 배포가 필요했다. 이는 자원 낭비가 심하며 특히 파라미터 효율적 학습(PEFT)을 수행할 때 비효율적이다. Twinkle은 이러한 문제를 해결하기 위해 학습 루프가 아닌 개별 학습 연산을 실행 단위로 정의하는 구조를 채택했다.
+
+이 시스템은 여러 사용자가 공유하는 기반 모델 위에서 각 사용자의 어댑터와 학습 상태를 독립적인 논리적 자원으로 관리한다. 이를 통해 NVIDIA GPU와 Huawei Ascend NPU 환경 모두에서 멀티 테넌트 학습을 지원하며, 다양한 알고리즘을 동일한 연산 기반 위에서 실행할 수 있는 유연성을 제공한다.
+
+저자들의 주장에 따르면, 32개의 NPU를 사용하여 284B 파라미터 모델을 3명의 사용자가 공유했을 때 장치 메모리 사용량을 65.9% 절감할 수 있었다. 또한 클라이언트 기반의 GRPO 루프가 veRL과 대등한 성능을 보였다고 주장한다. 실제 서비스 사례로 중국 상업은행(China Merchants Bank)에서 도입되었으며, 27B 모델의 LoRA 학습 비용이 기존 Tinker 대비 저렴하다는 결과가 제시되었다.
+
+---
+
+원문: [Twinkle: A Composable Training-as-a-Service Infrastructure for Multi-Tenant Post-Training](https://arxiv.org/abs/2612.07153)

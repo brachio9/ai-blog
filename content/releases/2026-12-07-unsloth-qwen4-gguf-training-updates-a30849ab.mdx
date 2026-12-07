@@ -1,0 +1,35 @@
+---
+title: Unsloth에서 Qwen4 GGUF 학습과 성능 개선 지원
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 Qwen4 모델에 대한 GGUF 학습 및 최적화 기능을 새롭게 지원한다. 이번 업데이트를 통해 GGUF 기반의 LoRA 학습 속도와 메모리 효율이 대폭 개선되었다.
+publishedAt: 2026-12-07T22:00:01+0900
+tags:
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.930-beta
+  title: Qwen4 Optims + GGUF Training
+  author: danielhanchen
+  publishedAt: 2026-12-07T22:00:03+0900
+  words: 654
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Unsloth는 이번 업데이트를 통해 Qwen4 모델을 포함한 모든 모델에서 GGUF 학습을 지원한다. 이제 Qwen4에서 학습시킨 LoRA 어댑터를 llama.cpp의 GGUF 파일에 직접 로드할 수 있으며, 특히 GGUF int8 베이스 설정을 통해 학습 속도를 최대 1.65배까지 끌어올릴 수 있다. 이는 RTX 30 및 40 시리즈 GPU에서 자동으로 활성화되어 메모리 점유율을 낮추는 데 도움을 준다.
+
+학습 성능 측면에서는 INT8 전체 미세 조정(Full Fine-tuning)이 도입되어 기존 bf16 대비 최대 1.3배 빠른 속도를 제공한다. 또한 16비트 LoRA 학습 시 기본적으로 int8 베이스를 사용하여 메모리 사용량을 줄이면서도 빠른 학습이 가능해졌다. 이는 제한된 자원을 가진 환경에서 대규모 모델을 다루는 사용자들에게 유용한 변화다.
+
+추론 및 사용 편의성도 크게 개선되었다. 윈도우 환경에서 Qwen4 모델을 사용할 때 이전 대화 내용을 매번 다시 읽지 않도록 개선되어 첫 토큰 생성 속도가 약 9배 빨라졌으며, Mac에서는 MTP 드래프팅을 통해 추론 속도가 향상되었다. 아울러 다양한 채팅 앱에서 대화 내역을 가져올 수 있는 임포트 및 익스포트 페이지가 추가되어 사용자 편의성이 강화되었다.
+
+이번 업데이트는 GGUF 학습과 Qwen4 최적화에 집중되어 있으며, 모든 변경 사항이 포함된 것은 아니다. 특히 메모리 효율과 학습 속도 개선이 핵심이며, 하드웨어 환경에 따라 다양한 성능 향상을 경험할 수 있다.
+
+---
+
+원문: [Qwen4 Optims + GGUF Training](https://github.com/unslothai/unsloth/releases/tag/v0.1.930-beta)

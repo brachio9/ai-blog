@@ -1,0 +1,33 @@
+---
+title: 학습 없이 지식과 추론을 분리하여 성능을 높이는 ColdWeight 기술
+category: community
+axis: serving
+format: explainer
+summary: ColdWeight는 모델의 파라미터를 지식 저장소가 아닌 추론 전용으로 활용하는 기술이다. 외부 저장소에서 추출한 근거를 추론 코어에 공급하는 방식으로 지식 업데이트와 추론 성능을 동시에 확보한다.
+publishedAt: 2026-12-07T22:00:01+0900
+tags:
+- RAG
+- LoRA
+- GPQA
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/coldweight/12754
+  title: ColdWeight, 학습 없이 '지식을 모델 외부 가중치 구조로 구성'한 지식을 추론에 삽입해 벤치마크 기록 대폭 상승 기술
+  author: AI_OpenFree
+  publishedAt: 2026-12-06T17:43:10+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존 언어 모델은 파라미터 내에 사실과 추론 능력을 동시에 저장한다. 하지만 이 방식은 사실이 변할 때마다 재학습이 필요하고, 특정 지식을 삭제하거나 출처를 명확히 밝히는 데 구조적인 한계가 있다. 작성자는 이러한 문제를 해결하기 위해 지식과 추론의 역할을 분리해야 한다고 주장한다.
+
+ColdWeight는 모델이 지식을 기억하는 대신 추론에만 집중하게 만드는 구조를 제안한다. 질문이 들어오면 외부 저장소에서 필요한 근거를 먼저 선별하고, 이를 추론 코어에 전달하여 답변을 생성하는 방식이다. 이 구조를 통해 데이터 편집만으로 지식을 수정할 수 있으며, 필요한 정보만 골라 공급함으로써 효율성을 높인다.
+
+작성자는 이 기술을 적용한 Darwin-35B 모델이 추가 학습 없이도 한국어 사실 질의응답과 다단계 추론에서 괄목할 만한 성능 향상을 보였다고 설명한다. 특히 파인튜닝이나 LoRA 같은 추가 학습 없이도 외부 지식 구조를 활용해 벤치마크 기록을 대폭 끌어올린 점이 핵심이다.
+
+---
+
+원문: [ColdWeight, 학습 없이 '지식을 모델 외부 가중치 구조로 구성'한 지식을 추론에 삽입해 벤치마크 기록 대폭 상승 기술](https://discuss.pytorch.kr/t/coldweight/12754)

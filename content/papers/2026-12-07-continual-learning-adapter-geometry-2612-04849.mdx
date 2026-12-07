@@ -1,0 +1,44 @@
+---
+title: LoRA의 구조적 한계와 지속 학습을 위한 새로운 어댑터 설계
+category: papers
+axis: serving
+format: explainer
+summary: 기존의 지속 학습 방식은 파라미터 구조보다 업데이트 격리에만 집중해 왔다. 본 연구는 LoRA의 파라미터 결합이 오히려 간섭을 유발하며, 모델의 고유한 특징을 보존하는 IA3 구조가 더 효과적임을 증명한다.
+publishedAt: 2026-12-07T22:00:01+0900
+tags:
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.04849
+  title: 'EWC-IA3: Adapter Geometry Determines Forgetting in Continual Parameter-Efficient Fine-Tuning'
+  author: Xiaoyan Li
+  publishedAt: 2026-12-07T14:00:00+0900
+  words: 15935
+  image: https://arxiv.org/html/2612.04849v2/fisher_heatmaps_kv_b6.png
+paper:
+  arxivId: '2612.04849'
+  authors:
+  - Xiaoyan Li
+  - Lanpei Li
+  - Massimo Coppola
+  - Vincenzo Lomonaco
+  - Antonio Carta
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+지속 학습(Continual Learning) 분야에서 기존의 파라미터 효율적 미세 조정(PEFT) 방식은 주로 작업 간의 업데이트를 분리하는 메커니즘에 집중해 왔다. 하지만 이러한 방식은 어댑터 파라미터 자체가 가지는 기하학적 구조가 학습에 미치는 영향을 간과하는 경향이 있다. 저자들은 사전 학습된 모델이 대각선 우세(diagonal-dominant)의 활성화 공간 피셔 정보를 가지고 있으며, 이것이 작업 간 간섭을 줄이는 데 유리한 구조임을 발견했다.
+
+반면, 흔히 쓰이는 LoRA는 파라미터 구조상의 교차 요소 결합으로 인해 오히려 간섭을 유발할 수 있다는 점을 확인했다. 이와 대조적으로 IA3 구조는 사전 학습된 모델의 대각선 우세 피셔 구조를 유지하며, 사전 학습된 특징의 기하학적 이점을 보존한다. 저자들의 주장에 따르면, IA3는 별도의 간섭 제어 메커니즘 없이도 순차 학습 시 추가적인 간섭을 유발하지 않는다.
+
+실험 결과에 따르면, 100개 작업의 ImageNet-R 스트림에서 순차적으로 적응된 Seq-IA3는 65.21%의 정확도를 기록했으며, 이는 가장 강력한 지속 학습 베이스라인인 66.62%에 근접한 수치다. 또한 IA3의 구조가 EWC의 대각선 근사법과 자연스럽게 일치하기 때문에, EWC를 결합했을 때 동일한 벤치마크에서 72.02%까지 성능이 향상되었다고 저자들은 주장한다.
+
+결론적으로 이 연구는 지속 학습에서 파라미터 구조가 매우 중요하다는 사실을 시사한다. 최적화되지 않은 PEFT 어댑터는 파라미터 결합을 추가함으로써 오히려 망각을 심화시킬 수 있다. 저자들은 시각-언어 실험을 통해 IA3가 제로샷 전이 능력을 유지하면서도 강력한 지속 학습 성능을 보여준다는 점을 강조했다.
+
+---
+
+원문: [EWC-IA3: Adapter Geometry Determines Forgetting in Continual Parameter-Efficient Fine-Tuning](https://arxiv.org/abs/2612.04849)
