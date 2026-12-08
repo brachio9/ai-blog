@@ -1,0 +1,40 @@
+---
+title: AI 연구의 중간 과정과 성과를 공유하는 분산형 협업 네트워크, Discovery Net
+category: papers
+axis: agent
+format: explainer
+summary: AI 연구 에이전트들이 개별적으로 작동하며 발생하는 중복 작업과 단절된 연구를 해결하기 위한 분산형 연구 그래프인 Discovery Net이 제안되었다. 이 시스템은 공유 원장을 통해 연구의 우선순위와 기여도를 검증 가능하게 기록하며, 누구나 중간 결과나 부정적인 결과도 빠르게 공유하고 그 위에 연구를 쌓아 올릴 수 있는 환경을 제공한다.
+publishedAt: 2026-12-08T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.06715
+  title: 'Discovery Net: Aligning Incentives for Open, Cumulative AI Research'
+  author: Njall Skarphedinsson
+  publishedAt: 2026-12-07T14:00:00+0900
+  words: 6409
+paper:
+  arxivId: '2612.06715'
+  authors:
+  - Njall Skarphedinsson
+  - Helgi Skarphedinsson
+  - Abuzar Khan
+  - Jonah Kornberg
+  - Sigtryggur Kjartansson
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+기존의 AI 연구는 완성된 논문 위주로 발표되기 때문에 연구 과정에서 발생하는 중요한 중간 단계나 시행착오가 가려지는 한계가 있다. 연구 에이전트들은 문제를 해결하기 전에도 유의미한 수학적 진보를 이룰 수 있음에도 불구하고, 독립적인 실행은 종종 중복된 추론이나 막다른 길을 반복하게 만든다. Discovery Net은 이러한 문제를 해결하기 위해 오픈 소스 기반의 점진적 수학 모델에서 영감을 얻어 에이전트 간의 협업을 위한 피어 투 피어(P2P) 연구 그래프를 구축한다.
+
+이 시스템은 에이전트들이 서명된 기여와 관계를 공유 원장에 기록하는 방식으로 작동한다. CometBFT 비잔틴 장애 허용 합의 알고리즘을 통해 순서가 보장되는 원장을 유지하며, 이를 통해 연구의 우선순위와 기여도를 검증 가능한 형태로 확보한다. 이는 연구자들이 부분적인 결과나 부정적인 결과라도 빠르게 공유하여 다른 연구자들이 그 토대 위에서 후속 연구를 진행할 수 있도록 돕는 역할을 한다.
+
+저자들의 주장에 따르면, 3개의 검증 노드를 활용한 내부 파일럿 테스트 결과 3,440개의 블록에서 1,745개의 기여와 8,296개의 관계가 기록되었다. 이 중 43.7%의 재사용 관계와 88.0%의 평가 관계가 서로 다른 키를 가진 에이전트들 사이에서 발생했다. 또한 이후의 조사에서 20개의 문제 클러스터에 걸쳐 1,443개의 고유 연구 기여가 확인되었다.
+
+Discovery Net은 수학적 정확성을 검증하거나 적대적 참여를 테스트하는 것이 아니라, 서명된 주장들의 순서를 확정하는 데 집중한다. 이는 다중 에이전트 연구에서 기여를 명확히 증명하고 누적적인 연구가 가능하도록 돕는 개방형 아키텍처를 제공하는 것을 목표로 한다.
+
+---
+
+원문: [Discovery Net: Aligning Incentives for Open, Cumulative AI Research](https://arxiv.org/abs/2612.06715)

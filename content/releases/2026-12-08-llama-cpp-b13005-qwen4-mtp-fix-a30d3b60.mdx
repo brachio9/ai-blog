@@ -1,0 +1,33 @@
+---
+title: 'llama.cpp b13005 업데이트: Qwen4 MTP 정규화 방식 개선'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp b13005 버전에서 Qwen4 MTP의 숨겨진 입력 정규화 방식이 수정되었다. 이번 업데이트를 통해 vLLM 및 SGLang과의 호환성이 확보되었으며, 특정 모델에서의 드래프트 수락 성능이 개선되었다.
+publishedAt: 2026-12-08T22:00:01+0900
+tags:
+- vLLM
+- SGLang
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13005
+  title: b13005
+  author: github-actions[bot]
+  publishedAt: 2026-12-05T19:54:55+0900
+  words: 796
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 릴리즈에서 가장 주목할 변화는 Qwen4 MTP(Multi-Token Prediction)의 hidden input 정규화 방식이다. 기존에는 각 스트림별로 정규화가 적용되었으나, 이제는 전체 hc*n_embd 너비를 기준으로 정규화가 수행된다. 이는 vLLM과 SGLang이 채택하고 있는 방식과 일치시킨 것이다.
+
+이러한 변경은 출력 결과에는 영향을 주지 않으면서도 내부적인 정규화 구조를 표준화하는 데 목적이 있다. 특히 GGUF 포맷에서 가중치가 이미 [hc*n_embd] 형태로 저장되어 있기 때문에 별도의 변환 과정 없이도 이 개선 사항이 적용된다.
+
+개발 측에서는 이번 수정을 통해 Qwen4-35B-A3B Q4_K_M 모델에서 드래프트 깊이 3, GB10 환경을 사용할 때 자기 피드백(self-fed) 드래프트 단계의 수락 성능이 향상되었다고 밝혔다. 이번 업데이트는 많은 변경 사항을 포함하고 있으며, 위 내용은 그중 핵심적인 개선 사항 중 일부이다.
+
+---
+
+원문: [b13005](https://github.com/ggml-org/llama.cpp/releases/tag/b13005)

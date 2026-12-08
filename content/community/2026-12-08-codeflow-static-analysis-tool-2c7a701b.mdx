@@ -1,0 +1,34 @@
+---
+title: LLM 없이 브라우저에서 실행되는 코드 의존성 분석 도구 CodeFlow
+category: community
+axis: vibe-coding
+format: explainer
+summary: CodeFlow는 LLM이나 외부 서버 없이 브라우저에서 동작하는 정적 분석 도구다. GitHub 저장소의 파일 간 의존성 그래프와 변경 영향 범위(Blast Radius)를 시각화하여 코드베이스의 구조를 한눈에 파악하게 도와준다.
+publishedAt: 2026-12-08T22:00:01+0900
+tags:
+- knowledge graph
+- Claude Code
+- MCP
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/codeflow-llm/12733
+  title: 'CodeFlow: LLM 없이 브라우저에서 저장소 의존성과 변경 영향 범위를 그려주는 도구'
+  author: 9bow
+  publishedAt: 2026-12-06T12:00:36+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/9/6/960564baceb58aa8cf6be22337b1bdec2492c0f9_2_1028x648.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+새로운 저장소를 분석할 때 특정 파일을 수정하면 어디에 영향을 주는지 파악하는 것은 매우 중요하다. 기존의 IDE 참조 찾기는 함수 단위로만 작동하고, 최근의 코딩 에이전트들은 높은 모델 호출 비용과 불확실한 결과라는 단점이 있다. CodeFlow는 이러한 문제를 해결하기 위해 LLM을 사용하지 않고 정적 분석만으로 파일 단위의 의존성 그래프를 생성한다.
+
+이 도구는 단일 HTML 파일로 구성된 웹 앱이며, 모든 분석은 브라우저 내부에서 이루어진다. 외부 호출은 GitHub API로 제한되며, 개인 키나 토큰은 브라우저 메모리에만 유지된다. 다만 분석 결과 중 파일 경로와 함수 이름 등은 브라우저의 IndexedDB에 저장될 수 있으므로 공용 컴퓨터 사용 시 주의가 필요하다.
+
+CodeFlow는 파일 간의 직접적, 간접적 의존성을 최대 3단계까지 추적하며, 특정 파일이 전체 저장소에서 차지하는 비중을 보여준다. 분석 시 파일이 750개를 초과하면 경로 순서에 따라 제한되므로, 대규모 저장소는 ZIP 파일이나 로컬 폴더를 이용하는 것이 권장된다. 또한 의존성 연결과 보안 경고는 정규식 휴리스틱에 의존하기 때문에, 분석 과정에서 PyTorch의 model.eval()이 고위험 항목으로 오탐지되는 사례도 확인되었다.
+
+---
+
+원문: [CodeFlow: LLM 없이 브라우저에서 저장소 의존성과 변경 영향 범위를 그려주는 도구](https://discuss.pytorch.kr/t/codeflow-llm/12733)

@@ -1,0 +1,40 @@
+---
+title: 고고학 문헌 데이터 추출을 위한 그리스어 NER 데이터셋 공개
+category: papers
+axis: domain
+format: explainer
+summary: 고고학 문헌에서 개체명 인식(NER)을 수행하기 위한 최초의 그리스어 데이터셋인 Archaeo-NER-Greek이 공개되었다. 이 데이터셋은 99개의 출처에서 추출한 1,464개의 문장과 8개의 고고학 특화 카테고리를 포함한다.
+publishedAt: 2026-12-08T22:00:01+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.07830
+  title: 'Archaeo-NER-Greek: A Dataset and Benchmark for Entity Extraction in Archaeological Texts'
+  author: Stavroula Alexandropoulou
+  publishedAt: 2026-12-07T14:00:00+0900
+  words: 10632
+  image: https://arxiv.org/html/2612.07830v1/figures/cm_5shot_gemma_4_31b.png
+paper:
+  arxivId: '2612.07830'
+  authors:
+  - Stavroula Alexandropoulou
+  - Prokopis Prokopidis
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+고고학 문헌은 일반적인 텍스트와 달리 유물, 시대, 맥락 등 특수한 도메인 지식이 포함되어 있어 정보 추출이 까다롭다. 연구진은 이를 해결하기 위해 현대 그리스어로 된 고고학 텍스트 데이터셋을 구축하고, 8개의 도메인 특화 카테고리로 개체명을 주석 처리했다. 데이터셋의 신뢰성을 확보하기 위해 195개 문장에 대해 이중 주석을 실시했으며, 0.89의 micro-F1 합의도를 확인했다.
+
+연구진은 이 데이터셋을 활용해 다양한 모델의 성능을 비교했다. 실험은 제로샷 및 퓨샷 프롬프팅을 적용한 8개의 오픈 웨이트 대규모 언어 모델(LLM)과 GreekBERT, SpanMarker, GLiNER2, LoRA-adapted Qwen 3 8B 등 4개의 지도 학습 모델을 대상으로 진행되었다.
+
+저자들의 주장에 따르면, 언급 수준의 정확히 일치(exact match) 기준에서 지도 학습 모델들이 0.75에서 0.78 사이의 micro-F1 점수를 기록하며 모든 LLM 모델(0.66 이하)보다 우수한 성능을 보였다. 특히 SpanMarker와 GLiNER2가 높은 성능을 기록한 것으로 나타났다.
+
+연구진은 고고학 문헌의 정보 추출과 검색을 돕기 위해 구축한 데이터셋과 재현을 위한 코드를 오픈 리소스로 공개했다.
+
+---
+
+원문: [Archaeo-NER-Greek: A Dataset and Benchmark for Entity Extraction in Archaeological Texts](https://arxiv.org/abs/2612.07830)

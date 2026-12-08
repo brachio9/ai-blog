@@ -1,0 +1,41 @@
+---
+title: 오디오와 비디오를 동시에 복원하는 Omni-H3-AV 기술
+category: papers
+axis: voice
+format: explainer
+summary: Omni-H3-AV는 현대 영상의 노이즈와 고전 영화의 품질 저하 문제를 동시에 해결하는 통합 복원 모델이다. 시각적 요소와 음성 데이터를 분리하여 처리함으로써 긴 영상에서도 메모리 효율을 유지하며 고품질의 복원을 수행한다.
+publishedAt: 2026-12-08T22:00:01+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.10365
+  title: 'Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons'
+  author: Zihao He
+  publishedAt: 2026-12-07T09:00:00+0900
+  words: 32327
+  image: https://arxiv.org/html/2612.10365v1/figures/fig1_teaser_v8.jpg
+paper:
+  arxivId: '2612.10365'
+  authors:
+  - Zihao He
+  - Songhua Liu
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 4
+---
+
+기존의 통합 오디오-비디오 복원 방식은 서로 다른 유형의 손상 데이터가 섞일 때 한계가 있었다. 예를 들어 현대 영상에서는 텍스트가 흐려지거나 색감이 왜곡되는 문제가 발생하고, 오래된 영화에서는 프레임 경계의 색상 변화나 음악이 제거되는 문제가 발생한다. 이는 단순한 통합 모델이 다양한 노이즈 특성을 동시에 처리하기 어렵기 때문에 발생하는 현상이다.
+
+연구진은 이러한 문제를 해결하기 위해 Open-H3를 기반으로 시각과 청각의 처리 경로를 분리한 Omni-H3-AV를 제안한다. 시각적 측면에서는 화이트 밸런스와 텍스트 보호를 위한 LoRA를 적용하고, 청각 측면에서는 음성 전처리 단계와 노이즈 제거를 위한 Audio DiT를 결합했다. 특히 음악적 요소와 음성을 구분하여 처리하는 게이트 구조를 도입해 음악의 조화를 보존하면서 대화 내용을 깨끗하게 추출한다.
+
+기술적 구현 측면에서 Omni-H3-AV는 긴 영상 처리 시 발생하는 메모리 문제를 해결하기 위해 훈련이 필요 없는 스트라이드 위상 고정 및 점진적 마스킹 기법을 사용한다. 이를 통해 긴 영상에서도 가속기 메모리 점유율을 일정하게 유지하며 처리할 수 있다. 저자들의 주장에 따르면 이 모델은 영상의 이음새 현상을 제거하고 색상의 중립성을 유지하며, 음악적 화성을 손상시키지 않으면서 대화 품질을 개선하는 데 효과적이다.
+
+---
+
+원문: [Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons](https://huggingface.co/papers/2612.10365)

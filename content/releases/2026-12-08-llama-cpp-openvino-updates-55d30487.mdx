@@ -1,0 +1,33 @@
+---
+title: 'llama.cpp 업데이트: OpenVINO 최적화 및 NPU 성능 개선'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리즈는 Intel OpenVINO를 활용한 NPU 성능 개선과 새로운 모델 지원에 집중했다. 특히 메모리 관리와 긴 문맥 처리를 위한 최적화가 포함되었다.
+publishedAt: 2026-12-08T22:00:01+0900
+tags:
+- Claude Code
+- Codex
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b12992
+  title: b12992
+  author: github-actions[bot]
+  publishedAt: 2026-12-05T01:42:50+0900
+  words: 929
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 Intel OpenVINO 환경에서의 성능 및 안정성 강화다. 특히 NPU를 활용한 호스트 게더(host gather) 기능이 기본으로 활성화되었으며, 긴 문맥 처리를 위한 RoPE 연산이 호스트 측에서 수행되도록 조정되었다. 이는 특정 하드웨어 환경에서 더 안정적인 추론을 가능하게 한다.
+
+모델 지원 측면에서는 Nemotron Lightning과 LFM3 모델에 대한 텍스트 추론이 가능해졌으며, Q2_0 양자화 및 Bonsai 2 지원이 추가되었다. 또한 Gemma 3n 모델의 리덕션 과정에서 토큰 차원을 유지하도록 개선되어 모델 호환성이 높아졌다.
+
+메모리 관리 효율성도 대폭 개선되었다. 가중치 스필(spilled weights)이 RAM에 유지되는 양을 제한하는 기능과 스필 제한을 비율로 조정하는 기능이 추가되어, 제한된 자원에서도 더 효율적인 추론이 가능해졌다. 이번 릴리즈는 이러한 핵심 변화를 포함하고 있으며, 전체 변경 사항은 더 많다.
+
+---
+
+원문: [b12992](https://github.com/ggml-org/llama.cpp/releases/tag/b12992)

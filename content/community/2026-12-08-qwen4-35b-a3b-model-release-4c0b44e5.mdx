@@ -1,0 +1,42 @@
+---
+title: GPU 1장으로 100만 토큰 컨텍스트를 지원하는 Qwen4-35B-A3B 공개
+category: community
+axis: serving
+format: explainer
+summary: Qwen 팀이 MoE 구조를 활용한 Qwen4-35B-A3B 모델을 공개했다. 이 모델은 GPU 1장으로 서빙이 가능하며 최대 100만 토큰의 컨텍스트를 지원한다.
+publishedAt: 2026-12-08T22:00:01+0900
+tags:
+- vLLM
+- SGLang
+- quantization
+- LoRA
+- speculative decoding
+- KV cache
+- GRPO
+- GPQA
+- Elo
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/qwen4-35b-a3b-3b-1m-gpu-1-qwen4-feat-sglang-vllm/12752
+  title: 'Qwen4-35B-A3B 공개: 활성 시 3B 규모, 최대 1M 컨텍스트에 GPU 1장 서빙 레시피를 갖춘 첫 Qwen4 가중치 공개 모델 (feat. SGLang, vLLM)'
+  author: 9bow
+  publishedAt: 2026-12-07T08:30:26+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/e/1/e109288cab1355ddd98045cc129d51de1ebbf278_2_1028x660.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Qwen 팀은 Qwen4라는 이름을 단 첫 오픈 웨이트 모델인 Qwen4-35B-A3B를 공개했다. 이 모델은 총 35B 파라미터 규모이지만 토큰당 3B만 활성화되는 MoE 구조를 채택했다. 특히 SGLang과 vLLM 등 주요 엔진에서 GPU 1장(TP1) 서빙 레시피를 제공하여 로컬 환경이나 자체 서버에서의 활용성을 높였다.
+
+Qwen 팀은 모델 카드를 통해 세 가지 개선점을 주장했다. 선형 및 희소 어텐션을 혼합하여 긴 시퀀스에서도 빠른 추론과 작은 캐시로 1M 토큰 컨텍스트를 지원하며, 에이전트 작업이나 시각적 결과물 코딩 성능이 향상되었다는 점이다. 또한 작업당 상호작용 횟수를 줄이고 추론 강도를 낮춰 작업 완료 비용을 절감했다고 설명했다.
+
+성능 측면에서 Qwen4-35B-A3B는 12개의 벤치마크 중 6개 항목에서 Qwen3.8-Flash-Next보다 높은 점수를 기록했다. 반면 FrontierCode-AA 2.0이나 Artificial Analysis 종합 지수 등 나머지 6개 항목에서는 더 낮은 수치를 보였다. 특히 FrontierCode-AA 2.0 항목에서는 큰 차이를 보였다.
+
+실제 구동 환경에서는 제3자가 만든 체크포인트를 활용해 RTX 5090에서 실행할 수 있다. 이때 N-gram 임베딩 테이블을 호스트 RAM으로 배치하기 때문에 약 25GiB의 호스트 메모리가 필요하며, KV 캐시는 최대 32,768 토큰으로 제한된다.
+
+---
+
+원문: [Qwen4-35B-A3B 공개: 활성 시 3B 규모, 최대 1M 컨텍스트에 GPU 1장 서빙 레시피를 갖춘 첫 Qwen4 가중치 공개 모델 (feat. SGLang, vLLM)](https://discuss.pytorch.kr/t/qwen4-35b-a3b-3b-1m-gpu-1-qwen4-feat-sglang-vllm/12752)
