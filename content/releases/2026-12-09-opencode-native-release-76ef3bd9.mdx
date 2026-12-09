@@ -1,0 +1,32 @@
+---
+title: Rust로 구현된 OpenCode 전용 터미널 클라이언트 출시
+category: releases
+axis: vibe-coding
+format: explainer
+summary: OpenCode의 새로운 터미널 클라이언트인 opencode-native가 프리뷰 버전으로 공개되었다. Rust로 개발된 이 클라이언트는 기존 TUI와 유사한 사용자 경험을 제공하며 서버와 함께 배포된다.
+publishedAt: 2026-12-09T22:00:04+0900
+tags:
+- OpenCode
+draft: false
+source:
+  url: https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.4
+  title: opencode-native 0.1.0-preview.4
+  author: github-actions[bot]
+  publishedAt: 2026-12-09T20:06:45+0900
+  words: 752
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 0.1.0-preview.4 업데이트에서는 사용자 편의성을 개선하는 핵심 기능들이 추가되었다. 가장 눈에 띄는 변화는 미디어 뷰어의 개선이다. 이제 전체 세션의 이미지나 첨부 파일, 생성된 영상 등을 백그라운드에서 불러오기 때문에 전체 대화 기록을 메모리에 올리지 않고도 끊김 없는 재생과 확대가 가능하다.
+
+사용자 인터페이스의 세밀한 조정도 포함되었다. 긴 요약 그룹을 접을 때 화면이 튀는 현상을 방지하기 위해 현재 스크롤 위치를 유지하도록 수정되었으며, 터미널 높이를 조절하거나 특정 명령을 실행할 때 화면을 채우는 콘텐츠가 자동으로 로드되는 기능이 개선되었다. 또한 내부 서버 버전이 2.5.0으로 업데이트되었다.
+
+현재 Linux x64 환경에서 테스트가 완료되었으며, macOS와 Windows, Linux arm64용 빌드 파일도 제공된다. 다만 아직 다른 플랫폼에서의 안정성은 검증되지 않았으므로 사용 시 발생할 수 있는 문제는 개발팀에 보고해야 한다. 설치 시에는 클라이언트와 서버 프로그램이 함께 포함되어 있으므로 폴더 구조를 유지하며 설치하는 것이 중요하다.
+
+---
+
+원문: [opencode-native 0.1.0-preview.4](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.4)

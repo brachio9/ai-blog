@@ -1,0 +1,29 @@
+---
+title: Kubernetes 환경에서 HBase WAL 저장소를 선택할 때 고려해야 할 핵심 요소
+category: news
+axis: serving
+format: explainer
+summary: 네이버 D2의 기술 블로그는 Kubernetes에서 HBase를 운영할 때 발생하는 운영상의 제약과 데이터 저장소 선택 기준을 다룬다. 특히 WAL(Write-Ahead Log)의 특성을 고려하여 HDFS와 JuiceFS를 비교한 분석 내용을 담고 있다.
+publishedAt: 2026-12-09T22:00:04+0900
+draft: false
+source:
+  url: https://d2.naver.com/helloworld/0483461
+  title: Kubernetes에서 HBase WAL 저장소 고르기
+  publishedAt: 2026-12-09T17:24:06+0900
+  image: https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EA%B0%95%EB%AF%BC%EC%9A%B0%2Ffiles%2Ffigure1.png
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+네이버는 기존에 YARN과 공용 HDFS를 활용해 HBase 클러스터를 운영해 왔으나, Hadoop 클러스터의 운영 작업이 HBase 서비스에 영향을 주거나 공용 자원 사용으로 인한 성능 저하 문제를 겪었다. 이를 해결하기 위해 HBase 클러스터를 YARN과 공용 HDFS에서 분리하여 Kubernetes 환경으로 이전하는 방안을 검토하게 되었다.
+
+새로운 환경에서 데이터를 저장할 곳을 결정할 때, HBase 데이터의 특성에 따라 저장소 선택 기준을 달리해야 한다. 테이블 데이터인 HFile은 크기가 크고 읽기 중심이므로 오브젝트 스토리지 기반인 JuiceFS에 저장하기 적합하지만, 작은 데이터를 빈번하게 기록하고 동기화(sync)를 기다려야 하는 WAL은 동일한 기준으로 판단할 수 없다.
+
+RegionServer가 다운되었을 때의 복구 메커니즘을 살펴보면, 데이터는 MemStore와 WAL에 존재하며 서버 종료 시 MemStore의 데이터는 유실된다. 따라서 복구는 WAL에 남은 데이터를 읽어 다시 MemStore에 넣는 과정으로 진행된다. 이 과정에서 WAL이 지역(region)별로 분리되어야 하는 특성을 고려하여 최적의 저장소 구성이 필요하다.
+
+---
+
+원문: [Kubernetes에서 HBase WAL 저장소 고르기](https://d2.naver.com/helloworld/0483461)

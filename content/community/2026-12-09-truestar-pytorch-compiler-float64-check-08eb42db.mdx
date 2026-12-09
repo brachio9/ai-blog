@@ -1,0 +1,35 @@
+---
+title: GPU마다 다른 결과값, Truestar로 정확하게 검증하는 방법
+category: community
+axis: serving
+format: explainer
+summary: Truestar는 모든 연산 결과를 float64 참조값과 비교하여 정확성을 보장하는 PyTorch 컴파일러다. 하드웨어 및 컴파일러 오류를 수치적 불안정성과 구분하여 식별할 수 있다.
+publishedAt: 2026-12-09T22:00:04+0900
+tags:
+- vLLM
+- SGLang
+- LoRA
+- QLoRA
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/truestar-a-pytorch-compiler-that-checks-every-result-against-float64/193349
+  title: 'Truestar: a PyTorch compiler that checks every result against float64'
+  author: Sharven
+  publishedAt: 2026-12-09T01:53:51+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/optimized/3X/a/c/ac387db68c150f77e95b24fae0734634cd0e3338_2_690x345.png
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+SharvenRane는 동일한 모델이 서로 다른 GPU에서 미세하게 다른 출력을 내놓는 문제를 해결하기 위해 Truestar를 개발했다. 이 컴파일러는 모든 컴파일된 프로그램과 학습 단계를 첫 호출 시마다 float64 참조값과 비교하며, 허용 범위를 벗어날 경우 에러 코드와 소스 라인을 출력한다.
+
+Truestar는 Hugging Face 체크포인트, torch.export, ONNX 모델을 지원하며 배치 처리나 프리픽스 캐시와 상관없이 동일한 결과를 보장한다. 또한 AdamW, Muon, LoRA, QLoRA 등 다양한 학습 기법과 혼합 정밀도 컴파일을 지원한다.
+
+개발자는 `truestar conform` 기능을 통해 llama.cpp, vLLM, SGLang 등의 런타임을 float64 기준으로 검증할 수 있는 도구를 제공한다. SharvenRane의 주장에 따르면, 이 컴파일러는 NVIDIA RTX 5060과 AMD Radeon 780M 사이에서 19개의 커널 사례와 6개의 전체 프로그램 사례에서 비트 단위로 동일한 결과를 확인했다.
+
+---
+
+원문: [Truestar: a PyTorch compiler that checks every result against float64](https://discuss.huggingface.co/t/truestar-a-pytorch-compiler-that-checks-every-result-against-float64/193349)

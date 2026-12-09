@@ -1,0 +1,39 @@
+---
+title: AI 에이전트의 도구 선택 성능과 비용을 동시에 잡는 Tool-Prune 기술
+category: papers
+axis: agent
+format: explainer
+summary: 방대한 도구 목록을 LLM에 그대로 전달할 때 발생하는 프롬프트 길이 증가와 정확도 저하 문제를 해결하는 Tool-Prune 기술을 소개한다. 이 기술은 효율적인 검색과 필터링을 통해 에이전트의 성능을 극대화한다.
+publishedAt: 2026-12-09T22:00:04+0900
+tags:
+- Claude Code
+- MCP
+- quantization
+- prefix caching
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.12523
+  title: 'Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool Routing for AI Agents'
+  author: Hemanth HM
+  publishedAt: 2026-12-09T14:00:00+0900
+  words: 6661
+paper:
+  arxivId: '2612.12523'
+  authors:
+  - Hemanth HM
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+AI 에이전트가 수백 개의 도구(Tool)를 사용할 때, 모든 도구의 설명(Schema)을 프롬프트에 포함하면 토큰 수가 급격히 늘어나고 특히 소형 모델에서 도구 선택 정확도가 떨어진다. 또한 매번 변하는 프롬프트는 서비스 제공자의 캐싱 기능을 방해하는 요소가 된다. 연구진은 이러한 문제를 해결하기 위해 도구 선택과 스키마 가지치기를 통합한 오픈소스 라이브러리인 Tool-Prune을 제안한다.
+
+Tool-Prune은 세 가지 실행 계층을 결합하여 작동한다. 첫 번째는 의존성 없는 오프라인 검색 엔진인 TurboQuant로, 매우 빠른 속도로 도구를 검색한다. 두 번째는 기기 내부에서 작동하는 의사결정 모델이며, 세 번째는 클라우드 기반의 시스템으로 정밀한 선택 확률을 계산한다. 특히 불확실성을 감지하는 필터와 신뢰도 기반의 배분 시스템을 도입하여, 에이전트가 도구를 사용할 필요가 없는 일반 대화 상황에서는 LLM 호출을 건너뛰도록 설계되었다.
+
+저자들의 주장에 따르면, TurboQuant는 대규모 도구 세트에서도 높은 검색 정확도를 유지하며 프롬프트 토큰 수를 대폭 줄이는 효과가 있다. 또한 도구 가지치기를 적용했을 때 소형 모델인 Gemma 3 1B의 성능이 비약적으로 향상되었다는 결과가 제시되었다. 실제 서비스 환경에서는 도구 가지치기를 통해 캐시 비용을 절반 수준으로 낮출 수 있다는 주장도 포함되어 있다.
+
+---
+
+원문: [Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool Routing for AI Agents](https://arxiv.org/abs/2612.12523)

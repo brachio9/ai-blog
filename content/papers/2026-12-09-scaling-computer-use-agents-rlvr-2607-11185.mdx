@@ -1,0 +1,46 @@
+---
+title: 컴퓨터 사용 에이전트의 성능을 극대화하는 ScaleCUA 프레임워크
+category: papers
+axis: agent
+format: explainer
+summary: 컴퓨터 사용 에이전트(CUA)의 성능을 높이기 위해 검증 가능한 데이터 생성과 효율적인 강화학습을 결합한 ScaleCUA 프레임워크가 제안되었다. 이 프레임워크는 데이터 부족 문제를 해결하기 위해 자동화된 작업 생성 파이프라인을 구축하고 학습 효율을 개선하는 기술을 포함한다.
+publishedAt: 2026-12-09T22:00:04+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2607.11185
+  title: 'SCALECUA: Scaling Computer Use Agents with Verifiable Task Synthesis and Efficient Online RL'
+  author: Bowen Lv
+  publishedAt: 2026-12-09T14:00:00+0900
+  words: 19494
+  image: https://arxiv.org/html/2607.11185v2/scalecua5.png
+paper:
+  arxivId: '2607.11185'
+  authors:
+  - Bowen Lv
+  - Xiao Liu
+  - Yanyu Ren
+  - Hanyu Lai
+  - Bohao Jing
+  - Hanchen Zhang
+  - Yanxiao Zhao
+  - Shuntian Yao
+  - Jie Tang
+  - Yuxiao Dong
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+컴퓨터 사용 에이전트(CUA)는 시각적 인식과 GUI 실행을 통해 복잡한 디지털 워크플로우를 자동화하는 강력한 인터페이스로 부상하고 있다. 현재 이 분야는 검증 가능한 보상을 활용한 온라인 강화학습(RLVR)을 통해 능력을 확장하는 방향으로 발전하고 있으나, 검증 가능한 데이터의 부족과 온라인 강화학습의 낮은 효율성이 주요 병목 현상으로 작용하고 있다.
+
+연구진은 이러한 한계를 극복하기 위해 검증 가능한 작업 합성 및 효율적 학습을 통해 온라인 강화학습을 확장하는 통합 프레임워크인 ScaleCUA를 도입했다. 데이터 측면에서는 반복적인 도커 상호작용과 멀티 에이전트 피드백 루프를 통해 검증 가능한 RL 작업을 생성하는 VeriGen 프레임워크를 설계했다. 이를 통해 100개 이상의 동시 에이전트 워커를 활용하여 대규모의 검증 가능한 작업 데이터를 확보했다.
+
+학습 효율을 극대화하기 위해 연구진은 작업별 능력을 추적하고 현재의 학습 경계에 롤아웃을 할당하는 Frontier Sampling 기법을 제안했다. 또한 학습 측면에서는 최근의 시각적 문맥을 슬라이딩 윈도우로 관리하여 롤아웃과 학습 엔진 사이의 압력을 조절하는 Visual Context Segmentation을 설계하여 학습 속도를 개선했다.
+
+저자들의 주장에 따르면 ScaleCUA는 OSWorld에서 68.7%, ScienceBoard에서 54.0%의 성능을 달성하며 오픈소스 컴퓨터 사용 에이전트 분야에서 새로운 최첨단 성능을 기록했다.
+
+---
+
+원문: [SCALECUA: Scaling Computer Use Agents with Verifiable Task Synthesis and Efficient Online RL](https://arxiv.org/abs/2607.11185)
