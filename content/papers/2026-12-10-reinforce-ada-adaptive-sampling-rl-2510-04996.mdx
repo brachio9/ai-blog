@@ -1,0 +1,46 @@
+---
+title: LLM 추론 학습 시 발생하는 신호 소실 문제를 해결하는 Reinforce-Ada 프레임워크
+category: papers
+axis: serving
+format: explainer
+summary: LLM의 추론 학습에서 발생하는 신호 소실 문제를 해결하기 위한 적응형 샘플링 프레임워크인 Reinforce-Ada를 소개한다. 이 방법은 문제의 난이도에 따라 샘플링 예산을 유연하게 배분하여 학습 효율을 극대화한다.
+publishedAt: 2026-12-10T22:00:02+0900
+tags:
+- GRPO
+draft: false
+source:
+  url: https://arxiv.org/abs/2510.04996
+  title: 'Reinforce-Ada: An Adaptive Sampling Framework under Non-linear RL Objectives'
+  author: Wei Xiong
+  publishedAt: 2026-12-09T14:00:00+0900
+  words: 14679
+paper:
+  arxivId: '2510.04996'
+  authors:
+  - Wei Xiong
+  - Chenlu Ye
+  - Baohao Liao
+  - Hanze Dong
+  - Xinxing Xu
+  - Christof Monz
+  - Jiang Bian
+  - Nan Jiang
+  - Tong Zhang
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 3
+---
+
+거대 언어 모델(LLM)의 추론 학습 과정에서는 균일한 소규모 그룹 샘플링을 사용할 때 신호 소실(signal collapse) 문제가 자주 발생한다. 특히 어려운 프롬프트의 경우 모든 샘플이 실패하거나 성공하는 결과로 나타나 유용한 그래디언트가 사라지는 현상이 발생하는데, 저자들은 이것이 모델 자체의 한계라기보다 샘플링이 부족해서 발생하는 통계적 오류라고 주장한다.
+
+이 문제를 해결하기 위해 저자들은 샘플링 예산을 프롬프트의 통과율에 따라 적응적으로 할당해야 한다는 아이디어를 제안한다. 이를 공식화하기 위해 저자들은 비선형 강화학습 목적 함수를 정의하였으며, 이를 통해 난이도 인식 가중치를 부여하고 기존의 로그 목적 함수 분석을 특수한 사례로 포함하도록 설계했다.
+
+이러한 관점을 바탕으로 제안된 Reinforce-Ada는 추정 기반 변체와 모델 프리 순차 변체를 포함한다. 이 프레임워크는 유의미한 신호를 복구하기 위해 롤아웃을 적응적으로 할당하는 역할을 수행한다.
+
+저자들의 주장에 따르면 Reinforce-Ada는 다양한 모델과 수학 추론 벤치마크에서 표준 GRPO 베이스라인보다 일관된 성능 향상을 보여주었다. 특히 대규모 그룹 학습에서 얻을 수 있는 이점의 상당 부분을 훨씬 낮은 비용으로 복구할 수 있다는 것이 저자들의 주장이다.
+
+---
+
+원문: [Reinforce-Ada: An Adaptive Sampling Framework under Non-linear RL Objectives](https://arxiv.org/abs/2510.04996)

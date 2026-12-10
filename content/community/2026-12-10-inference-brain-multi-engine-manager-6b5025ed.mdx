@@ -1,0 +1,33 @@
+---
+title: 여러 추론 엔진을 하나의 OpenAI API로 통합하는 Inference Brain
+category: community
+axis: serving
+format: explainer
+summary: Inference Brain은 여러 로컬 추론 엔진을 통합 관리하는 추론 관리자 도구다. 단일 OpenAI 호환 엔드포인트를 통해 다양한 엔진과 모델을 유연하게 교체하며 사용할 수 있다.
+publishedAt: 2026-12-10T22:00:02+0900
+tags:
+- vLLM
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/inference-brain-one-openai-compatible-endpoint-for-models-served-by-8-different-local-engines/193342
+  title: 'Inference Brain: one OpenAI-compatible endpoint for models served by 8 different local engines'
+  author: RnkZero
+  publishedAt: 2026-12-09T00:11:38+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Inference Brain의 개발자는 이 프로젝트를 에이전트와 추론 엔진 사이의 계층으로 정의한다. 이 도구는 자체적으로 엔진이나 가중치를 포함하지 않으며, llama.cpp, vLLM, Strata 등 8개의 서로 다른 엔진을 설치하고 감독하는 역할을 수행한다. 사용자는 단 하나의 엔드포인트로 접속하여 모델을 요청하면, 시스템이 자동으로 실행 중인 엔진을 중단하고 적절한 엔진을 실행하여 응답한다.
+
+개발자는 하드웨어 환경이나 컨텍스트 길이에 따라 최적의 엔진이 다르다는 점을 강조한다. 예를 들어 특정 하드웨어에서 성능이 좋은 엔진이나 특정 기능에 특화된 엔진을 선택할 때, 매번 쉘 스크립트를 수정하는 대신 Inference Brain을 통해 명시적이고 가역적인 선택이 가능해진다. 또한 엔진별 지원 모델 목록을 제공하여 사용자가 특정 엔진에서 작동하는 다른 모델을 쉽게 발견하도록 돕는다.
+
+이 도구는 LMStudio보다 단순하면서도 유연한 구조를 지향하며, 에이전트 활용을 위한 역할(role) 지정이나 GPU 대여(lease) 기능도 포함하고 있다. 다만 현재는 채팅 창이나 에이전트 인터페이스가 포함되어 있지 않으며, OpenAI 호환 엔드포인트를 통해 외부 에이전트와 연결하는 방식이다.
+
+현재 프로젝트는 프리 1.0 상태로 RTX 5090 환경에서 테스트되었으며, 독립적인 보안 검토는 아직 완료되지 않았다. 개발자는 특히 AMD 하드웨어 사용자들의 피드백을 기다리고 있다.
+
+---
+
+원문: [Inference Brain: one OpenAI-compatible endpoint for models served by 8 different local engines](https://discuss.huggingface.co/t/inference-brain-one-openai-compatible-endpoint-for-models-served-by-8-different-local-engines/193342)

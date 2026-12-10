@@ -1,0 +1,33 @@
+---
+title: 'Codex CLI 0.175.0 업데이트: 클라우드 작업 실행 및 TUI 편의성 개선'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: Codex CLI 0.175.0 버전이 출시되었다. 이번 업데이트에서는 클라우드 작업 실행 방식이 개선되었으며, 터미널 사용자 인터페이스(TUI)의 반응성과 편의 기능이 대폭 강화되었다.
+publishedAt: 2026-12-10T22:00:02+0900
+tags:
+- Codex
+- MCP
+draft: false
+source:
+  url: https://github.com/openai/codex/releases/tag/rust-v0.175.0
+  title: 0.175.0
+  author: github-actions[bot]
+  publishedAt: 2026-12-09T10:53:45+0900
+  words: 2019
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 클라우드 작업의 유연성이다. 이제 `codex exec --cloud` 명령어를 통해 스크립트에서 클라우드 작업을 실행할 수 있으며, 기존에 실행 중이던 클라우드 스레드를 재개하거나 결과를 JSON 형태로 스트리밍하는 기능이 추가되었다. 이는 자동화 워크플로우를 구성하는 사용자에게 유용한 변화다.
+
+사용자 인터페이스 측면에서도 많은 개선이 이루어졌다. `/diff` 명령어가 이제 전체 워크트리에서 스테이징된 변경 사항과 추적되지 않은 파일까지 포함하여 보여주며, 넓은 터미널 환경에서 대화창과 프롬프트 박스의 너비를 제한할 수 있는 설정이 추가되었다. 또한 WSL 환경에서 이미지를 붙여넣을 때 발생하던 TUI 프리징 현상을 해결하고, 다양한 키보드 레이아웃에서 단축키가 정상적으로 작동하도록 수정되었다.
+
+기타 편의 기능 및 구조적 변화도 포함되었다. 에이전트 플러그인에서 훅(hooks)을 선언할 수 있는 기능이 추가되었고, 기존의 `codex cloud` 및 `codex apply` 명령어가 `codex exec --cloud`로 통합되는 등 명령 체계가 정리되었다. 이번 업데이트는 전체 변경 사항 중 일부 주요 기능만을 포함하고 있으며, 상세한 변경 내역은 공식 릴리즈 노트를 참조해야 한다.
+
+---
+
+원문: [0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0)

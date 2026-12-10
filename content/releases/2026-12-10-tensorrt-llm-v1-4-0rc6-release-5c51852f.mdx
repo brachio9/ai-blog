@@ -1,0 +1,39 @@
+---
+title: 'TensorRT-LLM v1.4.0rc6 업데이트: 신규 모델 지원 및 주요 API 변경 사항'
+category: releases
+axis: serving
+format: explainer
+summary: TensorRT-LLM v1.4.0rc6 버전이 공개되었다. 이번 업데이트에서는 최신 모델 지원 확대와 더불어 시스템 요구 사양 및 API 구조의 주요 변경 사항이 포함되었다.
+publishedAt: 2026-12-10T22:00:02+0900
+tags:
+- quantization
+- LoRA
+- speculative decoding
+- KV cache
+- GPQA
+- ASR
+draft: false
+source:
+  url: https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6
+  title: v1.4.0rc6
+  author: chenfeiz0326
+  publishedAt: 2026-12-10T00:19:16+0900
+  words: 7644
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 릴리스에서는 다양한 최신 모델에 대한 지원이 대폭 강화되었다. Mistral Large 4, DeepSeek-V4.1-Flash, Qwen3.8-27B-NVFP4와 같은 모델들이 추가되었으며, FLUX.3 이미지 생성 모델과 Inkling 2 체크포인트 지원도 포함되었다. 특히 Blackwell 아키텍처를 활용한 다양한 모델 최적화가 진행되었다.
+
+개발 환경 및 실행 환경에서도 중요한 변화가 있었다. NGC PyTorch 26.11 이미지로 업그레이드되면서 Python 3.12를 필수 요구하며, CUDA 13.5 및 PyTorch 2.15를 기반으로 동작한다. 또한 Responses API의 parallel_tool_calls 기본값이 OpenAI API와 호환되도록 true로 변경되었으며, GPU 메모리 리포트 API가 구조화된 데이터를 반환하도록 개선되었다.
+
+서빙 성능과 안정성을 위한 내부 엔진 개선도 눈에 띈다. KV 캐시 매니저 V2의 sleep/wake 기능이 기본으로 적용되었고, DSpark 프롬프트 드래프트 KV 전송 기능이 추가되었다. 반면, 특정 환경에서 발생할 수 있는 메모리 부족 문제나 특정 모델의 정확도 저하와 같은 알려진 이슈들도 함께 공지되었으므로 사용 시 주의가 필요하다.
+
+이번 업데이트는 많은 변경 사항을 포함하고 있으며, 위 내용은 그중 핵심적인 부분만을 요약한 것이다. 전체 변경 사항은 공식 릴리스 노트를 통해 확인할 수 있다.
+
+---
+
+원문: [v1.4.0rc6](https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6)

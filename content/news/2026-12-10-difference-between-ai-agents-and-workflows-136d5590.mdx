@@ -1,0 +1,33 @@
+---
+title: AI 에이전트와 워크플로를 구분하는 명확한 기준
+category: news
+axis: vibe-coding
+format: explainer
+summary: AI 에이전트와 워크플로를 구분하는 핵심 기준은 실행 순서의 소유권에 있다. 코드가 다음 단계를 결정하면 워크플로이고, 모델이 스스로 판단하면 에이전트다.
+publishedAt: 2026-12-10T22:00:02+0900
+tags:
+- Claude Code
+- Codex
+- MCP
+draft: false
+source:
+  url: https://d2.naver.com/helloworld/3643442
+  title: 에이전트, 개념부터 같이 정리해봐요 - 워크플로와 하네스, 도구
+  publishedAt: 2026-12-08T16:18:05+0900
+  image: https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EB%B0%95%EC%8A%AC%EA%B8%B0%2Ffiles%2Fslide-07.png
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+최근 AI 기술이 발전하며 에이전트와 하네스 같은 용어들이 일상적으로 쓰이고 있지만, 정작 각 용어가 무엇을 의미하는지에 대해서는 사람마다 정의가 다른 경우가 많다. 특히 에이전트와 워크플로는 둘 다 LLM을 활용한다는 공통점이 있어 혼용되기 쉬운데, 이를 명확히 구분하기 위해서는 실행의 주체를 확인해야 한다.
+
+워크플로는 개발자가 미리 정의한 코드 경로에 따라 LLM 호출과 도구 실행이 이루어지는 구조다. 반면 에이전트는 LLM이 관측 결과를 바탕으로 목표 달성을 위해 다음 행동을 스스로 선택하며 반복하는 루프를 의미한다. 즉, 다음 실행 순서가 코드에 고정되어 있는지 혹은 모델이 그때그때 결정하는지에 따라 구분된다.
+
+예를 들어 고객 서비스(CS) 환불 문의를 처리할 때, 카테고리와 상품 정보를 바탕으로 미리 짜인 단계에 따라 답변을 생성하면 워크플로에 해당한다. 이 방식은 결과가 일관적이고 관리가 쉽다는 장점이 있다. 반면 모델이 문의 내용을 보고 구매 내역 조회나 정책 검색 중 무엇을 먼저 할지 스스로 판단한다면 에이전트로 분류할 수 있다.
+
+---
+
+원문: [에이전트, 개념부터 같이 정리해봐요 - 워크플로와 하네스, 도구](https://d2.naver.com/helloworld/3643442)

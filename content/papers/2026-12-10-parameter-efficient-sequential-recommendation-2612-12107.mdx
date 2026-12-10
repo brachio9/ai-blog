@@ -1,0 +1,41 @@
+---
+title: '파라미터 효율을 극대화하는 순차 추천 모델 설계법: RecScale'
+category: papers
+axis: serving
+format: explainer
+summary: 순차 추천 모델의 성능을 유지하면서 파라미터 수를 획기적으로 줄이는 RecScale 프레임워크를 소개한다. 모델의 깊이를 늘리는 대신 반복 구조를 활용하여 연산 효율을 높이는 것이 핵심이다.
+publishedAt: 2026-12-10T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.12107
+  title: 'RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation'
+  author: Yuqing Liu
+  publishedAt: 2026-12-09T14:00:00+0900
+  words: 9030
+  image: https://arxiv.org/html/2612.12107v1/RecScale.png
+paper:
+  arxivId: '2612.12107'
+  authors:
+  - Yuqing Liu
+  - Huiyuan Chen
+  - Jingru Cheng
+  - Geo Zhang
+  - Philip S. Yu
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+순차 추천 모델을 확장할 때 층을 깊게 쌓는 방식은 연산량과 파라미터 수를 동시에 증가시킨다. 저자들은 추천 성능을 유지하면서도 독립적인 파라미터화가 얼마나 필요한지에 대한 의문을 제기하며, 이를 해결하기 위한 RecScale 프레임워크를 제안한다.
+
+RecScale은 재귀적 파라미터 공유와 깊이별 저차원 특수화(depth-specific low-rank specialization)를 결합하여, 연산 깊이와 독립적인 인코더 블록 수를 분리한다. 이 방식은 모델의 깊이를 확보하면서도 실제 학습되는 파라미터는 최소화하는 구조를 제공한다.
+
+저자들은 HSTU와 Mamba-2 인코더에 RecScale을 적용하여 공유 가중치와 어댑터를 처음부터 공동 학습시켰다. 실험 결과에 따르면, 동일한 유효 깊이에서 2개의 블록을 8번 반복하는 구조로 설계했을 때 인코더 파라미터를 약 87.5% 줄일 수 있으며, 이때 발생하는 성능 손실은 평균 3~4% 수준이라고 저자들은 주장한다.
+
+또한 깊이별 특수화를 추가함으로써 HSTU의 NDCG@10 손실을 0.94%로 억제하고 Mamba-2에서 1.50%의 성능 향상을 얻었다고 저자들은 주장한다. 이 과정에서 두 모델 모두 57.7% 이상의 파라미터 절감 효과를 유지했다. 연구팀은 공유 블록 수, 어댑터 랭크, 연산 깊이 및 반복 전략이 성능과 파라미터 사이의 트레이드오프에 미치는 영향을 분석하며, 층을 쌓는 대신 반복을 활용하는 것이 효율적인 대안임을 강조한다.
+
+---
+
+원문: [RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation](https://arxiv.org/abs/2612.12107)
