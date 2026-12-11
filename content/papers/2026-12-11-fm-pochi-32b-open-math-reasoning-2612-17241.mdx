@@ -1,0 +1,47 @@
+---
+title: 수학적 추론 능력을 투명하게 검증하는 완전 공개 모델 FM-Pochi-32B
+category: papers
+axis: serving
+format: explainer
+summary: 연구용으로 개발된 FM-Pochi-32B는 모델 가중치뿐만 아니라 학습 데이터와 코드까지 모두 공개한 최초의 모델이다. 이 모델은 수학적 추론 능력이 언어 모델에서 어떻게 발현되는지 상세하게 분석하기 위해 설계되었다.
+publishedAt: 2026-12-11T22:00:01+0900
+tags:
+- distillation
+- fine-tuning
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.17241
+  title: 'FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning'
+  author: Yi-Chia Chen
+  publishedAt: 2026-12-11T14:00:00+0900
+paper:
+  arxivId: '2612.17241'
+  authors:
+  - Yi-Chia Chen
+  - Kha Vu Chan
+  - Manh Nguyen
+  - Geremie Yeo
+  - Jacob Morrison
+  - Anna Genevaux
+  - Philip Vonderlind
+  - Sam Bealing
+  - Adam Vawda
+  - Michal Stefanik
+  - Pontus Stenetorp
+  - Simon Frieder
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+FM-Pochi-32B는 Olmo-3.1-32B-Think 모델을 기반으로 구축된 320억 매개변수 규모의 모델이다. 저자들은 이 모델이 전문가의 평가를 통해 국제 수학 올림피아드(IMO) 메달 수준의 성능을 달성했다고 주장한다. 특히 연구의 투명성을 확보하기 위해 모델 가중치, 중간 체크포인트, 학습 데이터, 코드, 추론 과정 등을 모두 공개했다.
+
+저자들의 주장에 따르면, 이 모델은 IMO 2026 시험 시작 전에 학습을 완료하여 이후 공개된 문제들을 학습하지 않았음을 증명했다. 성능 평가 결과에서도 IMO 2026 문제 중 3개를 완벽하게 해결하며 브론즈 수준을 넘어서는 21/42점을 기록했고, IMO 2025에서는 실버 메달에 해당하는 28/42점을 획득했다고 주장한다. 이러한 결과는 인간 전문가의 검증을 거쳤다.
+
+모델 학습에는 지도 학습 미세 조정, 다중 에이전트 온폴리시 전체 어휘 사전 증류, 그리고 생성과 검증을 반복하는 증명 탐색 절차가 결합되었다. 연구팀은 모델의 추론 과정을 투명하게 공개함으로써 AI의 수학적 추론 능력을 재현 가능하고 검증 가능한 방식으로 평가하는 기준을 제시하고자 했다.
+
+---
+
+원문: [FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning](https://arxiv.org/abs/2612.17241)

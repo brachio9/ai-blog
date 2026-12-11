@@ -1,0 +1,29 @@
+---
+title: LLM 에이전트 성능을 비용 없이 검증하는 가벼운 평가 도구
+category: community
+axis: agent
+format: explainer
+summary: LLM 에이전트의 성능을 비용 없이 검증할 수 있는 'Agent Eval Harness Lite'가 공개되었다. 이 도구는 결정론적 방식의 검증을 우선시하며, 10개의 사례를 통해 에이전트의 오류를 잡아낸다.
+publishedAt: 2026-12-11T22:00:01+0900
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455
+  title: Agent Eval Harness Lite — free 10-case deterministic-first LLM agent eval kit
+  author: jr0714
+  publishedAt: 2026-12-11T04:43:57+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+jr0714는 LLM 에이전트의 성능을 평가하기 위한 가벼운 평가 프레임워크인 'Agent Eval Harness Lite'를 공개했다. 이 도구는 가상의 서점 에이전트를 대상으로 한 10개의 레이블링된 사례를 포함하며, 환각 현상이나 개인정보 유출, 정책 위반 등을 포함하는 테스트 케이스로 구성되어 있다.
+
+이 프레임워크의 핵심은 모델 호출 없이 키워드, 정규표현식, JSON 스키마 체크를 통해 답변을 채점하는 결정론적 방식에 있다. 이를 통해 실행 비용이 발생하지 않으며 표준 라이브러리만 사용하는 파이썬 환경에서 작동한다. 또한 CI 게이트를 통해 특정 임계값을 넘었는지 확인하는 기능도 제공한다.
+
+제공되는 10개의 사례는 전체 평가를 위한 것이 아니라 형식을 보여주는 샘플이다. 작성자는 이 검증 방식이 문구의 변화에 따라 실패를 놓칠 수 있음을 인정하며, 선택적으로 제공되는 LLM 판정 점수는 참고용으로만 활용해야 한다고 설명했다.
+
+---
+
+원문: [Agent Eval Harness Lite — free 10-case deterministic-first LLM agent eval kit](https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455)

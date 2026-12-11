@@ -1,0 +1,36 @@
+---
+title: 대규모 언어 모델 학습의 병목 현상을 잡아내는 효율적인 프로파일링 기법
+category: papers
+axis: serving
+format: explainer
+summary: 거대한 모델 학습 시 발생하는 성능 저하를 실시간으로 진단하기 위한 새로운 프로파일링 프레임워크가 제안되었다. 기존의 무거운 트레이스 방식 대신 규칙 기반의 판정 시스템을 도입하여 시스템 부하를 최소화하면서도 정확한 진단을 제공한다.
+publishedAt: 2026-12-11T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.15542
+  title: 'Verdicts, Not Traces: Cross-Layer Profiling of Language-Model Training with an In-Process Rules Engine'
+  author: Nilesh Shinde
+  publishedAt: 2026-12-11T14:00:00+0900
+  words: 4910
+paper:
+  arxivId: '2612.15542'
+  authors:
+  - Nilesh Shinde
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+대규모 언어 모델 학습을 프로파일링할 때는 두 가지 극단적인 선택지 사이에서 고민해야 한다. 전체 실행 경로를 기록하는 트레이스 방식은 시스템에 너무 큰 부담을 주어 상시 실행이 어렵고, 노드 수준의 텔레메트리 방식은 학습 루프 내부의 세부 사항을 파악하지 못한다는 한계가 있다. 이를 해결하기 위해 저자들은 PyTorch 내부에서 작동하며 미리 정의된 규칙에 따라 신호를 분석하고 진단 결과를 출력하는 torchguard를 개발했다.
+
+이 시스템은 노드 수준의 GPU 및 RDMA 텔레메트리 에이전트인 stallscope, 그리고 NCCL 로그 분석 도구인 nccl-doctor와 결합하여 계층적인 분석 환경을 구축한다. 저자들의 주장에 따르면, 서로 다른 구조를 가진 세 가지 125M 파라미터 모델을 동일한 규칙 파일로 테스트했을 때 별도의 튜닝 없이도 모델별 특징을 명확히 구분해낼 수 있었다. 특히 이 과정에서 발생하는 추가적인 시간 비용은 프로파일링을 수행하지 않았을 때와 차이가 없었다고 주장한다.
+
+연구팀은 의도적으로 오류를 주입하여 검출기의 유효성을 검증했으며, 특정 GPU의 성능 저하가 발생했을 때 이를 랭크 수준에서 정확히 찾아낼 수 있음을 확인했다. 또한 일반적인 2노드 네트워크 환경에서 통신 비용이 처리량에 미치는 영향을 분석한 결과, 호스트 측의 훅(hook)은 큰 변화가 없었으나 NIC 바이트 카운터와 대기 시간 감시 도구를 통해 성능 저하를 포착할 수 있었다.
+
+이 연구에서 사용된 모든 도구와 테스트 환경, 그리고 데이터는 오픈 소스로 공개되어 있다. 이 프레임워크는 대규모 모델 학습 시 발생하는 복잡한 병목 현상을 효율적으로 진단하고자 하는 개발자들에게 유용한 도구가 될 것이다.
+
+---
+
+원문: [Verdicts, Not Traces: Cross-Layer Profiling of Language-Model Training with an In-Process Rules Engine](https://arxiv.org/abs/2612.15542)

@@ -1,0 +1,37 @@
+---
+title: AI와 멀티모달 데이터를 활용한 노인 낙상 사고 감지 기술
+category: papers
+axis: serving
+format: explainer
+summary: 고령화 사회에서 발생하는 낙상 사고를 정확하게 감지하기 위해 지면 접촉 순간을 포착하는 기술이 연구되었다. 3D 골격 데이터와 최신 딥러닝 모델을 결합하여 실시간 대응이 가능한 시스템을 제안한다.
+publishedAt: 2026-12-11T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.16417
+  title: 'Activity Recognition Using Multimodal Data and Artificial Intelligence: Application to the Detection of the Impact Moment in Human Falls'
+  author: Tresor Y. Koffi
+  publishedAt: 2026-12-11T14:00:00+0900
+  words: 48743
+  image: https://arxiv.org/html/2612.16417v1/images/ensam2.png
+paper:
+  arxivId: '2612.16417'
+  authors:
+  - Tresor Y. Koffi
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+고령 인구의 낙상 사고는 치명적인 결과를 초래할 수 있으므로, 사고 발생 시점인 지면 접촉 순간을 정확히 포착하는 것이 중요하다. 본 연구는 오탐을 줄이고 응급 대응을 최적화하기 위해 다양한 데이터와 인공지능 모델을 활용한 낙상 감지 방식을 제안한다.
+
+연구진은 먼저 고전적인 머신러닝 기법을 사용하여 99.5%의 정확도를 달성했다고 주장하며 기초 성능을 확보했다. 또한 기존의 UP-Fall 데이터셋을 개선하고 정밀한 충격 정보가 포함된 새로운 3D 골격 데이터셋을 구축하여 공개하였다.
+
+기술적으로는 공간과 시간 정보를 동시에 학습하는 하이브리드 구조와 하이퍼그래프를 결합한 선택적 상태 공간 모델인 Hypergraph-Mamba를 도입했다. 특히 이 모델의 경량화 버전인 DistillH-Mamba는 핵심적인 시공간 지식을 유지하면서도 추론 시간을 73.8% 단축하여 임베디드 기기에서의 활용 가능성을 높였다.
+
+이러한 접근 방식은 다양한 데이터셋에서 검증되었으며, 의료 감시 및 노인 돌봄 시스템에서 실제 배포 가능한 수준의 정확도와 효율성을 제공하는 것을 목표로 한다.
+
+---
+
+원문: [Activity Recognition Using Multimodal Data and Artificial Intelligence: Application to the Detection of the Impact Moment in Human Falls](https://arxiv.org/abs/2612.16417)

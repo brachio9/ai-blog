@@ -1,0 +1,29 @@
+---
+title: Tailscale을 활용해 iPhone에 무선으로 디버그 빌드 설치하는 방법
+category: community
+axis: vibe-coding
+format: explainer
+summary: 개발자가 만든 RemoteDebug 도구를 통해 케이블 연결 없이 iPhone에 디버그 빌드를 무선 설치할 수 있다. 이 도구는 AI 에이전트가 실기기 로그를 확인하고 크래시 보고서를 분석하는 워크플로우를 지원한다.
+publishedAt: 2026-12-11T22:00:01+0900
+draft: false
+source:
+  url: https://news.hada.io/topic?id=38782&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+  title: 'Show GN: RemoteDebug - Tailscale로 iPhone에 Debug 빌드를 무선 설치하고 AI 에이전트 작업을 실기기에서 검토...'
+  author: oozoofrog
+  publishedAt: 2026-12-11T10:56:58+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+개발자 oozoofrog는 Mac에서 빌드한 Xcode Debug 앱을 Tailscale 네트워크를 통해 iPhone이나 iPad에 무선으로 전송하고 설치할 수 있는 오픈소스 도구 RemoteDebug를 공개했다. 이 도구는 케이블 연결이나 TestFlight를 거치지 않고도 원격에서 디버그 빌드를 배포할 수 있는 환경을 제공한다.
+
+RemoteDebug는 특히 AI 코딩 에이전트와의 협업에 유용하다. AI가 직접 실기기용 디버그 빌드를 생성하고, 기기 로그와 크래시 보고서를 읽으며, 화면이나 영상 검토를 요청하는 등의 작업을 수행할 수 있기 때문이다. Mac용 앱은 GitHub에서 바로 다운로드하여 실행할 수 있지만, iOS 앱은 유료 Apple Developer Program 계정을 통해 직접 빌드하고 서명해야 한다.
+
+개발자는 이 프로젝트를 위해 Go 기반의 tsnet 대신 순수 Swift로 구현된 Swiftail을 사용했다. 이는 Tailscale의 네트워크 기능을 활용하여 원격 디버깅 환경을 구축하기 위한 선택이다.
+
+---
+
+원문: [Show GN: RemoteDebug - Tailscale로 iPhone에 Debug 빌드를 무선 설치하고 AI 에이전트 작업을 실기기에서 검토...](https://news.hada.io/topic?id=38782&utm_source=geeknews&utm_medium=rss&utm_campaign=news)
