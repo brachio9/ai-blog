@@ -1,0 +1,34 @@
+---
+title: Rust로 구현된 OpenCode 전용 터미널 클라이언트 출시
+category: releases
+axis: vibe-coding
+format: explainer
+summary: OpenCode의 새로운 터미널 클라이언트인 opencode-native가 프리뷰 버전으로 공개되었다. Rust로 개발된 이 클라이언트는 기존 TUI와 유사한 사용자 경험을 제공하며 전용 서버를 포함한다.
+publishedAt: 2026-12-12T22:00:01+0900
+tags:
+- OpenCode
+draft: false
+source:
+  url: https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.5
+  title: opencode-native 0.1.0-preview.5
+  author: github-actions[bot]
+  publishedAt: 2026-12-10T15:35:57+0900
+  words: 775
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 0.1.0-preview.5 업데이트에서는 사용자 편의성을 위한 자체 업데이트 기능이 추가되었다. 사용자는 명령어를 통해 설치된 클라이언트와 서버를 동시에 업데이트할 수 있으며, 시스템별로 최적화된 업데이트 검증 과정을 거친다.
+
+사용자 인터페이스 측면에서도 세밀한 개선이 이루어졌다. 단축키가 할당되지 않은 명령어를 숨기거나, 인증 관련 알림을 명확하게 표시하는 등 터미널 환경에서의 가독성을 높였다. 또한 내부 서버 버전이 2.5.1로 업데이트되어 안정성이 강화되었다.
+
+현재 Linux, macOS, Windows 환경을 지원하며 각 운영체제에 맞는 바이너리를 제공한다. 다만 이번 프리뷰 버전은 Linux x64 환경에서 우선 검증되었으므로 다른 플랫폼에서 사용 시 발생할 수 있는 문제는 개발팀에 보고해야 한다.
+
+이 릴리스 노트는 전체 변경 사항 중 주요 업데이트를 요약한 것이며, 모든 세부 변경 사항이 포함되어 있지는 않다.
+
+---
+
+원문: [opencode-native 0.1.0-preview.5](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.5)

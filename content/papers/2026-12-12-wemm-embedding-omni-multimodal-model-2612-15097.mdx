@@ -1,0 +1,52 @@
+---
+title: 텍스트부터 비디오까지, 모든 모달리티를 아우르는 범용 임베딩 모델 WeMM-Embedding-Omni
+category: papers
+axis: retrieval
+format: explainer
+summary: WeMM-Embedding-Omni는 텍스트, 이미지, 오디오, 비디오를 통합적으로 처리하는 범용 임베딩 모델 시리즈다. 0.9B에서 35B-A3B 규모까지 다양한 모델 크기를 제공하며, 다양한 모달리티의 결합 데이터를 효과적으로 처리한다.
+publishedAt: 2026-12-12T22:00:01+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.15097
+  title: 'WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales'
+  author: Junjie Zhou
+  publishedAt: 2026-12-09T09:00:00+0900
+  words: 2468
+paper:
+  arxivId: '2612.15097'
+  authors:
+  - Junjie Zhou
+  - Ke Mei
+  - Lei Li
+  - Tianyi Wang
+  - Qijie Wei
+  - Guanyou He
+  - Jinjing Huang
+  - Chen Ling
+  - Rihong Qiu
+  - Feng Lin
+  - Fengyun Rao
+  - Jing Lyu
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 46
+---
+
+WeMM-Embedding-Omni는 기존 WeMM-Embedding 시리즈를 확장하여 다양한 모달리티와 작업, 규모를 지원하는 범용 모델이다. 이 모델은 텍스트와 이미지뿐만 아니라 시각적 문서, 독립적인 오디오, 그리고 오디오-비디오가 결합된 비디오 데이터를 지원하며, 서로 다른 데이터가 섞인 입력도 처리할 수 있다.
+
+모델 학습은 세 단계 파이프라인을 통해 이루어졌다. 대규모 멀티모달 정렬과 엄선된 멀티 티처 증류를 결합하고, 폐쇄형 결정 작업(closed-set decision tasks)을 포함한 공동 학습을 진행했다. 이를 통해 단일 바이인코더 모델 내에서 다양한 작업을 수행할 수 있는 능력을 확보했다.
+
+저자들의 주장에 따르면, 35B-A3B 모델은 MMEB-v3에서 65.4점을 기록하며 기존 모델들을 크게 앞섰으며, 0.9B 모델 또한 대부분의 더 큰 베이스라인 모델을 능가하는 성능을 보였다. 또한 MAEB 오디오 및 MVEB 오디오-비디오 벤치마크에서 기존 베이스라인보다 약 10점 높은 점수를 기록했으며, MIEB-lite와 MTEB 검색에서도 우수한 성능을 보였다고 주장한다.
+
+이 모델은 실제 WeChat 애플리케이션 기반의 내부 작업에서도 강력한 베이스라인 대비 상당한 성능 향상을 보여주었다. 연구진은 향후 연구를 돕기 위해 모델 가중치와 코드를 공개했다.
+
+---
+
+원문: [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](https://huggingface.co/papers/2612.15097)

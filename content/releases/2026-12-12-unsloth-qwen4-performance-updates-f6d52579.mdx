@@ -1,0 +1,35 @@
+---
+title: Unsloth 업데이트로 더 빨라진 Qwen4와 강력해진 기능들
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 Qwen4 모델의 추론 속도를 개선하고 다양한 편의 기능을 추가한 업데이트를 발표했다. 이번 업데이트는 NVIDIA, AMD, Mac 환경에서 전반적인 성능 향상을 제공하며, 특히 MoE 모델의 긴 프롬프트 처리 속도가 크게 개선되었다.
+publishedAt: 2026-12-12T22:00:01+0900
+tags:
+- LoRA
+- QLoRA
+- speculative decoding
+- KV cache
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.932-beta
+  title: More Qwen4 Optims
+  author: danielhanchen
+  publishedAt: 2026-12-10T23:00:56+0900
+  words: 828
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 Qwen4 모델의 추론 속도 최적화이다. Unsloth는 새로운 커널과 개선된 추측성 디코딩(Speculative Decoding)을 도입하여 NVIDIA, AMD, Mac 환경에서 더 빠른 응답을 제공한다. 특히 고사양 GPU 환경에서는 초당 생성 토큰 수가 대폭 상승하며, MoE 모델의 경우 긴 프롬프트를 처리할 때 최대 2.7배 빠른 속도를 보여준다고 Unsloth 측은 밝혔다.
+
+사용자 경험을 개선하는 기능도 대폭 강화되었다. 이제 'Characters' 기능을 통해 여러 캐릭터와 대화하거나 캐릭터 카드를 불러올 수 있으며, 'Remote Unsloth'를 통해 다른 기기에 있는 Unsloth 서버에서 도구를 실행할 수 있다. 또한 긴 파이썬 코드나 터미널 명령이 실행될 때 화면이 멈추지 않고 백그라운드에서 실행되는 기능이 추가되어 작업 연속성을 확보했다.
+
+학습 및 기술적 개선도 포함되었다. LoRA와 QLoRA 레시피의 기본 학습률이 5배 상향되어 동일한 단계에서 더 낮은 손실값에 도달하도록 조정되었으며, 메모리가 부족한 환경에서도 대형 GGUF 모델을 디스크로 넘겨 학습할 수 있는 기능이 추가되었다. 이번 업데이트는 많은 변화를 포함하고 있으며, 주요 개선 사항은 위에서 언급한 내용에 집중되어 있다.
+
+---
+
+원문: [More Qwen4 Optims](https://github.com/unslothai/unsloth/releases/tag/v0.1.932-beta)

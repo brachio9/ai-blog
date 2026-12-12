@@ -1,0 +1,34 @@
+---
+title: 소형 언어 모델을 활용한 양자 상태 준비 프로그램 생성
+category: papers
+axis: agent
+format: explainer
+summary: 2~5 큐비트 규모의 양자 상태를 위한 OpenQASM 2.0 프로그램을 생성하는 소형 언어 모델 연구 결과다. 특정 상태 계열에 특화된 모델과 결정론적 라우터를 결합하여 정확한 회로 생성을 구현했다.
+publishedAt: 2026-12-12T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.16559
+  title: Small Language Models for Verified OpenQASM State Preparation
+  author: Juhani Merilehto
+  publishedAt: 2026-12-11T14:00:00+0900
+  words: 3965
+paper:
+  arxivId: '2612.16559'
+  authors:
+  - Juhani Merilehto
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+연구진은 2개에서 5개의 큐비트를 가진 세 가지 상태 계열에 대해 OpenQASM 2.0 프로그램을 직접 생성하는 방법을 연구했다. 이들은 각각의 상태 계열에 특화된 1억 2,400만 개의 파라미터를 가진 세 개의 소형 언어 모델을 구축했다.
+
+시스템은 명시적으로 지정된 요청을 처리하는 결정론적 라우터와 생성된 회로를 검증하는 시뮬레이터를 포함한다. 저자들의 주장에 따르면, 공개된 모델은 384개의 정확한 형식 요청 중 383개에서 올바른 첫 번째 회로를 생성했으며, 공개 패널의 24개 사례를 모두 해결했다.
+
+추가적인 실험에서 Qwen3.5-9B 모델을 정규화 도구로 사용하고 Gemini의 도움을 받은 프롬프트를 활용했을 때도 유효한 정책 하에서 정확한 결과를 도출했다. 연구진은 모델 체크포인트와 데이터, 실행 가능한 하네스 등을 공개했다.
+
+---
+
+원문: [Small Language Models for Verified OpenQASM State Preparation](https://arxiv.org/abs/2612.16559)

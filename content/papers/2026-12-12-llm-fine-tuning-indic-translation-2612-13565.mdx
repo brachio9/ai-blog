@@ -1,0 +1,40 @@
+---
+title: LLM 파인튜닝으로 인도 언어 간 직접 번역 성능 극대화하기
+category: papers
+axis: serving
+format: explainer
+summary: W"uNLP 팀은 오픈소스 LLM을 활용해 자원이 부족한 인도 언어 간의 직접 번역 성능을 개선하는 연구를 발표했다. LoRA 기법을 활용해 12개 번역 방향에 대해 공동 파인튜닝을 진행했으며, 그 결과 COILD-INDIC-MT 2026 대회에서 우수한 성적을 거두었다.
+publishedAt: 2026-12-12T22:00:01+0900
+tags:
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.13565
+  title: 'W\"uNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization'
+  author: Ravi Kiran Chikkala
+  publishedAt: 2026-12-09T14:00:00+0900
+  words: 12338
+paper:
+  arxivId: '2612.13565'
+  authors:
+  - Ravi Kiran Chikkala
+  - Jemsungba Walling
+  - Lennart Keller
+  - Goran Glava\v{s}
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+인도 언어는 자원이 부족한 경우가 많아 기계 번역 시스템 구축에 어려움이 있다. W"uNLP 팀은 이를 해결하기 위해 6쌍의 인도 언어 간 직접 번역을 지원하는 COILD-INDIC-MT 2026 공유 과제에 참여했다. 이 연구는 사전 학습된 모델을 미세 조정할 수 있는 제약 없는 트랙에서 진행되었다.
+
+연구팀은 Sarvam-30B와 Gemma-3-12B와 같은 오픈소스 디코더 전용 대규모 언어 모델을 활용했다. 이들은 제로샷 및 퓨샷 프롬프팅뿐만 아니라 LoRA 기반의 파인튜닝 방식을 사용하여 성능을 평가했다. 특히 12개의 번역 방향에 대해 고유 문자를 사용하는 방식으로 공동 파인튜닝을 수행했다.
+
+저자들의 주장에 따르면, 이 시스템은 12개 번역 방향 모두에서 최고 성능을 기록하며 해당 트랙에서 1위를 차지했다. 연구팀은 실험의 재현성을 위해 관련 코드를 공개적으로 제공하고 있다.
+
+---
+
+원문: [W\"uNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization](https://arxiv.org/abs/2612.13565)

@@ -1,0 +1,38 @@
+---
+title: LLM 에이전트의 행동을 제대로 검증하려면 무엇을 확인해야 할까?
+category: papers
+axis: agent
+format: explainer
+summary: 단순한 답변 확인을 넘어 에이전트의 실제 행동과 상태 변화를 검증하기 위한 110가지 테스트 설계안이 공개되었다. 연구진은 에이전트의 보안, 개인정보 보호, 책임 있는 행동을 포함하는 체계적인 평가 프레임워크와 이를 실행할 수 있는 도구를 함께 제공한다.
+publishedAt: 2026-12-12T22:00:01+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.11767
+  title: 'Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents'
+  author: Srinivas Padmanabhuni
+  publishedAt: 2026-12-09T14:00:00+0900
+  words: 2281
+paper:
+  arxivId: '2612.11767'
+  authors:
+  - Srinivas Padmanabhuni
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 LLM 에이전트 평가 방식은 단순히 텍스트 응답이 적절한지만을 확인하는 데 그치는 경우가 많았다. 하지만 에이전트는 거부 의사를 밝히면서도 실제 이메일을 발송하거나, 성공을 보고하면서도 데이터 기록을 불완전하게 남기는 등의 문제를 일으킬 수 있다. 이를 해결하기 위해 연구진은 에이전트의 실제 행동을 검증하기 위한 110가지 테스트 디자인을 포함한 'Agentic AI Test Checklist'를 공개했다.
+
+이 체크리스트는 터미널 상태, 의존성 순서, 권한 부여, 프롬프트 주입, 도구 허용 목록, 상태 드리프트, 변형적 일관성 등 7가지 클래스로 분류된다. 또한 평가, 보안, 개인정보 보호, 책임 있는 행동이라는 4가지 핵심 기둥을 기반으로 구성되며, 이 중 47개 항목이 최우선 순위로 지정되었다. 연구진은 이와 더불어 책임 있는 AI를 위한 추가적인 설계 요소로 실행 취소, 거부 설명, 동의, 인간에게의 인계, 페르소나 공정성 등을 포함했다.
+
+연구진은 이러한 테스트를 실제로 수행할 수 있는 'agentest'라는 오픈소스 실행 도구를 함께 제공한다. 이 도구는 네트워크나 LLM 판독기 없이도 작동하며, 표준화된 데이터 형식에서 130개의 체크 항목을 실행할 수 있다. 연구진의 주장에 따르면 이 도구는 네트워크를 차단한 상태에서도 113개의 에이전트 번들에서 바이트 단위까지 동일한 결과를 반복적으로 출력하며 일관된 검증 결과를 보여주었다.
+
+이번 연구는 단순히 규제 준수 여부를 확인하는 것이 아니라 테스트의 범위를 정의하는 데 초점을 맞춘다. 연구진은 OWASP, NIST, ISO/IEC 등과 연계된 매핑을 통해 테스트 커버리지를 설명하며, 검증의 신뢰성을 확보하기 위해 레이블이 고정된 검증 프로토콜을 사용했다. 이는 에이전트가 안전하고 예측 가능한 방식으로 작동하는지 확인하는 데 필수적인 기반이 될 것이다.
+
+---
+
+원문: [Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents](https://arxiv.org/abs/2612.11767)

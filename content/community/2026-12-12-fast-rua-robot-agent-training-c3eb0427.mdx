@@ -1,0 +1,35 @@
+---
+title: 3D 인식 도구와 짧은 추론으로 구현한 고속 로봇 제어 에이전트 Fast-RUA
+category: community
+axis: serving
+format: explainer
+summary: RobotEra 팀은 Qwen3.8-27B 모델을 기반으로 3D 인식 도구를 활용해 로봇 제어의 효율성을 높인 Fast-RUA를 공개했다. 이 방식은 모델이 복잡한 공간 계산을 직접 수행하는 대신 짧은 계획과 도구 호출만 생성하게 하여 응답 속도와 학습 비용을 획기적으로 줄였다.
+publishedAt: 2026-12-12T22:00:01+0900
+tags:
+- vLLM
+- SGLang
+- GRPO
+- SFT
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/fast-rua-3d-qwen3-8-27b/12779
+  title: 'Fast-RUA: 3D 인식 도구와 짧은 추론으로 Qwen3.8-27B를 로봇 사용 에이전트로 만든 사후 학습에 대한 연구'
+  author: 9bow
+  publishedAt: 2026-12-10T19:30:04+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/a/1/a180adc316daceb37179f97fd6a45fb32411df25_2_1028x652.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+RobotEra 팀은 기존 프런티어 모델들이 로봇 과제를 수행할 때 카메라 행렬이나 삼각측량 같은 복잡한 공간 계산을 직접 수행하며 발생하는 긴 추론 시간과 높은 학습 비용 문제를 지적했다. 이를 해결하기 위해 Fast-RUA는 모델이 직접 계산을 수행하는 대신 robot.find나 robot.measure 같은 3D 인식 도구를 호출하도록 설계되었다. 모델은 짧은 계획과 Python 호출만 생성하며, 이는 GPT-6 Astra의 시연 데이터를 활용한 지도 미세조정(SFT)과 LIBERO 시뮬레이터에서의 GRPO 강화학습을 통해 완성된다.
+
+RobotEra 팀은 Fast-RUA가 LIBERO RL에서 약 10시간의 학습으로 88.76%의 성공률에 도달했다고 주장하며, 이는 비교 대상인 PEAR 모델이 약 20,000 GPU시간을 소모한 것과 대조적이다. 또한 학습에 사용되지 않은 RoboLab-120 데이터셋에서 기본 모델 대비 SFT와 RL을 거친 모델의 성능 향상을 확인했다고 밝혔다. 실제 Franka Research 3 로봇 팔을 활용한 테스트에서도 70%의 성공률을 기록했다는 결과가 제시되었다.
+
+Fast-RUA는 실물 로봇 운영을 고려하여 1초 미만의 결정 지연을 목표로 하며, 이를 위해 DFlash2 추측 디코딩 등의 기술을 활용한다. 연구팀은 Qwen3.8-27B 모델을 서빙하기 위해 B200, H200, H100급 GPU 2장 이상의 환경을 권장하며, SFT와 RL 학습을 위한 다중 노드 클러스터 환경을 전제로 한다. 현재 Fast-RUA는 GitHub를 통해 코드와 체크포인트, SFT 데이터셋을 공개하고 있다.
+
+---
+
+원문: [Fast-RUA: 3D 인식 도구와 짧은 추론으로 Qwen3.8-27B를 로봇 사용 에이전트로 만든 사후 학습에 대한 연구](https://discuss.pytorch.kr/t/fast-rua-3d-qwen3-8-27b/12779)
