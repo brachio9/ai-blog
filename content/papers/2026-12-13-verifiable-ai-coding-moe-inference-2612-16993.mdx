@@ -1,0 +1,41 @@
+---
+title: AI가 짠 코드의 신뢰성, '느낌'이 아닌 '검증'으로 해결하는 법
+category: papers
+axis: vibe-coding
+format: explainer
+summary: AI를 활용한 코딩이 보편화되면서 코드의 정확성을 검증하는 문제가 중요해졌다. 본 연구는 인간이 설계를 주도하고 AI가 증명을 작성하며 인간이 이를 검증하는 협업 워크플로우를 제안한다.
+publishedAt: 2026-12-13T22:00:02+0900
+tags:
+- vLLM
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.16993
+  title: 'From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM'
+  author: Jun Yang
+  publishedAt: 2026-12-11T14:00:00+0900
+  words: 11801
+paper:
+  arxivId: '2612.16993'
+  authors:
+  - Jun Yang
+  - Wei Zhang
+  - Kexin Pei
+  - Shyam Ramji
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+최근 AI를 활용한 코딩이 일상화되었지만, AI가 생성한 코드의 정확성을 보장하는 것은 여전히 어려운 과제다. 연구진은 이를 해결하기 위해 인간 전문가가 시스템 구조와 하위 구성 요소의 속성을 정의하고, AI 에이전트가 증명을 초안하며, 인간 전문가가 이를 검증하는 역할 분담 모델을 제시한다.
+
+이 워크플로우는 nano-vLLM에 MoE 추론 기능을 추가하는 사례 연구를 통해 검증되었다. 연구진은 9개의 하위 구성 요소에 대해 AI가 작성하고 Verus로 기계 검증된 계약을 적용했으며, 이를 통해 구성 요소 간의 일관성을 보장하는 합성 정리(composition theorem)를 구축했다.
+
+실험 결과, 검증된 구성 요소를 결합하여 구축한 모델은 vLLM의 GSM8K 정확도와 일치하는 성능을 보였다. 저자들의 주장에 따르면, 검증된 변형 모델은 기존 대비 최대 1.43배의 속도 향상을 기록했다. 다만, 실제 운영 환경의 vLLM은 여전히 더 빠른 성능을 유지하고 있다.
+
+이 연구는 AI 모델을 활용하여 모델 추론 인프라와 같은 핵심 시스템 소프트웨어를 검증 가능한 방식으로 구축하는 새로운 방법론을 제시한다.
+
+---
+
+원문: [From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM](https://arxiv.org/abs/2612.16993)

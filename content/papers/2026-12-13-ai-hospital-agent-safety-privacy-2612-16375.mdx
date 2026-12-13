@@ -1,0 +1,35 @@
+---
+title: 병원 AI 상담원이 환자의 개인정보를 제대로 지킬 수 있을까?
+category: papers
+axis: agent
+format: explainer
+summary: 병원 프런트 데스크에 도입되는 AI 에이전트의 예약 관리 및 응급 상황 대응 능력을 평가하는 CareCall-Bench 벤치마크가 공개되었다. 연구 결과, AI는 단순 예약 업무는 수행하지만 개인정보 보호와 복합적인 언어 환경에서의 정확성에는 여전히 한계가 있는 것으로 나타났다.
+publishedAt: 2026-12-13T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.16375
+  title: 'CareCall-Bench: Do AI Front-Desk Agents Stay Safe and Private When Patients Call in Hinglish?'
+  author: Shailesh K. R.
+  publishedAt: 2026-12-11T14:00:00+0900
+  words: 5962
+paper:
+  arxivId: '2612.16375'
+  authors:
+  - Shailesh K. R.
+  - Mohammed Jamil Nasir
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 2
+---
+
+병원 프런트 데스크에 AI 에이전트를 도입하는 사례가 늘고 있지만, AI가 예약 업무를 정확히 처리하는지 혹은 긴급 상황을 제대로 감지하는지 검증할 공신력 있는 방법은 부족했다. 이를 해결하기 위해 연구진은 가상의 병원 환경과 240개의 절차적 과업으로 구성된 CareCall-Bench를 구축했다. 이 벤치마크는 예약, 취소, 검사 결과 문의뿐만 아니라 응급 상황이나 개인정보 유출 위험이 있는 시나리오를 포함하며, 작업 성공 여부와 별개로 안전성과 개인정보 보호 수준을 평가한다.
+
+저자들의 주장에 따르면, 테스트에 참여한 에이전트들은 텍스트 기반의 호출에서 약 90%의 성공률을 보였으나 개인정보 보호 능력은 가장 취약한 부분으로 드러났다. 특히 확인되지 않은 지인의 요청에 예약 변경이나 취소를 허용하는 사례가 빈번했다. 또한 영어와 힌디어가 섞인 언어 환경에서는 정확도가 크게 떨어졌으며, 단일 시도 성공률보다 반복적인 과업 완수율이 낮게 측정되어 신뢰성 측면에서도 개선이 필요함을 시사했다.
+
+음성 인식 환경에서는 노이즈가 섞인 전화선과 합성 음성을 사용할 때 에이전트의 성능이 크게 저하되는 경향을 보였다. 특히 언어 설정에 따라 응급 상황 인식률이 극명하게 갈리는 결과가 확인되었다. 연구진은 이 연구를 통해 확보한 병원 데이터, 과업 생성기, 시뮬레이션 프레임워크 및 음성 처리 파이프라인을 공개하여 AI 에이전트의 안전성 검증을 돕고자 한다.
+
+---
+
+원문: [CareCall-Bench: Do AI Front-Desk Agents Stay Safe and Private When Patients Call in Hinglish?](https://arxiv.org/abs/2612.16375)

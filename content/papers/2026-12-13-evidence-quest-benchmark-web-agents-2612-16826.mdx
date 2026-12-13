@@ -1,0 +1,36 @@
+---
+title: 웹 에이전트 성능 평가의 핵심은 사실 확인과 재현성이다
+category: papers
+axis: agent
+format: explainer
+summary: 웹 에이전트의 성능을 정확하게 측정하기 위한 새로운 벤치마크인 EvidenceQuest가 공개되었다. 이 벤치마크는 단순한 지식 암기나 운에 의존하지 않고 도구 활용 능력을 엄격하게 검증하는 데 집중한다.
+publishedAt: 2026-12-13T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.16826
+  title: 'EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents'
+  author: Nicholas Kluge Corr\^ea
+  publishedAt: 2026-12-11T14:00:00+0900
+  words: 19899
+paper:
+  arxivId: '2612.16826'
+  authors:
+  - Nicholas Kluge Corr\^ea
+  - Anna H\"opfner
+  - Aniket Sen
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 2
+---
+
+기존의 도구 활용 에이전트 벤치마크는 사실 회상이나 느슨한 채점 기준, 혹은 검색 엔진의 작동 여부에 따른 운에 의존하는 경향이 있었다. 이를 해결하기 위해 등장한 EvidenceQuest는 120개의 브라질 포르투갈어 웹 에이전트 과업을 포함하며, 능력 격리, 평가 검증 가능성, 채점 신뢰성, 환경 재현성이라는 네 가지 핵심 요구사항을 기반으로 설계되었다.
+
+이 벤치마크는 LLM 판독기 대신 유형화된 결정론적 채점기를 사용하여 인간 검토와 99.0%의 일치율을 기록했다. 또한 모든 도구를 오프라인 상태의 고정된 스냅샷으로 제공하여 실행 결과를 정확하게 재현할 수 있도록 보장한다. 저자들의 주장에 따르면 26개의 모델을 테스트한 결과 점수가 0%에서 99.2%까지 다양하게 나타났으며, 도구를 사용하지 않는 모델은 2.7%의 성공률만을 기록했다.
+
+연구 결과는 실시간 검색 엔드포인트가 성능에 상당한 영향을 미칠 수 있음을 보여준다. 실시간 환경에서는 결과의 재현성이 떨어지며, 특정 모델의 경우 최대 15점의 점수 하락이 발생하기도 했다. 또한 추론 과정이 포함된 모델들이 더 많은 생성 예산을 할당받음에도 불구하고 정확도 측면에서는 엇갈린 결과를 보여주었다. 연구진은 커뮤니티의 활용과 발전을 위해 과업, 프레임워크, 스냅샷 및 모든 실행 기록을 공개했다.
+
+---
+
+원문: [EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents](https://arxiv.org/abs/2612.16826)

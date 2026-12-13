@@ -1,0 +1,29 @@
+---
+title: RTX 3090 듀얼 구성에서 FP16/BF16 성능을 끌어올리는 방법
+category: community
+axis: serving
+format: explainer
+summary: RTX 3090 두 장을 활용하여 Windows 11 환경에서 FP16 및 BF16 연산 성능을 개선한 사례다. 작성자는 오픈소스 도구인 RTX OneUSB를 활용해 시스템 설정을 최적화했다.
+publishedAt: 2026-12-13T22:00:02+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/windows-11-rtx-3090-fp16-bf16-tf32/12824
+  title: Windows 11에서 RTX 3090 두 장을 언락해 봤습니다 — FP16·BF16·TF32 실측과 설치 도구 공개
+  author: Sanam
+  publishedAt: 2026-12-12T03:26:04+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+한 사용자가 Windows 11 환경에서 RTX 3090 두 장을 장착하고, 첫 번째 카드에 모니터를 연결한 상태에서 두 카드 모두에 언락을 적용하는 설정을 공유했다. 이 과정에서 작성자는 USB 부팅이나 전용 EFI 파티션을 활용하는 오픈소스 도구인 RTX OneUSB를 공개했다.
+
+작성자의 측정 결과에 따르면, 언락 적용 후 FP16 및 BF16 처리량이 약 74~77% 향상되었으며 실제 모델 학습과 추론 속도도 빨라진 것으로 확인되었다. 반면 일반 FP32의 차이는 1.5% 이내로 나타났다. 
+
+이 실험은 Windows 11 데스크톱과 듀얼 RTX 3090 환경에서 진행되었으며, 노트북 GPU와의 호환성이나 특정 보안 소프트웨어와의 충돌 사례는 아직 확인되지 않았다. 작성자는 다른 환경에서 RTX OneUSB를 사용해 본 사용자들의 피드백을 통해 호환성 범위를 정리하고자 한다.
+
+---
+
+원문: [Windows 11에서 RTX 3090 두 장을 언락해 봤습니다 — FP16·BF16·TF32 실측과 설치 도구 공개](https://discuss.pytorch.kr/t/windows-11-rtx-3090-fp16-bf16-tf32/12824)
