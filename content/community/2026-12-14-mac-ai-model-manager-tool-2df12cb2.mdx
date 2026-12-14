@@ -1,0 +1,31 @@
+---
+title: AI 모델로 가득 찬 하드디스크를 정리하는 방법
+category: community
+axis: serving
+format: explainer
+summary: AI 모델을 실험하다 보면 어디에 저장되었는지 모를 정도로 용량이 낭비되는 경우가 많다. 이를 해결하기 위해 Mac 전용 모델 관리 도구가 공개되었다.
+publishedAt: 2026-12-14T22:00:02+0900
+tags:
+- vLLM
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/ai-models-are-eating-your-hard-disk-ai-model-manager-might-help/193796
+  title: 'AI models are eating your hard disk: AI Model Manager might help'
+  author: helmutkaufmann
+  publishedAt: 2026-12-14T21:02:24+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+AI 모델은 개당 수십에서 수백 기가바이트에 달하며, 다양한 애플리케이션이 각기 다른 경로에 모델을 저장한다. 여러 실험을 반복하다 보면 어느 폴더에 얼마만큼의 용량이 차지되고 있는지 파악하기 어려워지는 문제가 발생한다.
+
+한 개발자는 이러한 문제를 해결하기 위해 Mac용 무료 앱인 'AI Model Manager'를 개발했다. 이 도구는 Hugging Face, Ollama, LM Studio 등 주요 플랫폼의 모델 리스트를 크기순으로 보여주며, 중복된 파일이나 연결되지 않은 잔여 파일(blobs)을 찾아내는 기능을 제공한다.
+
+이 앱은 파일을 삭제하기 전 미리보기를 제공하며, 중복된 파일을 APFS 클론으로 통합하여 저장 공간을 절약할 수 있게 돕는다. 애플 실리콘이 탑재된 macOS 13 이상의 환경에서 사용할 수 있으며, 계정 생성 없이 오프라인에서 작동한다.
+
+---
+
+원문: [AI models are eating your hard disk: AI Model Manager might help](https://discuss.huggingface.co/t/ai-models-are-eating-your-hard-disk-ai-model-manager-might-help/193796)

@@ -1,0 +1,38 @@
+---
+title: 'NVIDIA의 SoloSpec: LoRA 하나로 LLM 추측 디코딩 효율 극대화하기'
+category: community
+axis: serving
+format: explainer
+summary: NVIDIA 연구팀은 별도의 초안 모델 없이 LoRA 어댑터만으로 LLM의 추측 디코딩을 구현한 SoloSpec을 공개했다. 이 방식은 단일 모델이 초안 작성과 검증을 모두 수행하며 추가적인 KV 캐시나 가중치 부담을 최소화한다.
+publishedAt: 2026-12-14T22:00:02+0900
+tags:
+- vLLM
+- SGLang
+- LoRA
+- fine-tuning
+- speculative decoding
+- Terminal-bench
+- GPQA
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/solospec-nvidia-lora-llm/12849
+  title: 'SoloSpec: NVIDIA가 공개한, LoRA로 LLM이 스스로 초안을 쓰고 검증하는 추측 디코딩에 대한 연구'
+  author: 9bow
+  publishedAt: 2026-12-14T20:00:17+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/b/b/bb91dd7c0a91278438dbcd85b82ea5d39d95b81b_2_1028x685.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+추측 디코딩은 LLM의 생성 속도를 높이기 위해 초안 모델이 여러 토큰을 미리 제안하고 타깃 모델이 이를 검증하는 방식을 사용한다. 기존 방식은 타깃 모델 외에 별도의 보조 모듈이나 가중치를 추가해야 했기에 서빙 스택이 복잡해지고 긴 프롬프트에서 수락률이 제한되는 문제가 있었다. NVIDIA 연구팀은 이러한 한계를 극복하기 위해 동결된 자기회귀 모델에 LoRA만 추가하여 스스로 초안을 쓰고 검증하는 SoloSpec을 제안했다.
+
+SoloSpec은 LoRA를 활성화하면 모델이 양방향 어텐션을 통해 토큰 블록을 초안하고, LoRA를 끄면 동일한 가중치가 인과적 어텐션으로 이를 검증하는 구조다. 연구팀은 이 방식이 외부 초안 모델보다 파라미터 수를 최대 19배까지 줄일 수 있으며, 별도의 초안용 KV 캐시가 필요 없다는 점을 강조했다. 이는 메모리 대역폭이 병목이 되는 작은 배치 크기 환경에서 효율적이다.
+
+NVIDIA 연구팀이 SGLang 기반 런타임에서 측정한 결과에 따르면, SoloSpec은 기존의 빠른 초안 모델 대비 1.3배에서 2.3배 높은 수락률을 보였으며, 자기회귀 디코딩 대비 최대 3.7배 빠른 속도를 기록했다. 다만 연구팀은 논문을 통해 배치 크기가 커질 경우 현재 접근이 제한된다는 점을 한계로 명시했다. 현재 SoloSpec은 Qwen, DiffusionGemma, Nemotron 등 3종의 체크포인트로 공개되어 있다.
+
+---
+
+원문: [SoloSpec: NVIDIA가 공개한, LoRA로 LLM이 스스로 초안을 쓰고 검증하는 추측 디코딩에 대한 연구](https://discuss.pytorch.kr/t/solospec-nvidia-lora-llm/12849)

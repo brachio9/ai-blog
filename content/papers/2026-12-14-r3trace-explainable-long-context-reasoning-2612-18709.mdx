@@ -1,0 +1,48 @@
+---
+title: 복잡한 데이터 속에서 AI의 추론 과정을 추적하는 방법
+category: papers
+axis: retrieval
+format: explainer
+summary: 방대한 텍스트 데이터에서 AI가 어떻게 정보를 조합하고 선택하는지 시각적으로 확인하는 도구인 R3Trace가 공개되었다. 이 도구는 전문 지식이 없는 사용자도 AI의 추론 단계를 쉽게 검토할 수 있도록 설계되었다.
+publishedAt: 2026-12-14T22:00:02+0900
+tags:
+- RAG
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.18709
+  title: 'R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution'
+  author: Michael Theologitis
+  publishedAt: 2026-12-14T14:00:00+0900
+  words: 9132
+  image: https://arxiv.org/html/2612.18709v1/workflow-r3con.png
+paper:
+  arxivId: '2612.18709'
+  authors:
+  - Michael Theologitis
+  - Brooke Fisher
+  - Haemin Choi
+  - Hoda Ayad
+  - Dean Light
+  - Benjamin Newman
+  - Shuyue Stella Li
+  - Tanu Mitra
+  - Dan Suciu
+  - Yulia Tsvetkov
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+최근 AI 시스템은 방대한 양의 텍스트를 탐색하고 근거를 바탕으로 답변을 생성하는 능력이 크게 향상되었다. 의료, 법률, 저널리즘과 같이 높은 신뢰성이 요구되는 분야에서 AI를 활용하는 사례가 늘고 있지만, AI가 어떤 정보를 선택하고 배제하여 결론에 도달했는지 그 내부 과정을 파악하는 것은 여전히 어려운 과제다.
+
+연구진은 이러한 문제를 해결하기 위해 R3Trace라는 도구를 개발했다. R3Trace는 대규모 말뭉치에서 강력한 추론과 근거 제시 능력을 결합하며, 비전문가도 AI의 중간 추론 단계를 검토할 수 있는 인터랙티브 인터페이스를 제공한다. 이 시스템은 근거 제시 과정을 개별 문서 단위의 작은 작업으로 분해하는 다단계 파이프라인을 통해 컨텍스트를 조직화한다.
+
+연구진은 140만 토큰 분량의 뉴스 기사 QA 벤치마크를 통해 R3Trace의 성능을 평가했다. 저자들의 주장에 따르면, R3Trace는 Gemma-4 모델들에서 기존의 강력한 베이스라인보다 답변 정확도에서 평균 20%, 근거 F1 점수에서 12%, 근거 재현율에서 28% 향상된 성능을 보였다.
+
+이 연구는 기술적 접근성까지 고려하여 Windows와 macOS용 독립 실행형 애플리케이션을 제공하며, 관련 코드는 MIT 라이선스로 공개되었다.
+
+---
+
+원문: [R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution](https://arxiv.org/abs/2612.18709)

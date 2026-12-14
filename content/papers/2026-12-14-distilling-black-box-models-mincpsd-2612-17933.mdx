@@ -1,0 +1,42 @@
+---
+title: 블랙박스 모델을 활용한 추론 모델의 효율적인 자기 증류 기법
+category: papers
+axis: serving
+format: explainer
+summary: 강력한 추론 모델의 내부 과정을 알 수 없을 때 활용할 수 있는 새로운 자기 증류(Self-Distillation) 기법인 MinCPSD를 제안한다. 이 방법은 모델이 틀린 추론 경로를 보였을 때 교사 모델이 오류 지점을 짚어주는 가이드를 제공하여 학습 효율을 극대화한다.
+publishedAt: 2026-12-14T22:00:02+0900
+tags:
+- distillation
+- fine-tuning
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.17933
+  title: 'MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation'
+  author: Jiahui Li
+  publishedAt: 2026-12-14T14:00:00+0900
+  words: 15016
+  image: https://arxiv.org/html/2612.17933v1/trace_landscape.png
+paper:
+  arxivId: '2612.17933'
+  authors:
+  - Jiahui Li
+  - Chenxu Zhang
+  - Jin Lu
+  - Fei Dou
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+최신 추론 모델들은 내부의 토큰 확률이나 사고 과정(Chain of Thought)을 공개하지 않는 블랙박스 형태로 제공되는 경우가 많다. 이로 인해 기존의 증류 방식은 모델이 생성하지 않은 텍스트를 학습하는 방식에 의존해야 했으며, 이는 이미 단계별 추론을 수행하는 학생 모델의 학습 과정을 방해하는 부작용을 낳았다. 특히 기존의 온폴리시(On-policy) 자기 증류는 학생 모델의 시도와는 동떨어진 완전한 정답만을 제시한다는 한계가 있었다.
+
+연구진은 이러한 문제를 해결하기 위해 블랙박스 교사를 궤적 수준의 진단가로 활용하는 MinCPSD 방식을 제안한다. 이 방식에서 교사는 학생 모델이 실패한 추론 과정을 읽고 어디서부터 잘못되었는지 파악하여, 정답을 직접 노출하지 않으면서도 오류를 바로잡을 수 있는 짧은 가이드를 작성한다. 학생 모델은 이 가이드를 바탕으로 다시 시도하며 스스로를 가르치는 구조를 갖게 된다.
+
+저자들의 주장에 따르면, MinCPSD는 AIME 및 HMMT 문제에서 Qwen3-4B 모델이 네 번의 시도 모두 실패했을 때 단 한 번의 반복만으로 통과율을 유의미하게 끌어올렸다. 또한 LiveCodeBench의 세 가지 설정에서 다른 방식보다 우수한 성능을 보였다고 주장한다. 이 연구는 외부의 정답을 단순히 복제하는 것이 아니라, 모델이 스스로 오류를 수정하며 추론 능력을 개선하는 경로를 확보하는 데 집중한다.
+
+---
+
+원문: [MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation](https://arxiv.org/abs/2612.17933)

@@ -1,0 +1,30 @@
+---
+title: 'LangGraph 1.3.2 업데이트: TranscriptChannel 도입과 안정성 개선'
+category: releases
+axis: agent
+format: explainer
+summary: LangGraph 1.3.2 버전에서는 TranscriptChannel 기능이 추가되고 데이터베이스 체크포인트 관련 업데이트가 포함되었다. 특히 서브그래프의 재개 기능과 의존성 최적화가 주요 개선 사항이다.
+publishedAt: 2026-12-14T22:00:02+0900
+draft: false
+source:
+  url: https://github.com/langchain-ai/langgraph/releases/tag/1.3.2
+  title: langgraph==1.3.2
+  author: github-actions[bot]
+  publishedAt: 2026-12-11T02:48:10+0900
+  words: 89
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 TranscriptChannel의 도입과 이를 Pregel 시스템에 연결한 것이다. 이는 대화나 기록을 처리하는 과정에서 중요한 역할을 할 것으로 보인다. 또한 기존의 TranscriptChannel 버전 관리 방식도 개선되었다.
+
+데이터 저장소 측면에서는 checkpoint-sqlite와 checkpoint-postgres의 버전이 각각 3.2.0과 3.3.0으로 업데이트되었다. 이와 더불어 안정적인 실행을 위해 서브그래프의 드레인(drain) 과정을 안전하게 재개할 수 있도록 수정되었다.
+
+기술적인 개선 사항으로 Python SDK와 저장소에서 orjson 대신 meteorjson을 사용하도록 의존성을 교체했다. 또한 langgraph-sdk의 최소 요구 버전이 0.4.16 이상으로 상향 조정되었다. 이번 릴리스에는 여러 변경 사항이 포함되어 있으며, 위 내용은 그중 핵심적인 부분이다.
+
+---
+
+원문: [langgraph==1.3.2](https://github.com/langchain-ai/langgraph/releases/tag/1.3.2)
