@@ -1,0 +1,43 @@
+---
+title: LLM 추론 능력 향상을 위한 분포 인식형 프롬프트 재가중치 부여 기법
+category: papers
+axis: serving
+format: explainer
+summary: LLM의 추론 능력을 강화하기 위해 프롬프트 재가중치 부여의 최적화 원리를 정의한 CurveRL 방법론을 제안한다. 이는 단순한 통과율 수치가 아닌 데이터의 분포와 순위를 고려하여 학습 효율을 높이는 방식이다.
+publishedAt: 2026-12-15T22:00:02+0900
+tags:
+- GRPO
+draft: false
+source:
+  url: https://arxiv.org/abs/2605.24331
+  title: 'CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning'
+  author: Ke Sun
+  publishedAt: 2026-12-14T14:00:00+0900
+  words: 25587
+  image: https://arxiv.org/html/2605.24331v2/weight_comparison.png
+paper:
+  arxivId: '2605.24331'
+  authors:
+  - Ke Sun
+  - Yizhou Zhao
+  - Jiayi Xin
+  - Qi Long
+  - Weijie Su
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+대규모 언어 모델(LLM)의 추론 능력을 개선하기 위해 검증 가능한 보상을 활용하는 강화 학습(RLVR)에서 프롬프트 수준의 재가중치 부여가 핵심적인 기술로 부상했다. 하지만 어떤 가중치가 최적인지에 대한 이론적 원칙은 아직 명확하게 정의되지 않은 상태였다.
+
+저자들은 프롬프트 재가중치 부여를 통과율 함수 공간에서 정의된 유틸리티 함수치의 함수적 미분으로 공식화하여 최적성 프레임워크를 구축했다. 이 프레임워크는 기존의 REINFORCE나 GRPO와 같은 방식들을 통합적으로 수용할 수 있는 구조를 제공한다.
+
+이러한 최적성 프레임워크를 바탕으로 제안된 CurveRL은 분위수 좌표 변환(quantile coordinate transform)에 기반한 분포 인식형 프롬프트 재가중치 부여 방식이다. 이 방식은 각 프롬프트에 부여되는 가중치를 절대적인 통과율 수치가 아니라, 학습 과정에서의 통과율 분포 구조를 반영하는 순위와 밀도에 따라 결정한다.
+
+저자들의 주장에 따르면, 다양한 벤치마크에서 수행된 실험 결과 CurveRL은 GRPO 및 기타 RLVR 베이스라인보다 일관된 성능 우위를 보여주었다. 본 연구는 컨텍스트 분포 제어를 프롬프트 재가중치 RLVR 알고리즘을 분석하고 설계하는 핵심적인 원칙으로 제시한다.
+
+---
+
+원문: [CurveRL: Principled Distribution-Aware Context Reweighting for LLM Reasoning](https://arxiv.org/abs/2605.24331)

@@ -1,0 +1,39 @@
+---
+title: 일본어 TTS의 새로운 기준, Irodori-TTS v5 공개
+category: papers
+axis: voice
+format: explainer
+summary: Irodori-TTS v5는 Flow Matching 기술을 적용한 Diffusion Transformer 기반의 일본어 음성 합성 모델이다. 제로샷 보이스 클로닝부터 스타일 제어까지 폭넓은 기능을 지원하며 오픈 소스로 공개되었다.
+publishedAt: 2026-12-15T22:00:02+0900
+tags:
+- TTS
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.20156
+  title: Irodori-TTS v5 Technical Report
+  author: Chihiro Arata
+  publishedAt: 2026-12-12T09:00:00+0900
+  words: 9109
+paper:
+  arxivId: '2612.20156'
+  authors:
+  - Chihiro Arata
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 4
+---
+
+Irodori-TTS v5는 오디오 변분 오토인코더(VAE)의 연속적인 잠재 공간을 생성하는 방식으로 학습되었다. 이 모델은 단일 모델로 최대 120초의 참조 오디오를 활용한 제로샷 보이스 클로닝은 물론, 텍스트 설명을 통한 목소리 디자인과 스타일 제어 기능을 제공한다. 또한 텍스트 내 태그를 통한 국소적 제어와 기존 녹음의 이어 말하기 기능도 지원한다.
+
+모델 학습에는 약 123,000시간 분량의 음성 데이터가 사용되었으며, 데이터의 캡션과 태그는 미세 조정된 오디오 언어 모델을 통해 생성되었다. 개발 측은 Joyo Kanji Yomi Benchmark: Parakeet Edition에서 참조 오디오 없이 95.1%의 읽기 정확도를 달성했으며, 이는 비교 대상이 된 오픈 모델 중 가장 높은 수치라고 주장한다.
+
+효율적인 추론을 위해 4단계로 생성되는 MeanFlow-distilled 모델도 함께 제공된다. 이 모델은 분류기 없는 가이드(classifier-free guidance) 없이도 40단계 모델과 유사한 읽기 정확도 및 화자 유사성을 유지한다. 연구진은 모델의 코드와 가중치를 공개하여 활용성을 높였다.
+
+---
+
+원문: [Irodori-TTS v5 Technical Report](https://huggingface.co/papers/2612.20156)

@@ -1,0 +1,44 @@
+---
+title: 기존 트랜스포머 모델을 활용해 위치 정보 없는 긴 문맥 처리 모델 만드는 법
+category: papers
+axis: serving
+format: explainer
+summary: 기존 트랜스포머 모델의 위치 임베딩(RoPE)을 제거하면서도 성능 저하를 최소화하며 긴 문맥을 처리하는 Gordian 기법을 소개한다. 이 방법은 추가적인 사전 학습 없이도 모델의 메모리 효율과 처리 속도를 획기적으로 개선한다.
+publishedAt: 2026-12-15T22:00:02+0900
+tags:
+- distillation
+- KV cache
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.18111
+  title: 'Gordian: Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids'
+  author: Vansh Bhatia
+  publishedAt: 2026-12-14T14:00:00+0900
+  words: 20894
+paper:
+  arxivId: '2612.18111'
+  authors:
+  - Vansh Bhatia
+  - Mehdi Rezagholizadeh
+  - Aref Jafari
+  - Vikram Appia
+  - Zhenyu Gu
+  - Emad Barsoum
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+하이브리드 언어 모델은 선형 주의력(Linear-attention)이나 상태 공간 모델(SSM) 층을 결합하여 사용한다. 이러한 모델들은 토큰의 순서를 인코딩할 수 있어 위치 인코딩이 필요 없지만, 기존 트랜스포머 모델을 재사용하는 방식에서는 기존 모델의 위치 임베딩(RoPE)이 학습된 길이에 제한된다는 한계가 있다.
+
+Gordian은 추가적인 사전 학습 없이도 업사이클링 과정에서 RoPE를 제거하는 방식을 제안한다. 저자들은 학습 후반부에 RoPE를 제거하면 성능 손실이 크지만, 학습 초기 단계에서 무작위로 제거하면 성능 저하를 최소화할 수 있다고 주장한다. 또한 학습된 윈도우를 벗어나는 영역에서 발생하는 메모리 문제를 해결하기 위해 학습이 필요 없는 메모리 하한선과 주의력 온도 조절 기법을 도입했다.
+
+저자들의 주장에 따르면, 제안된 NoLo 모델은 학습된 범위 내에서 RoPE 기반 모델과 유사한 성능을 유지하면서도, 학습된 길이의 4배에 달하는 256k 컨텍스트에서 대등하거나 더 나은 성능을 보여준다. 특히 기존 모델 대비 3배 빠른 디코딩 속도와 3% 수준의 KV 캐시 점유율을 달성했다고 주장한다.
+
+실험 결과에 따르면, Qwen3.5 모델을 기반으로 한 실험에서 NoPE 방식이 RoPE 방식보다 우세하거나 대등한 성능을 보였으며, 처음부터 학습된 모델에서도 RoPE를 능가하는 결과를 얻었다고 저자들은 설명한다.
+
+---
+
+원문: [Gordian: Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids](https://arxiv.org/abs/2612.18111)

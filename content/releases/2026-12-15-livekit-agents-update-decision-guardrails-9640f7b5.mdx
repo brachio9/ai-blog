@@ -1,0 +1,33 @@
+---
+title: 'LiveKit Agents 업데이트: 의사결정 가드레일과 Gemini Live 지원 추가'
+category: releases
+axis: voice
+format: explainer
+summary: LiveKit Agents 1.9.3 버전에서는 AI 에이전트의 안전성과 제어력을 높이는 DecisionGuardrail 기능이 도입되었다. 또한 Google Gemini Live 아바타 지원과 Fish Audio 등 새로운 모델 통합이 포함되었다.
+publishedAt: 2026-12-15T22:00:02+0900
+tags:
+- TTS
+- speech-to-speech
+draft: false
+source:
+  url: https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.3
+  title: livekit-agents@1.9.3
+  author: github-actions[bot]
+  publishedAt: 2026-12-15T07:03:46+0900
+  words: 763
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 에이전트의 대화 흐름을 제어하는 DecisionGuardrail 기능이다. 개발자는 이제 별도의 의사결정 모델을 사용하여 사용자 입력이나 에이전트의 답변을 실시간으로 검토할 수 있다. 이를 통해 부적절한 답변을 차단하거나 특정 상황에서 에이전트가 도구를 강제로 실행하도록 유도하는 등 정교한 가이드라인 설정이 가능해졌다.
+
+멀티미디어 및 모델 지원 측면에서도 큰 변화가 있다. Google Gemini Live를 통해 동기화된 비디오와 오디오를 포함하는 아바타 기능을 사용할 수 있게 되었으며, Fish Audio의 실시간 모델과 Cartesia의 새로운 모델들이 추가되었다. 또한 STT와 VAD 성능 개선을 위해 단일 채널 스트림 처리 방식이 조정되었고, 문장 경계 인식 로직이 개선되어 텍스트 출력 속도가 향상되었다.
+
+네트워크 및 인프라 안정성도 강화되었다. 프록시 설정 시 NO_PROXY 환경 변수가 정확하게 준수되도록 수정되었으며, 실시간 세션의 지속 시간 보고 및 NVIDIA 다이아리제이션 오류 수정 등이 포함되었다. 이번 업데이트는 에이전트의 안전한 배포와 더불어 더 풍부한 멀티미디어 경험을 제공하는 데 초점을 맞추고 있다. (참고: 이번 릴리즈 노트에는 많은 변경 사항이 포함되어 있으며, 위 내용은 주요 핵심 기능 위주로 요약된 것이다.)
+
+---
+
+원문: [livekit-agents@1.9.3](https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.3)
