@@ -1,0 +1,40 @@
+---
+title: 네트워크 패킷 분석을 돕는 LLM 에이전트 시스템
+category: papers
+axis: agent
+format: explainer
+summary: 방대한 네트워크 패킷 데이터에서 분석가의 의도에 맞는 정보를 추출하는 에이전트 기반 파이프라인을 제안한다. 자연어 질의를 기반으로 Wireshark 필터를 적용하고 검증 가능한 패킷 증거를 추출하는 구조다.
+publishedAt: 2026-12-16T22:00:01+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.24427
+  title: From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM
+  author: Carlota de la Vega-Soriano
+  publishedAt: 2026-12-16T14:00:00+0900
+  words: 2456
+  image: https://arxiv.org/html/2612.24427v1/images/fig_openwebui.png
+paper:
+  arxivId: '2612.24427'
+  authors:
+  - Carlota de la Vega-Soriano
+  - Irene Gos\'alvez-White
+  - Roberto Mag\'an-Carri\'on
+  - Pedro Garc\'ia-Teodoro
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+네트워크 보안 분석가들은 매일 쏟아지는 대량의 패킷 데이터 속에서 특정 프로토콜 뷰를 선택하고 필드를 대조하는 반복적인 작업에 시달린다. 본 연구는 이러한 수동 분석의 한계를 극복하기 위해 자연어 질의를 실행 가능한 분석 결과로 변환하는 온프레미스 에이전트 파이프라인을 소개한다.
+
+이 시스템은 에이전트 오케스트레이터가 로컬 LLM을 제어하여 모델 컨텍스트 프로토콜(MCP) 도구를 호출하는 방식으로 작동한다. 특히 모델이 직접 필터를 생성하거나 원시 패킷 바이트에 접근하는 것을 방지하기 위해 미리 정의된 프로토콜별 Wireshark 디스플레이 필터를 사용하며, 모든 도구 호출 기록은 모델의 텍스트 출력과 분리되어 독립적으로 저장된다.
+
+저자들은 Nmap 스캔 캡처 데이터를 활용해 5가지 질문에 대한 평가를 진행했다. 저자들의 주장에 따르면 모델은 모든 사례에서 예상되는 뷰를 정확히 선택했으며, 3개의 정답, 1개의 부분 정답, 1개의 오답을 기록했다. 여기서 발생한 오류는 필터링 문제가 아닌 추론 과정에서의 문제로 분석되었다.
+
+---
+
+원문: [From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM](https://arxiv.org/abs/2612.24427)

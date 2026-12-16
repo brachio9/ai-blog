@@ -1,0 +1,35 @@
+---
+title: 텍스트를 SQL로 변환하는 모델을 위한 통합 MLOps 파이프라인, TuneQL
+category: community
+axis: serving
+format: explainer
+summary: stefanoppp는 텍스트를 SQL 쿼리로 변환하는 모델의 학습부터 배포까지 관리하는 오픈소스 파이프라인 TuneQL을 공개했다. 이 프로젝트는 데이터 버전 관리, 실험 추적, 모델 품질 검증 및 서빙 단계를 포함한다.
+publishedAt: 2026-12-16T22:00:01+0900
+tags:
+- vLLM
+- LoRA
+- QLoRA
+- fine-tuning
+- DPO
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/tuneql-end-to-end-mlops-for-text-to-sql-lora-on-qwen2-5-coder-1-5b-execution-based-eval/193905
+  title: 'TuneQL: end-to-end MLOps for text-to-SQL. LoRA on Qwen2.5-Coder-1.5B, execution-based eval'
+  author: stefanoppp
+  publishedAt: 2026-12-16T06:20:29+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+stefanoppp는 오픈소스 프로젝트 TuneQL을 통해 텍스트-SQL 변환 모델의 전체 생애주기를 관리하는 파이프라인을 구축했다. 이 시스템은 데이터 버전 관리(DVC)와 실험 추적(MLflow)을 지원하며, 이전 모델보다 성능이 개선된 경우에만 모델을 승인하는 품질 게이트 기능을 포함한다. 또한 vLLM과 FastAPI를 활용해 읽기 전용 SQL만 허용하는 가드레일이 적용된 서빙 환경을 제공한다.
+
+현재 TuneQL은 Qwen2.5-Coder-1.5B-Instruct 모델에 LoRA를 적용하여 약 6.7만 개의 합성 데이터를 학습한 상태다. stefanoppp는 실행 기반 평가를 통해 파인튜닝 후 실행 정확도가 49.4%에서 65.8%로 향상되었다고 주장했다. 특히 조인(Join) 연산에서 큰 개선이 있었으나 윈도우 함수는 여전히 낮은 정확도를 보였다.
+
+이 프로젝트는 현재 SQLite만 지원하며 합성 데이터 기반의 테스트 세트를 사용한다는 한계가 있다. stefanoppp는 향후 Postgres나 MySQL 같은 다른 SQL 방언 지원, 외부 벤치마크 적용, 그리고 16GB GPU에서 7B 모델을 학습하기 위한 QLoRA 지원 등을 계획하고 있다.
+
+---
+
+원문: [TuneQL: end-to-end MLOps for text-to-SQL. LoRA on Qwen2.5-Coder-1.5B, execution-based eval](https://discuss.huggingface.co/t/tuneql-end-to-end-mlops-for-text-to-sql-lora-on-qwen2-5-coder-1-5b-execution-based-eval/193905)

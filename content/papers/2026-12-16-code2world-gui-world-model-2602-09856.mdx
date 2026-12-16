@@ -1,0 +1,47 @@
+---
+title: GUI 에이전트를 위한 코드 기반 월드 모델, Code2World
+category: papers
+axis: agent
+format: explainer
+summary: GUI 에이전트의 행동 예측 능력을 높이기 위해 렌더링 가능한 코드를 생성하는 Code2World 모델이 발표되었다. 기존의 텍스트나 픽셀 기반 방식보다 정교한 구조적 제어가 가능하다는 것이 특징이다.
+publishedAt: 2026-12-16T22:00:01+0900
+tags:
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2602.09856
+  title: 'Code2World: A GUI World Model via Renderable Code Generation'
+  author: Yuhao Zheng
+  publishedAt: 2026-12-16T14:00:00+0900
+  words: 20840
+  image: https://arxiv.org/html/2602.09856v2/teaser3.png
+paper:
+  arxivId: '2602.09856'
+  authors:
+  - Yuhao Zheng
+  - Li'an Zhong
+  - Yi Wang
+  - Rui Dai
+  - Kaikui Liu
+  - Xiangxiang Chu
+  - Linyuan Lv
+  - Philip Torr
+  - Kevin Qinghong Lin
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+GUI 에이전트는 인터페이스를 인식하고 행동을 실행하며 상호작용한다. 이를 위해 에이전트에게 인간과 유사한 예측 능력을 부여하는 GUI 월드 모델이 필요하지만, 기존의 방식은 시각적 품질과 세밀한 구조적 제어를 동시에 확보하는 데 어려움이 있었다.
+
+연구진은 이러한 문제를 해결하기 위해 시각적 상태를 렌더링 가능한 코드로 시뮬레이션하는 Vision-Language Coder인 Code2World를 제안한다. 데이터 부족 문제를 해결하기 위해 GUI 궤적을 고해상도 HTML로 변환하고 시각적 피드백을 통해 정제한 AndroidCode 데이터셋을 구축했으며, 이를 통해 8만 개 이상의 고품질 화면-동작 쌍을 확보했다.
+
+모델 학습을 위해 기존 VLM을 코드 예측에 적응시키는 과정에서 포맷 학습을 위한 SFT를 먼저 수행했다. 이후 렌더링된 결과물을 보상 신호로 사용하는 RenderAware Reinforcement Learning을 적용하여 시각적 의미와 행동의 일관성을 강화했다.
+
+저자들의 주장에 따르면 Code2World-8B는 차세대 UI 예측에서 우수한 성능을 보이며 GPT-5 및 Gemini-3-Pro-Image와 경쟁할 수준에 도달했다. 또한 AndroidWorld 내비게이션 작업에서 Gemini-2.5-Flash의 성공률을 9.5% 향상시키는 등 하위 작업에서도 유연한 성능 향상을 이끌어냈다고 주장한다.
+
+---
+
+원문: [Code2World: A GUI World Model via Renderable Code Generation](https://arxiv.org/abs/2602.09856)

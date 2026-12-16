@@ -1,0 +1,38 @@
+---
+title: 강화학습 모델 병합 시 발생하는 드리프트 현상과 해결 방안
+category: papers
+axis: serving
+format: explainer
+summary: 강화학습 전문가 모델들을 병합할 때 발생하는 성능 저하(Drift) 현상을 분석하고 이를 억제하는 방법을 제안한다. 특정 파라미터 좌표를 원상복구하는 것만으로도 병합 효과를 유지하며 드리프트를 크게 줄일 수 있다.
+publishedAt: 2026-12-16T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.24751
+  title: 'Merging RL Experts: Skills Add, Drifts Compound'
+  author: Fadhel Ayed
+  publishedAt: 2026-12-16T14:00:00+0900
+  words: 16903
+paper:
+  arxivId: '2612.24751'
+  authors:
+  - Fadhel Ayed
+  - Tomas Huttebraucker
+  - Mohamed Sana
+  - Nicola Piovesan
+  - Antonio De Domenico
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 2
+---
+
+강화학습(RL) 전문가 모델들의 가중치를 단순히 합치는 방식은 공동 학습보다 비용 효율적이지만, 병합 후 모델이 어떻게 변화하는지에 대한 연구는 부족한 상태다. 이번 연구는 병합 과정에서 각 전문가의 특화된 능력이 얼마나 유지되는지, 그리고 일반적인 입력에 대한 예측이 얼마나 변하는지(Drift)를 집중적으로 조사했다.
+
+저자들의 주장에 따르면, 전문가 업데이트를 직접 더하는 방식은 개별 기술을 잘 보존하지만 '초가산적 드리프트(superadditive drift)'를 발생시킨다. 즉, 병합된 모델의 KL 발산 수치가 개별 전문가들의 합보다 1.21배에서 1.97배까지 높게 나타난다는 결과가 도출되었다. 이러한 드리프트는 기본 모델에서 민감도가 높고 여러 전문가 모델에서 공통적으로 나타나는 소수의 파라미터 좌표에 집중되어 있다.
+
+이를 해결하기 위해 저자들은 특정 파라미터 좌표를 기본 모델의 값으로 되돌리고 나머지 업데이트는 그대로 유지하는 단순한 개입 방식을 제안했다. 연구 결과, 이 방식은 동일한 파라미터 변화량에서 균등 스케일링 방식보다 우수하며, 드리프트를 60%에서 80%까지 줄이는 동시에 병합을 통해 얻은 능력도 잘 보존하는 것으로 나타났다.
+
+---
+
+원문: [Merging RL Experts: Skills Add, Drifts Compound](https://arxiv.org/abs/2612.24751)

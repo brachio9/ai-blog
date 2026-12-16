@@ -1,0 +1,33 @@
+---
+title: ComfyUI 노드 복잡함을 줄여주는 Jopa 업데이트 소식
+category: community
+axis: vibe-coding
+format: explainer
+summary: 복잡한 노드 그래프 대신 직관적인 화면을 제공하는 Jopa가 캐릭터 관리와 LoRA 제어 기능을 추가했다. 이번 업데이트를 통해 사용자는 캐릭터의 일관성을 유지하며 비디오 워크플로우를 더 쉽게 구성할 수 있다.
+publishedAt: 2026-12-16T22:00:01+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/jopa-update-reusable-characters-lora-controls-and-mesh-to-video/193904
+  title: 'Jopa update: reusable characters, LoRA controls, and Mesh to Video'
+  author: vynly
+  publishedAt: 2026-12-16T05:51:52+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+개발자 Vovala14는 사용자가 복잡한 노드 그래프를 먼저 배우지 않아도 워크플로우를 사용할 수 있도록 Jopa를 개발했다. 이번 업데이트는 개발자가 직접 사용하기 위해 추가한 도구들을 포함하며, 특히 캐릭터 스튜디오와 LoRA 제어 기능이 강화되었다.
+
+캐릭터 스튜디오를 통해 마스터 이미지를 등록하면 특정 캐릭터의 설명과 이미지를 고정하여 다양한 각도나 표정을 생성할 수 있다. 또한 사용자가 보유한 LoRA를 선택하고 강도를 조절하거나 여러 개를 중첩해서 사용할 수 있는 기능이 추가되었다.
+
+비디오 제작을 위한 Mesh to Video 기능도 도입되었다. 최대 3개의 GLB 파일을 배치하고 카메라 각도와 배경을 설정하면 비디오 워크플로우로 전달되는 방식이다. 현재 데모에서는 이미지 기반의 GLB 생성 미리보기 기능도 제공되지만, 실제 메시 생성 백엔드는 포함되지 않았다.
+
+Jopa는 기존의 사이드바와 레이아웃을 모든 추가 기능에 동일하게 적용했다. 사용자는 호스팅된 데모에서 인터페이스를 미리 확인하거나, 자신의 ComfyUI 환경에 설치하여 개인 모델과 워크플로우를 연결해 사용할 수 있다.
+
+---
+
+원문: [Jopa update: reusable characters, LoRA controls, and Mesh to Video](https://discuss.huggingface.co/t/jopa-update-reusable-characters-lora-controls-and-mesh-to-video/193904)
