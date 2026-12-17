@@ -1,0 +1,42 @@
+---
+title: 긴 음성 데이터를 더 정확하게 처리하는 AudioLoop 프레임워크
+category: papers
+axis: agent
+format: explainer
+summary: 긴 음성 데이터에서 발생하는 성능 저하 문제를 해결하기 위해 프로그램 기반의 반복적 추론 방식인 AudioLoop를 제안한다. 이 프레임워크는 음성을 세분화하고 외부 도구를 활용해 증거를 축적하는 방식으로 작동한다.
+publishedAt: 2026-12-17T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.23024
+  title: 'AudioLoop: Program-Guided Iterative Reasoning Over Long-Form Speech'
+  author: Akhil Pothanapalli
+  publishedAt: 2026-12-16T14:00:00+0900
+  words: 16251
+  image: https://arxiv.org/html/2612.23024v1/Audio_Loop_v1.png
+paper:
+  arxivId: '2612.23024'
+  authors:
+  - Akhil Pothanapalli
+  - Shuubham Ojha
+  - Harshit Rajgarhia
+  - Asif Shaik
+  - Rachuri Lokesh
+  - Abhishek Mukherji
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 3
+---
+
+현재의 오디오-언어 모델(ALM)은 입력 데이터가 컨텍스트 창에 들어오더라도 긴 음성 데이터에서 성능이 저하되는 문제를 보인다. 이를 해결하기 위해 저자들은 AudioLoop라는 프레임워크를 제안했다. 이는 언어 모델이 직접 코드를 작성하여 음성을 분할하고, 특정 부분에 특화된 하위 모델을 호출하며, 지속적인 실행 환경에서 증거를 축적하는 방식이다.
+
+연구진은 다중 단계 추론, 모순 탐지, 운율 궤적 추정 등 다양한 과제를 통해 메모리 유지력과 분할 전략의 효과를 비교했다. 저자들의 주장에 따르면, 상태가 유지되는 컨텍스트 인식 구성이 상태가 없는 균일한 처리 방식보다 우수한 성능을 보였다. 특히 운율이 중요한 과제에서는 직접적인 오디오 추론이 큰 가치를 지닌다는 점이 확인되었다.
+
+AudioLoop는 단일 통과 방식의 전체 컨텍스트 추론과 비교했을 때, 다중 단계 추론에서 경쟁력 있는 성능을 보였으며 운율 궤적 추정과 모순 탐지에서는 훨씬 강력한 성능을 보였다고 저자들은 주장한다. 또한 이 프레임워크는 위치 인식과 증거 집계를 제어 가능한 인터페이스로 제공한다.
+
+연구진은 기존의 Intelligence Squared 토론 기록을 활용해 구축한 39개의 다중 단계 질문 데이터셋인 IQ2-QA를 공개했다. 저자들은 외부 메모리와 오디오 도구를 활용하는 것이 긴 컨텍스트의 음성 추론을 위한 실용적인 인터페이스가 될 수 있다고 주장하며, 향후 재사용 가능한 메모리와 개방형 질의로의 확장을 제안했다.
+
+---
+
+원문: [AudioLoop: Program-Guided Iterative Reasoning Over Long-Form Speech](https://arxiv.org/abs/2612.23024)

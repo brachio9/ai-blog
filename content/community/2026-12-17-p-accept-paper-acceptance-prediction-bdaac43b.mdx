@@ -1,0 +1,35 @@
+---
+title: LLM을 활용해 논문 채택 확률을 예측하는 P-Accept 도구
+category: community
+axis: vibe-coding
+format: explainer
+summary: P-Accept는 논문 초안을 전년도 채택 논문과 비교하여 학회 채택 확률을 추정하는 도구다. LLM이 절대 점수를 매기는 방식에서 발생하는 편향을 피하기 위해 상대 순위를 활용하는 방식을 채택했다.
+publishedAt: 2026-12-17T22:00:02+0900
+tags:
+- Claude Code
+- Codex
+- Cursor
+- Gemini CLI
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/p-accept-10/12854
+  title: 'P-Accept: 내가 작성한 논문 초안을 전년도 채택 논문 10편과 블라인드로 비교하여 학회 채택 확률을 추정하는 도구'
+  author: 9bow
+  publishedAt: 2026-12-15T15:30:44+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/6/7/67ae10593a524baf041da593fe23ddbe31621977_2_1028x685.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+논문을 제출하기 전 LLM에게 점수를 매기게 하면 모델마다 기준이 다르고, 작성자의 의도에 따라 점수가 변하는 문제가 발생한다. P-Accept 저자들은 이러한 문제를 해결하기 위해 절대 점수 대신 실제 채택된 논문들과의 상대 순위를 비교하는 방식을 제안했다.
+
+이 도구는 사용자의 논문 초안을 전년도 채택 논문 10편과 섞은 뒤 익명화하여 LLM에게 전달한다. LLM은 어떤 것이 사용자의 원고인지 모르는 상태에서 11편의 순위를 매기며, 저자들은 이 순위 데이터가 모델의 고유한 채점 성향을 상쇄한다고 설명한다. 이후 이 순위를 OpenReview 데이터로 보정하여 실제 학회 채택 확률로 변환한다.
+
+저자들은 이 도구가 컴퓨터 아키텍처 학회의 최우수 논문 구별에서 높은 성능을 보였다고 주장한다. P-Accept는 단순 채점 방식보다 높은 AUROC를 기록했으며, 이를 자동 연구 에이전트의 가설 검증기로 활용하는 것을 향후 방향으로 제시했다. 현재 이 프로젝트는 GitHub를 통해 공개되어 있으며 다양한 LLM 모델에서 실행이 가능하다.
+
+---
+
+원문: [P-Accept: 내가 작성한 논문 초안을 전년도 채택 논문 10편과 블라인드로 비교하여 학회 채택 확률을 추정하는 도구](https://discuss.pytorch.kr/t/p-accept-10/12854)

@@ -1,0 +1,35 @@
+---
+title: 'LiveKit Agents 1.9.4 업데이트: 맞춤형 중단 감지 및 신규 모델 지원'
+category: releases
+axis: voice
+format: explainer
+summary: LiveKit Agents 1.9.4 버전에서는 사용자 정의 중단 감지 기능과 다양한 신규 TTS/STT 모델 지원이 추가되었다. 또한 브라우저 플러그인 제거 등 주요 변경 사항이 포함되었다.
+publishedAt: 2026-12-17T22:00:02+0900
+tags:
+- TTS
+- ASR
+draft: false
+source:
+  url: https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.4
+  title: livekit-agents@1.9.4
+  author: github-actions[bot]
+  publishedAt: 2026-12-17T06:17:07+0900
+  words: 686
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 사용자 정의 중단 감지(Custom interruption detectors) 기능이다. 이제 개발자는 AgentSession이나 Agent에 직접 만든 감지기를 연결하여 실제 대화의 중단과 단순한 추임새를 구분할 수 있다. Krisp VIVA는 이 기능을 활용해 대화 흐름을 예측하며, 감지 실패 시 VAD로 전환되는 구조를 갖췄다.
+
+모델 지원 측면에서는 다양한 파트너사의 서비스가 추가되었다. FonadaLabs의 인도 언어 특화 모델과 Typecast의 스트리밍 TTS, Plivo의 Koyal TTS 등이 포함되었으며, Google Gemini 모델의 실시간 기능과 세션 키워드 적용 기능이 강화되었다. 또한 Fish Audio와 Soniox의 STT 모델도 새롭게 지원한다.
+
+사용자 환경 변화도 중요하다. 기존의 livekit-plugins-browser 의존성이 제거되었으므로 관련 코드를 수정해야 하며, Krisp의 노이즈 억제 기본값이 조정되었다. 또한 Google Gemini STT에서 세션 키워드를 적용하거나 모델 옵션 업데이트 시 세션을 재연결하는 기능이 개선되어 전반적인 안정성이 향상되었다.
+
+이번 릴리스는 이번 업데이트에서 변경된 내용의 전부를 포함하지 않으며, 주요 기능과 변경 사항 위주로 요약되었다.
+
+---
+
+원문: [livekit-agents@1.9.4](https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.4)

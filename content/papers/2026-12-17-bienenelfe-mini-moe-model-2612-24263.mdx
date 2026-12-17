@@ -1,0 +1,108 @@
+---
+title: 단일 GPU에서 구동 가능한 고성능 MoE 모델, Bienenelfe-Mini 공개
+category: papers
+axis: serving
+format: explainer
+summary: Bienenelfe-Mini는 단일 GPU에서 실행 가능하도록 설계된 11.9B 규모의 영어-독어 MoE 모델이다. 연구용으로 활용하기 적합한 다양한 학습 단계의 체크포인트를 Apache 2.0 라이선스로 공개한다.
+publishedAt: 2026-12-17T22:00:02+0900
+tags:
+- fine-tuning
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.24263
+  title: 'Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model'
+  author: Aleph Alpha
+  publishedAt: 2026-12-16T14:00:00+0900
+  words: 19280
+paper:
+  arxivId: '2612.24263'
+  authors:
+  - Aleph Alpha
+  - ':'
+  - Moritz Althaus
+  - Artur Baranowski
+  - Michael Barlow
+  - Fabien C. Y. Benureau
+  - Felix Berkenkamp
+  - Amrita Bhattacherjee
+  - Lukas Bl\"ubaum
+  - Duncan Blythe
+  - Augustijn de Boer
+  - Bastian Boll
+  - Thomas F. Burns
+  - Bj\"orn Deiseroth
+  - Niko D\"urr
+  - B\'eni Bal\'azs Egressy
+  - Fabio J. Fehr
+  - Niklas Finken
+  - Niklas Freymuth
+  - Fabian Gebhart
+  - Max Hammer
+  - Bastian Harren
+  - Andreas Hartel
+  - Ren\'e He{\ss}
+  - Johann Higl
+  - Steffen Hirschmann
+  - Pablo Iyu Guerrero
+  - Yasser Jadidi
+  - Andreas Jagusch
+  - Teryn Jones
+  - Mitja Kleider
+  - Markus Klein
+  - Jonas Knupp
+  - Murali Kondragunta
+  - Garwin Lechner
+  - Dominik L\^e-Kellner
+  - Jurek Leonhardt
+  - Jiaze Li
+  - Sohir Maskey
+  - Pit Neitemeier
+  - Koen Oostermeijer
+  - Letitia Parcalabescu
+  - Alejandro Petry Pacheco
+  - Pranav Ragupathy
+  - Martin Reinhardt
+  - Peter Rodenkirch Nfissi
+  - Dylan Rodriquez
+  - Leonard Salewski
+  - Raziye Sari
+  - Jordan Sassoon
+  - Ivo Schaper
+  - Ilhan Scheer
+  - Frank Schneider
+  - Philipp Scholl
+  - Lukas Schott
+  - Eric Schreiber
+  - Pablo Schumacher
+  - Alessio Serra
+  - Philipp Siedler
+  - Jaisidh Singh
+  - Prabhu Teja Sivaprasad
+  - Mohamed Soliman
+  - Till Speicher
+  - Volker Stampa
+  - Simon Thel
+  - Serge Thilges
+  - Irina Vidal Migall\'on
+  - Denis Wa{\ss}mann
+  - Samuel Weinbach
+  - Sascha Wirges
+  - Michael W\"uthrich
+  - Alexei Zacharov
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 3
+---
+
+연구진은 Bienenelfe 1.0의 구조를 축소하고 Bienenelfe 1.1의 학습 레시피를 적용한 Bienenelfe-Mini를 발표했다. 이 모델은 총 11.9B 파라미터를 보유하고 있으며, 토큰당 0.65B의 활성 파라미터를 사용한다. 12T 토큰을 기반으로 사전 학습, 중간 학습, 긴 문맥 확장 단계를 거쳐 훈련되었다.
+
+Bienenelfe-Mini는 지도 학습 및 강화 학습 실험을 위한 기초 모델로 활용될 수 있다. 개발팀은 모델의 모든 학습 단계를 포함하는 체크포인트를 공개했으며, 이는 연구자들이 단일 GPU 환경에서 모델을 실행하거나 단일 노드에서 강화 학습을 수행하는 데 도움을 줄 것이다.
+
+저자들의 주장에 따르면 Bienenelfe-Mini는 사전 및 사후 학습을 마친 후 유사한 크기의 MoE 및 밀집 모델들 사이에서 가장 높은 종합 점수를 기록했다. 또한 이 모델은 Bienenelfe 1.0과 1.1을 개발하는 과정에서 지도 학습과 강화 학습 실험을 위한 대리 모델로 활용되었다.
+
+---
+
+원문: [Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model](https://arxiv.org/abs/2612.24263)
