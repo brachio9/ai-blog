@@ -1,0 +1,41 @@
+---
+title: 'NVIDIA NeMo Speech v3.1.0 업데이트: Nemotron 3.5 및 스트리밍 성능 개선'
+category: releases
+axis: voice
+format: explainer
+summary: NVIDIA가 NeMo Speech v3.1.0을 출시하며 Nemotron 3.5 Transcribe 모델의 서빙 및 미세 조정 도구를 강화했다. 이번 업데이트는 특히 스트리밍 ASR의 속도 개선과 텍스트 음성 변환 평가 기능 강화에 초점을 맞췄다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- Codex
+- vLLM
+- quantization
+- LoRA
+- fine-tuning
+- speculative decoding
+- TTS
+- ASR
+draft: false
+source:
+  url: https://github.com/NVIDIA-NeMo/Speech/releases/tag/v3.1.0
+  title: NVIDIA Neural Modules 3.1.0
+  author: nemo-automation-bot[bot]
+  publishedAt: 2026-12-18T04:53:29+0900
+  words: 6286
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 Nemotron 3.5 Transcribe 모델을 활용하기 위한 환경 개선이다. 사용자들은 이제 vLLM 0.33.0을 활용한 서빙 환경과 SALM 미세 조정 툴킷을 사용할 수 있으며, 이를 위한 16개의 엔드투엔드 튜토리얼이 새롭게 제공된다. 특히 40개 언어를 지원하는 이 모델은 긴 녹음 파일 처리와 화자 레이블링, 단어 타임스탬프 추출 등 다양한 작업에서 활용 가능하다.
+
+성능 측면에서는 FastConformer 모델을 활용한 캐시 인식 스트리밍(cache-aware streaming) 속도가 대폭 향상되었다. NVIDIA 측의 벤치마크 주장에 따르면, GH200 환경에서 Nemotron 3.5 스트리밍의 중앙값 인코더 단계 지연 시간이 기존 22.5ms에서 4.4ms로 단축되었다. 또한 다국어 스트리밍과 구절 강조 기능이 추가되어 실시간 음성 인식의 활용도가 높아졌다.
+
+개발 환경 및 의존성 변화도 중요하다. NeMo Speech는 이제 Python 3.12 이상과 PyTorch 2.7 이상을 요구하며, 학습과 서빙 환경을 분리하여 설치하는 방식이 권장된다. 보안과 안정성을 위해 원격 코드 로딩이 기본적으로 비활성화되었으며, 검증된 커스텀 구현에 대해서만 명시적인 동의를 통해 실행할 수 있도록 변경되었다.
+
+이번 릴리스는 많은 변경 사항을 포함하고 있으나, 핵심은 Nemotron 3.5 모델의 활용성 증대와 스트리밍 성능 최적화에 있다. 기존의 Legacy Voice Agent 컬렉션은 제거되었으므로 관련 기능은 전용 저장소에서 확인해야 한다.
+
+---
+
+원문: [NVIDIA Neural Modules 3.1.0](https://github.com/NVIDIA-NeMo/Speech/releases/tag/v3.1.0)

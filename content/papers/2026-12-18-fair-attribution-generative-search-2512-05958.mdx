@@ -1,0 +1,38 @@
+---
+title: 생성형 검색 엔진에서 콘텐츠 제공자에게 공정한 보상을 주는 방법
+category: papers
+axis: retrieval
+format: explainer
+summary: LLM 기반 생성형 검색이 확산됨에 따라 정보 제공자에게 공정한 보상을 제공하는 메커니즘이 중요해지고 있다. 본 논문은 외부 소스를 활용하는 생성형 검색 파이프라인에서 기여도를 효율적으로 계산하는 MaxShapley 알고리즘을 제안한다.
+publishedAt: 2026-12-18T22:00:03+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2512.05958
+  title: 'MaxShapley: Towards Fair Context Attribution for Generative Search'
+  author: Sara Patel
+  publishedAt: 2026-12-18T14:00:00+0900
+  words: 28895
+  image: https://arxiv.org/html/2512.05958v3/figs/musique_openai_j_with_annotation.png
+paper:
+  arxivId: '2512.05958'
+  authors:
+  - Sara Patel
+  - Mingxun Zhou
+  - Quang Minh Nguyen
+  - Giulia Fanti
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+생성형 검색 엔진은 기존의 검색 방식을 대체하며 정보 제공자의 보상 체계에 근본적인 변화를 일으키고 있다. 이러한 생태계를 유지하기 위해서는 생성된 답변에 기여한 콘텐츠 제공자의 기여도를 공정하게 측정하고 보상하는 메커니즘이 필수적이다.
+
+저자들은 외부 소스를 검색하여 생성하는 파이프라인에서 공정한 기여도 할당을 수행하는 MaxShapley 알고리즘을 소개한다. 이 알고리즘은 널리 알려진 Shapley value의 특수한 사례로, 분해 가능한 최대 합 유틸리티 함수를 활용한다. 이를 통해 Shapley value의 지수적 계산 비용 문제를 해결하고 문서 수에 비례하는 다항 시간 내에 계산을 완료한다.
+
+저자들의 주장에 따르면 MaxShapley는 세 가지 멀티홉 QA 데이터셋에서 LLM 기반의 전체 Shapley 계산과 유사한 할당 품질을 보여주었다. 또한 기존의 최신 기술과 비교했을 때 동일한 정확도를 유지하면서도 자원 소비를 최대 9배까지 줄일 수 있다고 주장한다. 연구진은 관련 오픈소스 코드와 재조정된 데이터셋을 공개하였다.
+
+---
+
+원문: [MaxShapley: Towards Fair Context Attribution for Generative Search](https://arxiv.org/abs/2512.05958)

@@ -1,0 +1,33 @@
+---
+title: GPU에서 더 빠른 희소 검색을 가능하게 하는 FlashRetrieve 기술
+category: community
+axis: serving
+format: explainer
+summary: FlashRetrieve는 BM25나 SPLADE 같은 희소 벡터 검색을 GPU에서 가속화하기 위한 엔진이다. CPU 기반의 동적 가지치기 기법을 GPU 환경에 맞게 재설계하여 정확성을 유지하면서도 검색 속도를 극대화했다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- RAG
+- quantization
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/flashretrieve-gpu-bm25-splade-top-k/12868
+  title: 'FlashRetrieve: GPU에서 BM25, SPLADE의 정확한 top-k 결과를 찾는 희소 검색 엔진에 대한 연구'
+  author: 9bow
+  publishedAt: 2026-12-18T15:30:51+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/5/a/5a5ab0e3b790ae04e0f3fdb2c3b9ba5e8a88eb3d_2_1028x672.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+연구진은 GPU에서 희소 벡터(sparse vector)를 활용해 문서를 검색할 때 정확한 상위 k개 결과를 빠르게 추출하는 FlashRetrieve를 개발했다. 이 기술은 도서관의 서가마다 표시된 점수 상한선을 확인하고, 상위 결과에 포함될 가능성이 없는 서가를 건너뛰는 방식과 유사하다. 연구진은 이러한 동적 가지치기 원리를 GPU의 수천 개 스레드가 동시에 처리할 수 있도록 설계했다.
+
+희소 표현은 단어 통계 기반의 BM25나 신경망 학습 기반의 SPLADE처럼 대부분의 차원이 0인 벡터로 문서를 나타낸다. 이러한 방식은 결과 해석이 쉽고 학습하지 않은 도메인에서도 성능이 잘 유지된다는 장점이 있다. 특히 역색인(inverted index)을 활용하면 질의와 겹치는 단어가 없는 문서를 제외할 수 있어 검색 속도가 매우 빠르다.
+
+연구진은 FlashRetrieve를 통해 RTX 4090 한 장에서 MS MARCO 문서 880만 개를 BM25로 검색할 때 질의당 평균 39µs의 지연 시간을 기록했다고 주장했다. 이는 기존의 빠른 정확 검색 기준선보다 BM25에서 14배, SPLADE-v3에서 23배 낮은 수치다. 연구진은 이 엔진이 대량의 질의를 처리해야 하는 RAG 엔지니어들에게 유용한 참고 자료가 될 것이라고 설명했다.
+
+---
+
+원문: [FlashRetrieve: GPU에서 BM25, SPLADE의 정확한 top-k 결과를 찾는 희소 검색 엔진에 대한 연구](https://discuss.pytorch.kr/t/flashretrieve-gpu-bm25-splade-top-k/12868)

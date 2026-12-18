@@ -1,0 +1,35 @@
+---
+title: 로컬 환경에서 AI 에이전트에게 지속적인 기억을 부여하는 가벼운 방법
+category: community
+axis: vibe-coding
+format: explainer
+summary: 복잡한 인프라 구축 없이 SQLite를 활용해 AI 에이전트의 지속적인 메모리를 구현하는 MnemoCore가 공개되었다. 로컬 환경에서 작동하며 별도의 외부 호출 없이 데이터를 관리하는 것이 특징이다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- Claude Code
+- Codex
+- Cursor
+- Windsurf
+- MCP
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/mnemocore-v7-0-2-local-first-sqlite-memory-and-read-only-mcp-server-for-coding-agents/194015
+  title: 'MnemoCore v7.0.2: Local-first SQLite memory and read-only MCP server for coding agents'
+  author: Granis87
+  publishedAt: 2026-12-18T08:17:55+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+RobinALG87은 AI 에이전트에게 지속적인 기억을 제공하기 위해 Docker나 Redis, 벡터 데이터베이스를 별도로 구축해야 하는 번거로움을 해결하고자 MnemoCore를 개발했다. 이 프로젝트는 Python 표준 라이브러리만을 사용하여 로컬 SQLite 파일에 모든 데이터를 저장하며, 별도의 외부 의존성 없이 작동한다.
+
+MnemoCore는 데이터를 덮어쓰는 대신 업데이트를 기록하여 전체 이력을 유지하며, SQLite FTS5와 256비트 바이너리 벡터를 활용해 로컬에서 검색을 수행한다. 또한 Claude Code, Cursor 등 다양한 도구에서 사용할 수 있는 읽기 전용 MCP 서버를 포함하며, 신뢰할 수 없는 입력에 대한 보안 기능도 제공한다.
+
+개발자는 현재 AI 에이전트나 smolagents를 활용해 지속적인 메모리를 구현하는 과정에서 겪는 주요 문제점인 오래된 정보, 프롬프트 캐시 무효화, 잘못된 도구 출력 저장 등의 사례를 묻고 있다.
+
+---
+
+원문: [MnemoCore v7.0.2: Local-first SQLite memory and read-only MCP server for coding agents](https://discuss.huggingface.co/t/mnemocore-v7-0-2-local-first-sqlite-memory-and-read-only-mcp-server-for-coding-agents/194015)

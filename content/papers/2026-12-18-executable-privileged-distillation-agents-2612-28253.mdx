@@ -1,0 +1,39 @@
+---
+title: '학생이 할 수 있는 것만 가르쳐라: 실행 가능한 특권 증류 기법'
+category: papers
+axis: agent
+format: explainer
+summary: 전체 슬라이드 진단 과정에서 발생하는 실행 간극(Execution Gap) 문제를 해결하기 위한 새로운 증류 학습 방법론을 제안한다. 학생 모델이 실제로 수행 가능한 행동 범위 내에서만 교사의 지도를 받도록 설계하여 학습 효율을 극대화했다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.28253
+  title: 'Teach What the Student Can Execute: Executable Privileged Distillation for Multi-Turn Whole-Slide Agents'
+  author: Xinyu Yang
+  publishedAt: 2026-12-18T14:00:00+0900
+  words: 23203
+  image: https://arxiv.org/html/2612.28253v1/mech_row.png
+paper:
+  arxivId: '2612.28253'
+  authors:
+  - Xinyu Yang
+  - Qinghua Lin
+  - Xin Liu
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+전체 슬라이드 진단은 관찰 범위와 배율을 결정하고 각 영역의 특징을 파악하며 최종 보고를 수행하는 복잡한 의사결정 과정이다. 기존의 온폴리시 증류(OPD) 방식은 병변 주석을 볼 수 있는 교사 모델을 활용하지만, 학생 모델이 아직 인식하지 못하는 병변이나 관찰하지 못한 영역에 대한 정보를 학습하게 만드는 한계가 있다.
+
+저자들은 이러한 불일치를 실행 간극(Execution Gap)이라 정의하고, 이것이 증류 학습의 성능 개선을 저해한다고 주장한다. 이를 해결하기 위해 제안된 실행 가능 특권 증류(EPD)는 교사의 목표를 그대로 따르는 대신, 학생의 연속 동작에서 측정된 이득을 최대화하는 분포를 선택한다. 이때 궤적 수준의 KL 발산 예산은 이득의 차이에 비례하여 각 턴에 배분된다.
+
+저자들의 주장에 따르면, CAMELYON16 데이터셋에서 EPD로 학습된 Qwen3-VL-8B 에이전트는 0.888의 테스트 AUROC를 기록하며 기존 OPD 및 강화 학습 기반 베이스라인을 상회했다. 또한 40배율에서의 판독 능력을 유지하면서 고립된 종양 세포에 대한 높은 재현율을 확보했다. CAMELYON17 데이터셋에서도 0.899의 AUROC를 달성하며 우수한 성능을 보였다.
+
+---
+
+원문: [Teach What the Student Can Execute: Executable Privileged Distillation for Multi-Turn Whole-Slide Agents](https://arxiv.org/abs/2612.28253)

@@ -1,0 +1,36 @@
+---
+title: 'Unsloth 업데이트: 26개 앱 연동과 Qwen4 성능 개선'
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 26개의 외부 앱과 직접 연결되는 기능을 추가하고 Qwen4 모델의 처리 속도를 개선했다. 이번 업데이트는 생산성 도구와의 통합과 더불어 대규모 컨텍스트 처리에 최적화된 성능 향상을 포함한다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- MCP
+- LoRA
+- GRPO
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.936-beta
+  title: Connect Apps + Christmas Themes 🎄
+  author: shimmyshimmer
+  publishedAt: 2026-12-17T21:46:13+0900
+  words: 355
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Unsloth는 이제 GitHub, Notion, Telegram을 포함한 26개의 앱과 직접 연결된다. 사용자는 설정에서 도구 선택이 가능하며, 텔레그램 봇을 통해 메시지를 확인하고 답장하거나 특정 MCP 서버를 스케줄링된 작업에 할당할 수 있다. 또한 채팅창에서 @를 입력해 특정 기술이나 기능을 즉시 호출하는 기능이 추가되었다.
+
+성능 측면에서는 Qwen4 모델의 처리 속도가 눈에 띄게 개선되었다. Unsloth 측의 테스트 결과에 따르면 RTX 5070 환경에서 32K 프롬프트 처리 속도가 30% 향상되었으며, 특정 하드웨어 구성에서 최대 48K 컨텍스트를 지원한다. AMD GPU 사용자를 위한 메모리 감지 및 복구 기능도 강화되었다.
+
+학습 및 사용자 경험 기능도 대폭 강화되었다. 이제 Train 페이지에서 GRPO를 사용하여 텍스트 모델을 직접 학습시킬 수 있으며, 보상 체계와 학습 과정을 실시간으로 모니터링할 수 있다. 모델 허브에서는 모델을 로드하지 않고도 기본 설정을 수정할 수 있으며, 각 캐릭터마다 고유의 음성과 말하기 스타일을 부여하는 기능도 제공된다.
+
+이번 업데이트는 많은 기여자의 도움으로 이루어졌으며, 26개의 앱 연결과 더불어 크리스마스 및 겨울 테마의 UI 디자인이 새롭게 적용되었다. 이번 릴리스는 단순한 UI 변경을 넘어 생산성 도구와의 긴밀한 통합과 대규모 모델 처리 성능에 초점을 맞추고 있다.
+
+---
+
+원문: [Connect Apps + Christmas Themes 🎄](https://github.com/unslothai/unsloth/releases/tag/v0.1.936-beta)

@@ -1,0 +1,33 @@
+---
+title: 내 컴퓨터를 직접 조작하는 오픈소스 AI 에이전트 Opensky
+category: community
+axis: agent
+format: explainer
+summary: Opensky는 음성이나 텍스트로 데스크톱 앱을 조작하는 오픈소스 AI 에이전트다. macOS, Windows, Linux를 모두 지원하며 다양한 모델과 로컬 환경을 선택해 사용할 수 있다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- Codex
+- Whisper
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/opensky-skydive-mac-windows-linux-ai/12893
+  title: 'Opensky: Skydive처럼 음성으로 Mac, Windows, Linux 데스크톱을 조작하는 오픈소스 AI 에이전트'
+  author: 9bow
+  publishedAt: 2026-12-18T08:00:56+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/c/6/c6e4079af37daed80730e44e2bf0574e599f4624_2_1028x685.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Opensky는 사용자의 지시에 따라 앱 실행, 버튼 클릭, 스크롤 및 텍스트 입력을 대신 수행하는 데스크톱 에이전트다. OpenAI의 Skydive가 특정 OS와 유료 구독 조건에서만 작동하는 것과 달리, Opensky는 MIT 라이선스로 공개되어 다양한 운영체제에서 사용할 수 있다는 차별점이 있다.
+
+이 프로젝트를 개발한 Saad Kamal은 Skydive의 지연 시간 문제를 해결하기 위해 Opensky를 설계했다. 시스템은 요청을 모델로 보내기 전, 컴퓨터가 이미 보유한 정보만으로 처리 가능한 명령인지 먼저 판단한다. 예를 들어 스크롤이나 계산기 실행 같은 단순한 명령은 모델을 호출하지 않고 로컬에서 즉시 실행하여 반응 속도를 높인다.
+
+사용자는 ChatGPT, Gemini, DeepSeek 등 다양한 API를 연결하거나 Ollama와 Whisper를 활용해 모든 처리를 로컬에서 수행할 수 있다. 현재 개발자는 테스트 시 샘플 데이터가 포함된 별도의 데스크톱 환경을 사용할 것을 권장하고 있으며, 결제나 삭제 같은 민감한 동작은 사용자 승인을 거치도록 기본 설정되어 있다.
+
+---
+
+원문: [Opensky: Skydive처럼 음성으로 Mac, Windows, Linux 데스크톱을 조작하는 오픈소스 AI 에이전트](https://discuss.pytorch.kr/t/opensky-skydive-mac-windows-linux-ai/12893)

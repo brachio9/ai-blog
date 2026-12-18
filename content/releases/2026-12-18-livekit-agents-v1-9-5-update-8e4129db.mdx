@@ -1,0 +1,35 @@
+---
+title: 'LiveKit Agents 1.9.5 업데이트: Meta Muse 및 Gemini 모델 지원 강화'
+category: releases
+axis: voice
+format: explainer
+summary: LiveKit Agents 1.9.5 버전에서는 Meta Muse Realtime Voice와 Gemini Decision 2 모델에 대한 지원이 추가되었다. 또한 보안 강화 및 세션 관리 효율성을 위한 여러 기능 개선이 포함되었다.
+publishedAt: 2026-12-18T22:00:03+0900
+tags:
+- TTS
+- speech-to-speech
+draft: false
+source:
+  url: https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.5
+  title: livekit-agents@1.9.5
+  author: github-actions[bot]
+  publishedAt: 2026-12-18T05:00:54+0900
+  words: 457
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 새로운 모델 지원이다. Meta Muse Realtime Voice가 추가되어 별도의 STT나 TTS 설정 없이도 Speech-to-Speech 기능을 구현할 수 있게 되었으며, Google 플러그인을 통해 Gemini Decision 2 모델을 기본으로 사용할 수 있다. 이는 개발자들이 더 복잡한 의사결정 로직을 구현하는 데 도움을 줄 것이다.
+
+보안 및 데이터 관리 측면에서도 개선이 이루어졌다. 개인정보(PII) 필터링 기능이 강화되어 중첩된 매핑이나 시퀀스 내의 키값까지 재귀적으로 삭제하며, 세션 메모리에서 개별 메트릭 이벤트가 유지되지 않도록 최적화되었다. 이를 통해 데이터 노출 위험을 줄이면서도 전체 세션 사용량 데이터는 유지할 수 있게 되었다.
+
+기타 운영 안정성을 위한 수정 사항도 포함되었다. 핸드오프(handoff) 과정에서 세션이 종료될 때 발생하는 이벤트 실행의 신뢰성이 높아졌으며, Vertex AI 의사결정 요청 시 프로젝트 URL이 유지되도록 수정되었다. 또한 TTS 사용량 측정 시 중단된 스트리밍 요청에 대해서도 정확한 메트릭이 기록되도록 개선되었다.
+
+이번 릴리스는 많은 변경 사항을 포함하고 있으며, 위 내용은 그중 핵심적인 기능 변화와 보안 개선 사항만을 요약한 것이다. 상세한 변경 내역은 공식 릴리즈 노트를 참조해야 한다.
+
+---
+
+원문: [livekit-agents@1.9.5](https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.5)
