@@ -1,0 +1,37 @@
+---
+title: 말하면서 동시에 듣는 실시간 대화형 AI 모델, Duplex-Qwen3-4B
+category: papers
+axis: voice
+format: explainer
+summary: 사람처럼 말을 끊고 끼어드는 자연스러운 대화가 가능한 풀듀플렉스(Full-Duplex) 언어 모델이 공개되었다. Qwen3-4B를 기반으로 구축된 이 모델은 말하는 동시에 상대방의 말을 실시간으로 처리한다.
+publishedAt: 2026-12-19T22:00:02+0900
+tags:
+- TTS
+- speech-to-speech
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.28729
+  title: 'Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks'
+  author: Aradhye Agarwal
+  publishedAt: 2026-12-18T14:00:00+0900
+  words: 12595
+paper:
+  arxivId: '2612.28729'
+  authors:
+  - Aradhye Agarwal
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 음성 대화 시스템은 대화의 차례가 엄격하게 구분되는 구조였다. 하지만 실제 사람의 대화는 상대방이 말을 끝내기 전에 시작하거나, 중간에 끼어들고, 짧은 추임새를 넣으며 끊임없이 교차한다. 이번에 발표된 Duplex-Qwen3-4B는 이러한 실제 대화의 특징을 반영하여 설계되었다.
+
+이 모델은 80ms의 클록 속도로 작동하며, 매 프레임마다 상대방의 토큰을 읽는 동시에 자신의 단어나 침묵을 생성한다. 특히 출력 헤드를 분리하여 언제 말할지(timing)와 무엇을 말할지(content)를 독립적으로 결정하도록 설계된 것이 특징이다. 학습 데이터는 397가지의 대화 상황을 포함한 4,237개의 합성 대화로 구성되었으며, 모든 데이터는 화자가 들을 수 없는 정보를 미리 알고 행동하지 않도록 정교하게 조정되었다.
+
+저자들의 주장에 따르면, 이 모델은 대화 시작 명령을 받았을 때 99~100%의 확률로 1초 이내에 반응하며, 대기 명령을 받았을 때는 정확히 기다리는 성능을 보였다. 또한 자기 자신과 대화하는 셀프 플레이 환경에서도 자연스러운 대화 규칙을 준수하는 것으로 확인되었다. 이 모델은 오픈소스 풀듀플렉스 음성-음성(Speech-to-Speech) 모델의 핵심 엔진으로 활용될 수 있도록 설계되었으며, 모델 가중치와 데이터셋이 모두 공개되었다.
+
+---
+
+원문: [Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks](https://arxiv.org/abs/2612.28729)

@@ -1,0 +1,36 @@
+---
+title: Gemini 웹 세션으로 코딩 에이전트 한도 극대화하기
+category: community
+axis: vibe-coding
+format: explainer
+summary: agx는 Google 계정의 세션 쿠키를 활용해 Gemini 웹 앱을 코딩 에이전트의 모델로 연결하는 비공식 브리지 프로젝트다. 이를 통해 Antigravity나 Claude Code에서 Gemini 웹 앱의 사용 한도를 활용할 수 있다.
+publishedAt: 2026-12-19T22:00:02+0900
+tags:
+- Codex
+- Cursor
+- Cline
+- OpenCode
+- MCP
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/agx-gemini-antigravity-claude-code/12861
+  title: 'agx: 로그인한 Gemini 웹 세션을 Antigravity, Claude Code의 모델로 연결하는 비공식 브리지'
+  author: 9bow
+  publishedAt: 2026-12-18T11:30:36+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/1/e/1ee0dab9673ef59222e53bdad1307999a2795606_2_1028x685.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+Google AI Pro나 Ultra 구독자는 코딩 도구용 한도와 Gemini 웹/모바일 앱용 한도를 별도로 부여받는다. 하지만 Gemini 웹 앱은 공식적인 코딩 에이전트 호출 경로가 없기 때문에, 저자는 브라우저의 로그인 세션을 빌려 이 두 한도를 교차 활용하는 agx 프로젝트를 소개했다.
+
+agx는 사용자의 로컬 브라우저에서 Google 계정 세션 쿠키를 가져와 gemini.google.com의 내부 요청을 직접 처리한다. 이를 통해 생성된 응답은 MCP 서버, 원격 HTTPS MCP 서버, 그리고 OpenAI나 Anthropic과 호환되는 API 게이트웨이 등의 형태로 변환되어 제공된다.
+
+저자는 이 방식을 "쿼터 2배"라고 표현하며, 실제로는 한도를 늘리는 것이 아니라 코딩 도구의 한도를 소진했을 때 웹 앱의 한도를 활용하는 구조다. 다만 이 프로젝트는 공식 API가 아닌 웹 앱의 내부 요청 형식을 흉내 내는 방식이므로, 웹 앱의 업데이트에 따라 동작이 중단될 수 있으며 계정 제재 위험에 대한 안내도 포함되어 있지 않다.
+
+---
+
+원문: [agx: 로그인한 Gemini 웹 세션을 Antigravity, Claude Code의 모델로 연결하는 비공식 브리지](https://discuss.pytorch.kr/t/agx-gemini-antigravity-claude-code/12861)

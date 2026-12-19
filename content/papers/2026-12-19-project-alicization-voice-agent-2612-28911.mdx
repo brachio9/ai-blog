@@ -1,0 +1,47 @@
+---
+title: 실시간 대화와 긴 추론을 동시에 잡은 AI 음성 에이전트 ALICE
+category: papers
+axis: voice
+format: explainer
+summary: Project Alicization은 실시간 반응성과 복잡한 추론을 동시에 처리하는 모듈형 음성 실행 환경 ALICE를 공개했다. 이 시스템은 사용자 발화 중단에 즉각 반응하면서도 복잡한 작업은 별도의 에이전트 프로토콜을 통해 처리하는 구조를 갖췄다.
+publishedAt: 2026-12-19T22:00:02+0900
+tags:
+- Claude Code
+- Codex
+- TTS
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.28911
+  title: 'Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech'
+  author: Project Alicization Team
+  publishedAt: 2026-12-18T14:00:00+0900
+  words: 17168
+  image: https://arxiv.org/html/2612.28911v1/fig_system_architecture.png
+paper:
+  arxivId: '2612.28911'
+  authors:
+  - Project Alicization Team
+  - Xiangxiang Ji
+  - Chang Zeng
+  - Xuan Shi
+  - Junqing Ma
+  - Chuanbo Hua
+  - Xuehao Yang
+  - Jun Liu
+  - Xiaolong Lin
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 2
+---
+
+ALICE는 실시간 대화에서 필수적인 'Full-duplex' 기능을 구현하기 위해 설계되었다. 사용자의 말을 끊는 반응(Interruption)은 즉각적으로 처리하되, 긴 시간이 필요한 추론이나 도구 사용은 별도의 에이전트 클라이언트로 위임하는 방식이다. 특히 음성 출력을 미리 예측하여 생성하는 방식을 통해 반응 속도를 개선했다.
+
+저자들의 주장에 따르면 ALICE-Live는 Full-Duplex-Bench에서 높은 반응성 점수를 기록했으며, 특정 벤치마크에서 우수한 성능을 보였다고 한다. 또한 DeepSeek API를 활용한 테스트와 Qwen3-Omni 기반의 오프라인 모델을 추가하여 다양한 도메인에서 성능을 검증했다. 메모리 관리 측면에서도 CPU 기반의 빠른 실행을 지원하며 능동적인 대화 상황에서 높은 성공률을 보였다고 주장한다.
+
+음성 합성(TTS) 기술에서도 유의미한 개선이 있었다. 감정 표현이 포함된 데이터에서 정확도를 대폭 끌어올렸으며, 원본 목소리와의 유사성을 유지하면서도 감정 표현력을 강화했다. 이 프로젝트는 오픈 소스 기반으로 공개되었으며, 실행 환경과 음성 모델 가중치가 각각 GitHub와 Hugging Face를 통해 제공된다.
+
+---
+
+원문: [Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech](https://arxiv.org/abs/2612.28911)

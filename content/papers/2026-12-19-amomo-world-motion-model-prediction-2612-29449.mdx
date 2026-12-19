@@ -1,0 +1,44 @@
+---
+title: 미래 정보를 활용해 3D 움직임을 예측하는 AMoMo 모델
+category: papers
+axis: serving
+format: explainer
+summary: AMoMo는 단일 이미지와 언어 지시를 기반으로 미래의 움직임을 예측하는 월드 모션 모델이다. 사전 학습된 비디오 확산 트랜스포머를 활용하여 추가적인 이미지 생성 없이도 효율적으로 3D 궤적을 추론한다.
+publishedAt: 2026-12-19T22:00:02+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.29449
+  title: 'AMoMo: The Future as a Query for World Motion Models'
+  author: Xiaoqian Liang
+  publishedAt: 2026-12-18T03:59:59+0900
+  words: 14301
+  image: https://arxiv.org/html/2612.29449v1/teaser_figure.png
+paper:
+  arxivId: '2612.29449'
+  authors:
+  - Xiaoqian Liang
+  - Hongyuan Chen
+  - Yongshan Zhu
+  - Binbin Huang
+  - Anpei Chen
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 1
+---
+
+AMoMo는 단일 RGB 이미지와 언어 명령을 입력받아 접촉 및 후속 3D 움직임을 예측하는 모델이다. 이 모델은 사전 학습된 비디오 확산 트랜스포머(Video Diffusion Transformer)를 활용하며, 미래 토큰의 어텐션을 관찰된 이미지 그리드에 결합하는 방식을 취한다. 특히 미래의 이미지를 실제로 생성하지 않고도 관찰된 프레임의 특징과 결합하여 정보를 추출하는 것이 특징이다.
+
+모델 구조 측면에서 디코더는 추출된 정보와 관찰된 깊이 정보를 결합하여 각 웨이포인트에 대한 히트맵과 깊이 지도를 예측한다. 이후 카메라 기하학을 활용해 이를 3D 공간으로 변환한다. 학습 과정에서는 궤적 감독(Trajectory Supervision)만을 사용하여 비디오 DiT 내의 LoRA 어댑터와 디코더를 공동으로 학습시킨다.
+
+저자들의 주장에 따르면 AMoMo는 7개의 테스트 세트에서 평균 변위 오차를 기존 강력한 베이스라인의 24.7cm에서 13.8cm로 낮추었으며, 예측당 0.35초의 빠른 실행 속도를 기록했다. 연구진은 해당 모델의 코드와 데이터를 공개하며 기술적 공유를 진행했다.
+
+---
+
+원문: [AMoMo: The Future as a Query for World Motion Models](https://huggingface.co/papers/2612.29449)
