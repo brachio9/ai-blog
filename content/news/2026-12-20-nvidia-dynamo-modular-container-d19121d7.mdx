@@ -1,0 +1,35 @@
+---
+title: NVIDIA Dynamo의 모듈화로 추론 엔진을 컨테이너별로 독립 실행하는 방법
+category: news
+axis: serving
+format: explainer
+summary: NVIDIA는 Dynamo를 더욱 모듈화하여 다양한 추론 엔진을 개별 컨테이너에서 실행할 수 있는 구조를 제공한다. 이는 vLLM, SGLang, TensorRT-LLM과 같은 최적화 기술을 활용해 GPU의 토큰 생성 성능을 극대화하는 데 목적이 있다.
+publishedAt: 2026-12-20T22:00:01+0900
+tags:
+- vLLM
+- SGLang
+draft: false
+source:
+  url: https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/
+  title: Run Any Inference Engine in Its Own Container with a More Modular Dynamo
+  author: Alec Flowers
+  publishedAt: 2026-12-19T02:00:00+0900
+  image: https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/dynamo-crop-768x432.png
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+NVIDIA는 추론 성능을 높이기 위해 vLLM, SGLang, TensorRT-LLM과 같은 다양한 최적화 프레임워크를 활용하고 있다. 이러한 기술들은 동일한 GPU 자원을 활용하면서도 초당 생성되는 토큰 수를 늘리는 데 기여한다.
+
+이번 업데이트의 핵심은 Dynamo를 더 모듈화된 구조로 개선하여, 각 추론 엔진을 독립적인 컨테이너 환경에서 실행할 수 있도록 지원하는 것이다. 이를 통해 시스템의 유연성을 확보하고 다양한 추론 엔진을 효율적으로 관리할 수 있다.
+
+이러한 구조적 변화는 최적화 기술이 실제 사용자에게 전달되는 방식에 영향을 미친다. NVIDIA는 모듈화된 설계를 통해 추론 엔진의 배포와 운영 편의성을 높이려는 의도를 보여준다.
+
+상세한 기술적 구현과 세부 사항은 아래 원문에서 확인할 수 있다.
+
+---
+
+원문: [Run Any Inference Engine in Its Own Container with a More Modular Dynamo](https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/)

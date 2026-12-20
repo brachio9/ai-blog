@@ -1,0 +1,36 @@
+---
+title: 'OpenCode v2.6.6 업데이트: 원격 서버 플러그인 지원과 사용자 경험 개선'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: OpenCode v2.6.6 버전에서는 원격 서버 및 웹 환경에서 실험적인 GUI 플러그인을 실행할 수 있는 기능이 추가되었다. 또한 미디어 패널의 무한 스크롤 도입과 사이드바 UI 개선을 통해 전반적인 사용성을 강화했다.
+publishedAt: 2026-12-20T22:00:01+0900
+tags:
+- OpenCode
+- MCP
+- prefix caching
+draft: false
+source:
+  url: https://github.com/anomalyco/opencode/releases/tag/v2.6.6
+  title: v2.6.6
+  author: github-actions[bot]
+  publishedAt: 2026-12-20T16:28:46+0900
+  words: 1562
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 원격 서버와 웹 환경에서의 플러그인 호환성이다. 이제 사용자는 원격 서버에서 실행되는 플러그인을 독립적으로 관리할 수 있으며, 호스트 서버의 플러그인과 충돌 없이 실행할 수 있다. 이는 원격 환경에서도 로컬과 유사한 확장성을 제공한다는 점에서 중요한 변화다.
+
+사용자 인터페이스 측면에서는 미디어 패널에 무한 스크롤 기능이 도입되었다. 기존의 페이지 단위 이동 방식에서 벗어나 연속적인 리스트 탐색이 가능해졌으며, 스크롤 시 데이터 캐싱을 통해 이전 페이지로 돌아갈 때의 반응성도 개선되었다. 또한 사이드바의 프로젝트 그룹화와 헤더 디자인이 세밀하게 조정되어 시각적인 가독성이 높아졌다.
+
+성능 및 편의성을 위한 기술적 개선도 포함되었다. 데스크톱 앱의 초기 구동 속도를 높이기 위해 프로젝트 및 세션 목록 로딩을 UI 스레드와 분리하는 스트리밍 방식이 도입되었으며, 이미지 캐시 내에서 SVG 텍스트 렌더링을 지원한다. 이번 릴리스는 대규모 데이터 처리와 원격 협업 환경에서의 사용자 경험을 동시에 개선하는 데 집중했다.
+
+이 외에도 다양한 세부 개선 사항이 포함되어 있으나, 이번 요약에서는 핵심적인 기능 변화와 사용자 경험 개선 위주로 설명했다.
+
+---
+
+원문: [v2.6.6](https://github.com/anomalyco/opencode/releases/tag/v2.6.6)

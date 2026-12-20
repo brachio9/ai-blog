@@ -1,0 +1,44 @@
+---
+title: 수학 교육을 위한 멀티모달 오류 진단 모델 LAM-MathDiag 공개
+category: papers
+axis: domain
+format: explainer
+summary: 기존 대규모 언어 모델이 수학 풀이 과정에서 발생하는 오류를 정확히 짚어내지 못하는 한계를 극복하기 위해 LAM-MathDiag 모델이 개발되었다. 이 모델은 학생들의 실제 풀이 과정과 도표를 분석하여 맞춤형 피드백을 제공하는 데 특화되어 있다.
+publishedAt: 2026-12-20T22:00:01+0900
+tags:
+- GRPO
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.28730
+  title: 'LAM-MathDiag: A Large Multimodal Model for Evidence-Grounded Error Diagnosis in Math Education'
+  author: Hao Wu
+  publishedAt: 2026-12-18T14:00:00+0900
+  words: 19834
+  image: https://arxiv.org/html/2612.28730v1/leaderboard_avg.png
+paper:
+  arxivId: '2612.28730'
+  authors:
+  - Hao Wu
+  - Zhenhong Zhou
+  - Zherui Li
+  - Tianlong Xu
+  - Haoyang Li
+  - Xing Fan
+  - Qingsong Wen
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 2
+---
+
+현재의 대규모 언어 모델은 수학 문제 해결 능력은 뛰어나지만, 학생이 직접 쓴 풀이 과정이나 도표에서 구체적인 오류 지점을 찾아내고 이를 교정하는 데는 어려움을 겪는다. 이를 해결하기 위해 연구진은 1,419개의 실제 K-12 학생 제출 과제를 포함한 MathTrace 벤치마크와 6개 차원 18개 기준의 PRECDU 평가 프레임워크를 구축했다.
+
+LAM-MathDiag는 27B 규모의 멀티모달 모델로, 증거 기반의 미세 조정(Evidence-First SFT)을 통해 사실에 기반한 5개 영역의 진단 체계를 구축했다. 또한 외부 API 없이 로컬 기호 및 루브릭 검증을 통해 이중 검증을 강화하는 HG-PRECDU-GRPO 기술과 데이터 반복 학습을 통한 오류 수정 기법을 적용했다.
+
+저자들의 주장에 따르면, LAM-MathDiag는 8,718개 문제를 포함한 이중 판정 평가에서 18개 모델 중 2위를 기록했으며, 가장 강력한 오픈 소스 베이스라인보다 22.0점 높은 점수를 얻었다. 특히 DrawEduMath와 MathTrace 벤치마크에서는 1위를 차지했으며, GLM-5.3-Flash 기반 평가에서도 전반적으로 우수한 성능을 보였다고 발표했다.
+
+---
+
+원문: [LAM-MathDiag: A Large Multimodal Model for Evidence-Grounded Error Diagnosis in Math Education](https://arxiv.org/abs/2612.28730)

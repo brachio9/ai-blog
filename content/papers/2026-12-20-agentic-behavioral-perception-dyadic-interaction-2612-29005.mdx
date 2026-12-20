@@ -1,0 +1,43 @@
+---
+title: 대화 속 미세한 비언어적 변화를 포착하는 에이전트 기반 행동 인식
+category: papers
+axis: agent
+format: explainer
+summary: 대화 상황에서 발생하는 미세한 비언어적 변화를 탐지하기 위해 에이전트 기반의 행동 인식 프레임워크를 제안한다. DyadKit과 SubtleLens를 통해 대화 흐름 속의 맥락을 파악하고, 에이전트가 스스로 가이드라인을 생성하며 분석 성능을 높이는 방법을 연구했다.
+publishedAt: 2026-12-20T22:00:01+0900
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.29005
+  title: 'Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction'
+  author: Junjie Chen
+  publishedAt: 2026-12-18T00:58:28+0900
+  words: 35644
+  image: https://arxiv.org/html/2612.29005v1/motivation.png
+paper:
+  arxivId: '2612.29005'
+  authors:
+  - Junjie Chen
+  - Yanbin Hao
+  - Pengyu Liu
+  - Meng Wang
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 2
+  popularity:
+    kind: hf-upvotes
+    count: 23
+---
+
+기존의 행동 인식 방식은 비디오를 고정된 레이블로 분류하거나 일반적인 질의응답에 의존하여, 두 사람 사이의 상호작용에서 발생하는 미세한 변화를 놓치는 한계가 있었다. 본 연구는 행동 관찰을 능동적이고 맥락에 기반한 조사로 정의하는 '에이전트 기반 행동 인식(Agentic Behavioral Perception)' 프레임워크를 도입한다. 이를 위해 대화 영상에서 멀티모달 정보를 추출하고 쿼리하는 DyadKit과, 평가 프레임워크인 SubtleLens를 구축했다.
+
+저자들의 주장에 따르면, 가이드가 없는 에이전트는 인간의 반응보다 동료의 반응에 더 동조하는 경향이 있으며 대부분의 인간적 변화를 포착하지 못한다. 또한 단순히 모든 멀티모달 신호를 노출하는 것보다 영상 자체의 정보가 중요하며, 움직임 단서만으로는 영상의 타이밍을 정확히 재현하기 어렵다는 점이 확인되었다.
+
+연구팀은 에이전트가 스스로 간결한 가이드라인과 파이썬 도구를 생성하도록 유도하는 '통제된 진화' 방식을 제안했다. 이 과정을 통해 발견과 속성 부여 성능이 모두 향상되었으며, 특정 모델에서 학습된 가이드라인이 다른 모델에서도 제로샷으로 전이되어 제3자 관점의 변화나 숨겨진 개인적 보고를 효과적으로 포착하는 데 성공했다.
+
+결론적으로 에이전트의 워크플로우를 통합하고 시각적 배칭을 활용하는 방식은 유의미한 성과를 보였으나, 광범위한 변화 탐지와 제한된 예산 내에서의 중요도 순위 결정은 여전히 해결해야 할 과제로 남아 있다.
+
+---
+
+원문: [Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction](https://huggingface.co/papers/2612.29005)

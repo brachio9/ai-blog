@@ -1,0 +1,51 @@
+---
+title: AI 상담 모델의 연속성을 평가하는 Omni-PsyBench 벤치마크
+category: papers
+axis: domain
+format: explainer
+summary: 멀티 세션 상담 환경에서 AI 모델의 치료적 연속성을 평가하는 Omni-PsyBench가 공개되었다. 텍스트와 음성을 모두 지원하며 인지행동치료(CBT) 시나리오를 기반으로 설계되었다.
+publishedAt: 2026-12-20T22:00:01+0900
+tags:
+- TTS
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.28948
+  title: 'Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling'
+  author: Shihao Xu
+  publishedAt: 2026-12-18T14:00:00+0900
+  words: 22745
+  image: https://arxiv.org/html/2612.28948v1/results_dim_heatmap.png
+paper:
+  arxivId: '2612.28948'
+  authors:
+  - Shihao Xu
+  - Mingcong Zuo
+  - Xinying Zhang
+  - Zhenlin Zhang
+  - Jiani Cheng
+  - Wenbo Wang
+  - Weiling Chen
+  - Yuqi Zhang
+  - Yuting Yan
+  - Jingwen Jin
+  - Haiyang Geng
+  - Dongjie Tao
+  - Minghao Wang
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+기존의 정신건강 관련 AI 벤치마크는 단발성 대화나 정적인 텍스트 상호작용에 치중되어 있어 실제 상담 과정에서 발생하는 치료적 연속성을 평가하는 데 한계가 있었다. 이를 해결하기 위해 연구진은 다중 세션 기반의 인지행동치료(CBT) 시뮬레이션 환경을 구축하고 텍스트와 음성 모델을 동시에 평가할 수 있는 Omni-PsyBench를 제안했다.
+
+이 벤치마크는 다양한 프로필을 가진 상담 대상자를 시뮬레이션하며, 세션이 진행됨에 따라 변화하는 감정 상태와 인지 상태를 유지하는 지속적인 기억 시스템을 포함한다. 평가 프레임워크는 임상 도구와 목표 지향적 지표, 고객 상태 및 안전 지표를 통합하여 설계되었으며 전문가 검증과 다양한 자동 평가 모델을 통해 정교화되었다.
+
+연구진은 22개의 텍스트 모델과 11개의 음성 시스템을 평가한 결과, 최신 모델들이 공감 능력에서는 높은 점수를 받았으나 실제 CBT 기술 측면에서는 상대적으로 낮은 평가를 받았다고 주장했다. 또한 현재의 네이티브 음성 상호작용 시스템이 텍스트 기반의 음성 합성 파이프라인보다 성능이 떨어진다는 점을 확인하며 종단간(end-to-end) 음성 상담 기술의 개선 필요성을 강조했다.
+
+Omni-PsyBench는 상태 유지형 다중 세션 시뮬레이션과 단계별 임상 평가를 결합하여 멀티모달 AI 상담 시스템을 위한 체계적인 테스트베드를 제공한다. 연구진은 이 평가 코드를 공개하여 관련 연구를 지원한다.
+
+---
+
+원문: [Omni-PsyBench: Benchmarking Counseling Competence of Text and Speech Language Models over Multi-Session Counseling](https://arxiv.org/abs/2612.28948)
