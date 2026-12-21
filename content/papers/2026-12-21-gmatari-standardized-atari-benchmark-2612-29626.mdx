@@ -1,0 +1,41 @@
+---
+title: 강화학습 성능 비교를 위한 표준화된 아타리 벤치마크 GMAtari 공개
+category: papers
+axis: agent
+format: explainer
+summary: 강화학습 연구에서 발생하는 환경 설정 및 평가 방식의 불일치 문제를 해결하기 위한 표준 벤치마크 GMAtari가 발표되었다. 이 벤치마크는 에이전트와 환경의 상호작용을 표준화하여 서로 다른 알고리즘의 성능을 객관적으로 비교할 수 있게 돕는다.
+publishedAt: 2026-12-21T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.29626
+  title: 'GMAtari: An Atari Benchmark With Standardized Interface and Evaluation'
+  author: Shibhansh Dohare
+  publishedAt: 2026-12-21T14:00:00+0900
+  words: 8291
+  image: https://arxiv.org/html/2612.29626v1/figures/rainbow_200M.png
+paper:
+  arxivId: '2612.29626'
+  authors:
+  - Shibhansh Dohare
+  - Gloria Kennickell
+  - Rex Asabor
+  - Joseph Modayil
+  - John Carmack
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+기존의 아타리 게임 기반 강화학습 연구는 환경 설정이나 학습 프로토콜, 통계 분석 방식이 제각각이라 서로 다른 연구 결과를 직접 비교하기 어려웠다. 이를 해결하기 위해 연구진은 단일 경험 스트림에서 학습하는 알고리즘의 개발과 평가를 가속화할 수 있는 GMAtari 벤치마크를 도입했다.
+
+GMAtari는 기존의 에이전트 중심 구조를 뒤집어 벤치마크 시스템이 에이전트를 호출하고 환경 상호작용을 주도하는 표준화된 인터페이스를 제공한다. 이는 최소한의 소프트웨어 의존성으로 구현되었으며, 다양한 에이전트 구현체에서 일관된 환경 상호작용과 로깅, 점수 산출을 보장한다.
+
+성능 측정 방식도 표준화되었다. 단일 게임 성능은 별도의 테스트 단계 없이 학습 과정 중 분당 평균 보상으로 정의하며, 32개의 아타리 게임에 대한 성능은 기하평균(GM)을 사용하여 집계한다. 저자들은 이 방식이 게임별 비례적 개선을 동일하게 가중치로 반영하며 인간의 정규화 작업이 불필요하게 만든다고 주장한다.
+
+저자들의 주장에 따르면 400k 및 2M 프레임 조건에서 6개의 오픈소스 강화학습 에이전트를 비교한 결과, 게임당 단 4회의 독립적인 실행만으로도 통계적으로 신뢰할 수 있는 신뢰 구간을 확보할 수 있었다.
+
+---
+
+원문: [GMAtari: An Atari Benchmark With Standardized Interface and Evaluation](https://arxiv.org/abs/2612.29626)

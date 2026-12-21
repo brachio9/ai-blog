@@ -1,0 +1,35 @@
+---
+title: GPT-6.3 Astra 전환 시 프롬프트 최적화와 평가 도구 변경점
+category: community
+axis: agent
+format: explainer
+summary: GPT-6.2 Astra에서 GPT-6.3 Astra로 전환할 때 필요한 API 설정 변경 사항과 프롬프트 최적화 전략을 정리한다. 특히 OpenAI Evals가 종료됨에 따라 Promptfoo를 활용한 평가 체계로의 변화를 강조한다.
+publishedAt: 2026-12-21T22:00:02+0900
+tags:
+- Codex
+- DPO
+- MMLU
+- LLM-as-a-judge
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/gpt-6-3-astra-openai-evals-promptfoo/12923
+  title: 'GPT-6.3 Astra 전환 가이드: 프롬프트는 덜어내고, 평가는 OpenAI Evals 대신 Promptfoo 권장'
+  author: 9bow
+  publishedAt: 2026-12-21T14:00:31+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/7/b/7b59d82965b48fc87e47dc246b435bc0dbf94c6a_2_1028x685.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+OpenAI는 GPT-6.3 Astra 출시와 함께 개발자 가이드를 업데이트했다. 모델 전환 시 대부분의 API 설정과 도구, 추론 강도는 유지되지만, GPT-6.3 Astra가 지원하지 않는 Pro 모드나 Ultrafast 모드를 사용 중이었다면 reasoning.mode를 삭제하고 service_tier를 수정해야 한다. 이는 단순한 모델 교체를 넘어 기존 환경의 호환성을 확인하는 필수적인 작업이다.
+
+프롬프트 구성 방식에도 변화가 있다. 단순히 새로운 지시를 추가하는 것이 아니라, 기존의 서식이나 코딩 스타일, 프런트엔드 디자인에 관한 포괄적인 지시를 하나씩 제거하며 동일한 작업 환경에서 전후 결과를 비교하는 방식을 권장한다. 또한 GPT-6.2가 행동 중심의 지시를 강조했다면, GPT-6.3은 사용자의 반박을 고려한 독립적 판단이나 결과 변경 전 확인 절차 등 더 세밀한 상호작용을 다룬다.
+
+평가 도구의 변화도 중요하다. OpenAI Evals API와 대시보드 등은 2026년 11월 30일에 종료되었으며, 공식 가이드는 이제 Promptfoo를 대체 경로로 안내한다. 따라서 개발자는 모델을 교체할 때 결과 측정 도구까지 함께 업데이트해야 한다. 필자는 공식 문서를 바탕으로 Promptfoo 설정 예시를 구성했으나, 이는 실제 실행 결과가 아닌 가이드에 기반한 구성임을 밝힌다.
+
+---
+
+원문: [GPT-6.3 Astra 전환 가이드: 프롬프트는 덜어내고, 평가는 OpenAI Evals 대신 Promptfoo 권장](https://discuss.pytorch.kr/t/gpt-6-3-astra-openai-evals-promptfoo/12923)

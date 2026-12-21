@@ -1,0 +1,33 @@
+---
+title: 유사한 정책 ID를 구분하는 하이브리드 RAG 구현법
+category: community
+axis: agent
+format: explainer
+summary: 정책 번호가 한 자리 차이로 매우 유사할 때 발생하는 검색 문제를 해결하기 위한 하이브리드 RAG 사례를 소개한다. Ollama의 임베딩과 Elasticsearch의 BM25를 결합하여 검색 정확도를 높이는 구조를 설명한다.
+publishedAt: 2026-12-21T22:00:02+0900
+tags:
+- RAG
+- hybrid search
+- MCP
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/hybrid-rag-with-ollama-and-elasticsearch-when-two-policy-ids-differ-by-one-digit/194236
+  title: Hybrid RAG with Ollama and Elasticsearch when two policy IDs differ by one digit
+  author: politrons
+  publishedAt: 2026-12-20T23:30:43+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+작성자는 정책 번호가 유사한 두 문서 사이에서 검색 결과가 섞이는 문제를 확인하기 위해 실험을 설계했다. 예를 들어 '042'와 '043'은 각각 다른 규정을 담고 있지만, 벡터 검색만으로는 유사도가 매우 높게 측정될 수 있다. 이를 해결하기 위해 문서를 6개 섹션으로 나누고 두 가지 검색 방식을 동시에 실행하는 구조를 구축했다.
+
+실험에서는 Ollama를 통해 생성된 nomic-embed-text 임베딩을 활용한 벡터 검색과 키워드 기반의 BM25 검색을 병행했다. LangChain의 EnsembleRetriever를 사용하여 두 검색 결과를 결합했으며, 정책 코드의 정확성을 높이기 위해 BM25에 0.6, 벡터 검색에 0.4의 가중치를 부여했다. 이후 Qwen 3.5 모델이 이 검색 도구를 호출하여 답변을 생성하는 과정을 검증했다.
+
+실험 결과, 042번 정책에 대해 두 검색 방식 모두 분실 도서 관련 내용을 우선적으로 찾아낸 것을 확인했다. 작성자는 이 실험이 검색의 정확도를 직접적으로 증명한 것은 아니라고 설명하며, 코드나 고유 번호 없이 질문했을 때의 순위 변화를 비교하는 후속 테스트를 제안했다. 관련 구현 코드와 다이어그램은 작성자의 AI Architecture Patterns 저장소에서 확인할 수 있다.
+
+---
+
+원문: [Hybrid RAG with Ollama and Elasticsearch when two policy IDs differ by one digit](https://discuss.huggingface.co/t/hybrid-rag-with-ollama-and-elasticsearch-when-two-policy-ids-differ-by-one-digit/194236)

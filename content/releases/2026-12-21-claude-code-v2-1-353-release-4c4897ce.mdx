@@ -1,0 +1,35 @@
+---
+title: 'Claude Code v2.1.353 업데이트: MCP 도구 접근성 개선 및 안정성 강화'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: Claude Code의 최신 업데이트는 MCP 서버 기술의 범용성을 확대하고 사용자 인터페이스를 개선하는 데 집중했다. 또한 샌드박스 설정 오류와 파일 처리 관련 버그를 수정하여 개발 환경의 안정성을 높였다.
+publishedAt: 2026-12-21T22:00:02+0900
+tags:
+- Claude Code
+- MCP
+draft: false
+source:
+  url: https://github.com/anthropics/claude-code/releases/tag/v2.1.353
+  title: v2.1.353
+  author: claude-code-publisher[bot]
+  publishedAt: 2026-12-19T05:34:55+0900
+  words: 3332
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 MCP(Model Context Protocol) 서버의 기술들이 이제 일반적인 상태로 제공된다는 점이다. 이는 개발자가 외부 도구와 연동할 때 더 넓은 선택지를 가질 수 있음을 의미한다. 또한 Ghostty와 kitty 터미널 환경에서 이미지 썸네일과 링크 툴팁, 마우스 포인터 표시 기능이 추가되어 시각적인 편의성이 개선되었다.
+
+사용자 경험을 개선하기 위한 단축키와 기능도 추가되었다. 차단된 사이트나 명령을 건너뛰는 `ctrl+x d` 단축키가 도입되었으며, JSON 출력 형식에서 이전 턴의 답변을 포함하는 `earlier_results` 필드가 추가되었다. 이는 배경 작업이 시작될 때 이전 맥락을 유지하는 데 도움을 준다. 아울러 Claude Opus 4.1의 서비스 종료 예정에 따른 경고 메시지도 포함되었다.
+
+시스템 안정성 측면에서는 샌드박스 설정 오류와 파일 시스템 관련 버그들이 대거 수정되었다. 특히 macOS와 Linux에서 발생하던 샌드박스 경로 인식 문제와 `find` 명령 실행 시 파일이 삭제되는 오류, 그리고 `/rewind`나 `/resume` 사용 시 파일이 덮어씌워지거나 삭제되던 현상들이 해결되었다. 또한 `claude purge` 명령이 유사한 이름의 프로젝트 파일을 삭제하던 문제도 수정되어 데이터 보호가 강화되었다.
+
+이번 릴리스는 전체 업데이트 내용 중 핵심적인 기능 개선과 버그 수정 사항만을 요약한 것이다. 상세한 변경 사항은 공식 릴리즈 노트를 참조해야 한다.
+
+---
+
+원문: [v2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)

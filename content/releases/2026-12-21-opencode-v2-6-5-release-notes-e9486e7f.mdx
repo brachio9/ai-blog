@@ -1,0 +1,35 @@
+---
+title: 'OpenCode v2.6.5 업데이트: 사용자 맞춤형 단축키와 Gemini Helium 기본 설정 도입'
+category: releases
+axis: vibe-coding
+format: explainer
+summary: OpenCode v2.6.5 버전에서는 사용자 편의성을 높이는 단축키 커스터마이징과 프로젝트 사이드바 기능이 강화되었다. 또한 Google AI 플랜에서 Gemini Helium 모델이 기본으로 설정되는 등 모델 관련 개선 사항이 포함되었다.
+publishedAt: 2026-12-21T22:00:02+0900
+tags:
+- OpenCode
+- MCP
+draft: false
+source:
+  url: https://github.com/anomalyco/opencode/releases/tag/v2.6.5
+  title: v2.6.5
+  author: github-actions[bot]
+  publishedAt: 2026-12-20T06:22:27+0900
+  words: 1245
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 사용자 인터페이스의 유연성이다. 이제 설정 메뉴를 통해 전송 및 줄 바꿈 동작을 포함한 5가지 프롬프트 액션의 단축키를 자유롭게 재설정할 수 있다. 특히 `Mod+Enter`를 전송으로, `Enter`를 줄 바꿈으로 사용하는 등의 개인화된 작업 환경 구축이 가능해졌다.
+
+프로젝트 관리 측면에서도 편의 기능이 추가되었다. 프로젝트 그룹 헤더에 마우스를 올리면 해당 프로젝트의 세션을 바로 시작할 수 있으며, 우클릭을 통해 세션 읽음 표시나 숨기기, 탭 닫기 등의 일괄 작업을 수행할 수 있다. 또한 마크다운 및 HTML 미리보기 화면을 전체 너비로 확장하여 볼 수 있는 기능이 추가되어 문서 확인이 용이해졌다.
+
+모델 및 시스템 성능 개선도 포함되었다. 새로운 Google AI 플랜 세션에서는 Gemini Helium 모델이 기본으로 선택되도록 변경되었으며, 기존에 설정된 기본 모델은 그대로 유지된다. 또한 모델 실행 중 빈 응답이 발생하더라도 세션이 끊기지 않고 계속 실행되도록 개선되었으며, Code Mode의 `llm()` 호출이 상태를 유지하지 않도록 변경되어 불필요한 세션 기록 생성을 방지한다.
+
+이번 릴리스에는 이 외에도 스트리밍 모델 델타의 즉각적인 발행, Claude Agent 통합 관련 버그 수정, TUI 및 미니 뷰의 캐시 텔레메트리 추가 등 다양한 안정성 개선 사항이 포함되어 있다.
+
+---
+
+원문: [v2.6.5](https://github.com/anomalyco/opencode/releases/tag/v2.6.5)

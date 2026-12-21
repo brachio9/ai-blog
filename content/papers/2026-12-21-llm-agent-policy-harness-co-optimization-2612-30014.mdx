@@ -1,0 +1,38 @@
+---
+title: LLM 에이전트의 정책과 실행 환경을 동시에 최적화하는 DuetHarness
+category: papers
+axis: agent
+format: explainer
+summary: LLM 에이전트의 성능을 높이기 위해 정책과 실행 환경(Harness)을 동시에 최적화하는 DuetHarness 방법론을 소개한다. 정책과 환경이 서로 영향을 주고받는 상호작용을 게임 이론의 내쉬 균형 관점에서 접근하여 성능을 개선한다.
+publishedAt: 2026-12-21T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.30014
+  title: 'DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents'
+  author: Wenxin Xu
+  publishedAt: 2026-12-21T14:00:00+0900
+  words: 19546
+  image: https://arxiv.org/html/2612.30014v1/intro.png
+paper:
+  arxivId: '2612.30014'
+  authors:
+  - Wenxin Xu
+  - Chen Jason Zhang
+  - Xiao-Yong Wei
+  - Yuanfeng Song
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+LLM 에이전트의 능력은 모델의 정책과 환경과의 상호작용을 매개하는 실행 환경인 하네스(Harness)에 의해 결정된다. 기존 연구들은 이 중 한쪽을 최적화하거나 단순히 둘 다 업데이트하는 방식을 취했지만, 정책과 하네스가 서로 다른 전략을 제어하면서도 서로의 변화에 영향을 주는 상호 의존적인 관계를 충분히 활용하지 못했다.
+
+저자들은 이러한 상호작용을 각 측이 상대방의 현재 구성에 맞춰 개선되는 공동 보상 게임으로 정의했다. 이 관계의 이상적인 고정점은 상호 최적 대응이 이루어지는 내쉬 균형이다. 이를 구현하기 위해 제안된 DuetHarness는 정책과 하네스를 교대로 학습하는 방식을 채택한다. 정책이 고정된 상태에서 하네스가 실행 피드백을 통해 수정되고, 하네스가 고정된 상태에서 정책이 현재와 과거의 하네스에 대응하며 적응하는 구조다.
+
+저자들의 주장에 따르면 DuetHarness는 Qwen3.5-9B 모델을 활용한 세 가지 에이전트 벤치마크에서 기존의 기본 에이전트 및 강력한 베이스라인 모델들보다 일관되게 우수한 성능을 보였다. 또한 분석 결과 이러한 성능 향상은 단순히 두 요소를 동시에 최적화하는 것이 아니라, 교차로 진행되는 공동 최적화 과정에서 발생한다는 점이 확인되었다.
+
+---
+
+원문: [DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents](https://arxiv.org/abs/2612.30014)
