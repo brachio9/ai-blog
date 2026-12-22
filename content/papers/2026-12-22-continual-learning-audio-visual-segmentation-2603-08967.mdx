@@ -1,0 +1,38 @@
+---
+title: 동영상 속 소리 나는 물체를 계속해서 학습하는 오디오-비주얼 세그멘테이션 기술
+category: papers
+axis: voice
+format: explainer
+summary: 동영상 내 소리를 발생시키는 객체를 픽셀 단위로 구분하는 오디오-비주얼 세그멘테이션(AVS) 기술이 발표되었다. 기존 방식과 달리 변화하는 실제 환경에 대응하기 위해 지속적인 학습(Continual Learning) 환경을 지원하는 벤치마크와 모델이 제안되었다.
+publishedAt: 2026-12-22T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2603.08967
+  title: Can You Hear, Localize, and Segment Continually? An Exemplar-Free Continual Learning Benchmark for Audio-Visual Segmentation
+  author: Siddeshwar Raghavan
+  publishedAt: 2026-12-21T14:00:00+0900
+  words: 15244
+  image: https://arxiv.org/html/2603.08967v2/images/atlas_v4.png
+paper:
+  arxivId: '2603.08967'
+  authors:
+  - Siddeshwar Raghavan
+  - Gautham Vinod
+  - Bruce Coburn
+  - Fengqing Zhu
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 오디오-비주얼 세그멘테이션 시스템은 데이터 분포가 고정되어 있다는 가정하에 작동하지만, 실제 환경은 시간이 흐름에 따라 소리와 시각 정보가 계속해서 변화한다. 이러한 한계를 극복하기 위해 연구진은 단일 및 다중 소스 데이터셋을 활용한 네 가지 학습 프로토콜을 포함하는 샘플 없는 지속 학습 벤치마크를 구축했다.
+
+연구진은 ATLAS라는 강력한 베이스라인 모델을 제안했다. 이 모델은 오디오 가이드 프리퓨전 컨디셔닝을 사용하여 교차 모달 어텐션 이전에 투영된 오디오 컨텍스트를 통해 시각적 특징 채널을 조절하는 방식을 취한다. 또한 학습 과정에서 발생하는 치명적 망각 문제를 해결하기 위해 손실 민감도에 기반하여 적응된 가중치를 안정화하는 저차원 앵커링(Low-Rank Anchoring) 기법을 도입했다.
+
+저자들의 주장에 따르면, 제안된 방식은 다양한 지속적 학습 시나리오에서 경쟁력 있는 성능을 보여주었으며 이는 지속적인 오디오-비주얼 인지 시스템 구축을 위한 기초가 될 것이다. 연구진은 해당 연구의 코드를 공개하여 활용 가능성을 높였다.
+
+---
+
+원문: [Can You Hear, Localize, and Segment Continually? An Exemplar-Free Continual Learning Benchmark for Audio-Visual Segmentation](https://arxiv.org/abs/2603.08967)

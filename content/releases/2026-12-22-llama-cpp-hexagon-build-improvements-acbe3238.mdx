@@ -1,0 +1,34 @@
+---
+title: 'llama.cpp 업데이트: 퀄컴 Hexagon 가속기 지원 및 빌드 시스템 개선'
+category: releases
+axis: serving
+format: explainer
+summary: 이번 릴리즈에서는 퀄컴 Hexagon 프로세서에 대한 지원이 강화되었다. 특히 빌드 도구와 컴파일러 검증 과정이 통합되어 개발 환경의 일관성이 높아졌다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- OpenCode
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13552
+  title: b13552
+  author: github-actions[bot]
+  publishedAt: 2026-12-21T05:14:44+0900
+  words: 790
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 Hexagon SDK와 Android 컨테이너 선택을 통합된 ggml 백엔드에서 관리하도록 개선한 점이다. 이를 통해 설정 도구, 빌드 스크립트, 그리고 직접적인 CMake 빌드 사이에서 메타데이터 발견과 실제 컴파일러 검증이 공유된다.
+
+또한 스냅드래곤 환경에서 OpenCL 전용 빌드가 Hexagon과 독립적으로 유지되도록 수정되었으며, SDK 없이도 Hexagon 스텁 빌드가 가능하도록 보완되었다. 리눅스 빌드 역시 ggml 매니페스트를 통해 검증되도록 개선되었다.
+
+이번 업데이트는 Android 릴리스 빌드 및 설치와 공유 매니페스트 체크를 통과했으며, HTP ADD의 정확성 또한 CPU 대비 31개 필터링된 케이스에서 검증되었다. 다만 윈도우 네이티브 검증은 아직 진행 중이다.
+
+이 외에도 다양한 플랫폼과 CUDA 버전에 대한 빌드 파일이 포함되어 있으나, 이번 릴리즈의 주요 변화는 주로 퀄컴 하드웨어 가속을 위한 빌드 시스템의 안정화에 집중되어 있다.
+
+---
+
+원문: [b13552](https://github.com/ggml-org/llama.cpp/releases/tag/b13552)

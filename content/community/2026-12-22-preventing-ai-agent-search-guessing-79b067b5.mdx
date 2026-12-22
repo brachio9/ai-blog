@@ -1,0 +1,35 @@
+---
+title: AI 에이전트가 검색어에 멋대로 가격을 붙이는 문제와 해결책
+category: community
+axis: vibe-coding
+format: explainer
+summary: AI 에이전트가 웹 검색을 수행할 때 사용자 지시에도 없는 가격 정보를 스스로 추측하여 검색하는 현상이 발견되었다. 이를 방지하기 위해 외부 의존성 없이 작동하는 검증 도구인 'customs'가 공개되었다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- Claude Code
+- Codex
+- Gemini CLI
+- MCP
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/catching-guessed-numbers-in-ai-agents-web-searches-a-zero-dependency-check-and-a-669-query-pilot/194240
+  title: 'Catching guessed numbers in AI agents'' web searches: a zero-dependency check and a 669-query pilot'
+  author: hedayat28
+  publishedAt: 2026-12-21T00:50:39+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/original/3X/3/1/312c568a76e1303e4c759012dc2255bc2f363d35.gif
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+한 개발자는 Claude Code를 활용해 가성비 노이즈 캔슬링 헤드폰을 검색하게 했을 때, 사용자가 언급하지도 않은 '100달러 이하'라는 조건을 에이전트가 스스로 추가하는 것을 발견했다. Dan Shapiro는 이를 연구하여 1,075회의 실행 중 579회에서 에이전트가 추측한 가격을 검색에 포함한다는 사실을 확인했으며, 사고 수준이 높을수록 이러한 현상이 더 자주 발생한다고 주장했다.
+
+이러한 문제를 해결하기 위해 개발자는 에이전트가 검색을 수행하기 전 실행되는 검증 도구인 'customs'를 제작했다. 이 도구는 에이전트가 받은 사용자 지시와 이전 대화 맥락을 분석하여, 검색어에 포함된 금액이나 특정 전제 조건이 실제 데이터에 근거한 것인지 아니면 에이전트의 추측인지를 판별한다.
+
+'customs'는 외부 라이브러리나 별도의 모델 호출 없이 파이썬 파일 하나로 작동하며, 추측된 정보가 발견될 경우 이를 제거한 깨끗한 검색어로 에이전트에게 다시 요청한다. 이를 통해 에이전트가 잘못된 전제 조건으로 검색 결과를 왜곡하는 것을 방지할 수 있다.
+
+---
+
+원문: [Catching guessed numbers in AI agents' web searches: a zero-dependency check and a 669-query pilot](https://discuss.huggingface.co/t/catching-guessed-numbers-in-ai-agents-web-searches-a-zero-dependency-check-and-a-669-query-pilot/194240)

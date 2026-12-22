@@ -1,0 +1,32 @@
+---
+title: 'llama.cpp b13539 업데이트: 특정 하드웨어의 추측성 디코딩 최적화'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리즈인 b13539는 특정 하드웨어 환경에서의 추측성 디코딩(Speculative Decoding) 검증 경로를 개선했다. 이번 업데이트는 OpenCL을 사용하는 환경에서 특정 칩셋의 성능과 안정성을 높이는 데 초점을 맞춘다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- speculative decoding
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13539
+  title: b13539
+  author: github-actions[bot]
+  publishedAt: 2026-12-20T19:44:28+0900
+  words: 693
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 릴리즈에서 가장 눈에 띄는 변화는 OpenCL을 활용한 추측성 디코딩의 검증 경로 최적화다. 특히 Intel의 X2 Elite 및 Qualcomm의 Adreno A8X 하드웨어를 사용하는 환경에서 개선이 이루어졌다. 이는 특정 하드웨어에서 발생할 수 있는 병목 현상을 줄이고 추론 효율을 높이기 위한 조치다.
+
+이번 업데이트는 다양한 플랫폼을 지원한다. macOS와 iOS용 Apple Silicon 빌드가 포함되어 있으며, Linux 환경에서는 CPU, Vulkan, CUDA 12 및 13, OpenVINO, SYCL 등 광범위한 가속 환경을 지원한다. 특히 최신 CUDA 라이브러리 지원이 포함된 점이 특징이다.
+
+릴리즈 노트에 명시된 주요 변경 사항은 위에서 언급한 하드웨어 최적화가 핵심이다. 이번 업데이트는 전체 변경 사항 중 일부만을 포함하고 있으며, 상세한 기술적 수정 사항은 공식 저장소의 커밋 내역을 통해 확인할 수 있다. 사용자는 자신의 하드웨어 환경에 맞는 빌드를 선택하여 최신 성능 개선을 적용할 수 있다.
+
+---
+
+원문: [b13539](https://github.com/ggml-org/llama.cpp/releases/tag/b13539)

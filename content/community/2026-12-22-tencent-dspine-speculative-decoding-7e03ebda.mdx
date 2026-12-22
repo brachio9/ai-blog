@@ -1,0 +1,35 @@
+---
+title: Tencent가 공개한 병렬 추측 디코딩 가속 모델 DSpine
+category: community
+axis: serving
+format: explainer
+summary: Tencent는 병렬 초안 모델의 한계를 극복하기 위해 인접 인과 주입(Adjacent Causal Injection) 기술을 적용한 DSpine을 공개했다. 이 모델은 초안 생성 시 각 위치가 이전 위치의 예측 정보를 공유받아 수락 길이를 개선한다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- SWE-bench
+- vLLM
+- SGLang
+- speculative decoding
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/dspine-tencent-drafter/12908
+  title: 'DSpine: Tencent가 공개한, 병렬 초안에 앞 토큰 예측을 층마다 주입해 수락 길이를 늘린 추측 디코딩 초안 모델(Drafter)'
+  author: 9bow
+  publishedAt: 2026-12-21T20:00:33+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/2/e/2e182bf23af37ec681ca7a55d8181080f39c781c_2_1028x685.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+추측 디코딩은 작은 초안 모델이 생성한 여러 토큰을 큰 모델이 한 번에 검증하여 속도를 높이는 방식이다. 기존의 병렬 초안 모델은 한 번의 순전파으로 여러 토큰을 동시에 예측하지만, 각 위치가 앞선 토큰의 정보를 모르는 상태에서 예측하기 때문에 한 곳이라도 틀리면 그 뒤의 초안이 모두 무효화되는 문제가 있었다.
+
+Tencent와 연구진은 이러한 문제를 해결하기 위해 DSpine을 제안했다. DSpine은 초안 모델의 각 층에서 현재 위치가 바로 앞 위치의 예측 특징을 전달받도록 설계되었으며, 이를 인접 인과 주입(Adjacent Causal Injection)이라 부른다. 연구진은 분석을 통해 앞쪽 위치의 예측이 얕은 층에서 이미 형성된다는 점과, 앞 토큰 정보를 더 이른 층에 주입할수록 정확도가 높아진다는 점을 확인했다고 밝혔다.
+
+Tencent는 DSpine과 관련된 초안 가중치와 SGlang 기반의 서빙 코드를 공개했다. 연구진은 DSpine2 모델이 기존 초안 모델들보다 긴 평균 수락 길이를 기록했다고 주장했으나, 현재로서는 처리량이나 평가 스크립트가 공개되지 않은 상태다.
+
+---
+
+원문: [DSpine: Tencent가 공개한, 병렬 초안에 앞 토큰 예측을 층마다 주입해 수락 길이를 늘린 추측 디코딩 초안 모델(Drafter)](https://discuss.pytorch.kr/t/dspine-tencent-drafter/12908)

@@ -1,0 +1,41 @@
+---
+title: 추측적 디코딩의 효율을 높이는 QuotaAccept 기법
+category: papers
+axis: serving
+format: explainer
+summary: 멀티 후보 추측적 디코딩에서 검증 효율을 극대화하는 QuotaAccept 알고리즘이 제안되었다. 이 방법은 각 토큰의 확률을 할당량으로 관리하여 검증 성공 확률을 높인다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- speculative decoding
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.31275
+  title: 'QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding'
+  author: Zhi-Kai Chen
+  publishedAt: 2026-12-21T14:00:00+0900
+  words: 18707
+  image: https://arxiv.org/html/2612.31275v1/quotaaccept-v25.png
+paper:
+  arxivId: '2612.31275'
+  authors:
+  - Zhi-Kai Chen
+  - Mo-Han Ding
+  - Wen-Hao Guo
+  - De-Chuan Zhan
+  - Han-Jia Ye
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+거대 언어 모델의 추론 속도를 높이기 위해 사용되는 추측적 디코딩은 작은 모델이 초안을 작성하고 큰 모델이 이를 검증하는 방식을 취한다. 특히 여러 후보를 동시에 검토하는 멀티 후보 방식에서는 각 후보를 독립적으로 검증해야 하므로, 모든 후보를 동시에 고려할 때 발생하는 복잡한 최적화 문제를 해결해야 하는 과제가 존재한다.
+
+연구진은 이러한 문제를 해결하기 위해 QuotaAccept라는 기법을 도입했다. 이 방식은 각 토큰이 가질 수 있는 목표 확률을 여러 검토 단계에서 나누어 사용하는 할당량으로 취급한다. 이를 통해 1차원 근찾기(root finding)를 활용하여 이후의 검토를 위해 얼마나 많은 확률을 남겨둘지 결정하며 효율적인 검증을 수행한다.
+
+저자들은 QuotaAccept가 목표 분포를 정확히 유지하면서도 순차적 검증기 중 가장 높은 수락 확률을 달성한다는 것을 증명했다. 저자들의 주장에 따르면, SpecBench 평가 결과 QuotaAccept는 기존의 SpecInfer 방식보다 라운드당 6.2%에서 13.8% 더 많은 초안 토큰을 수락하는 것으로 나타났다.
+
+---
+
+원문: [QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding](https://arxiv.org/abs/2612.31275)

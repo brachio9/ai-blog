@@ -1,0 +1,42 @@
+---
+title: AI 에이전트가 세포 추적 데이터의 오류를 스스로 수정한다
+category: papers
+axis: agent
+format: explainer
+summary: 세포 추적 분석에서 발생하는 세분화 및 연결 오류를 해결하기 위해 VLM 기반의 에이전트 프레임워크를 제안한다. 이 시스템은 세포의 형태와 이동 궤적을 스스로 검토하고 수정하여 연구자의 수동 작업 부담을 줄인다.
+publishedAt: 2026-12-22T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.30657
+  title: Agentic Proofreading for Live-Cell Microscopy Tracking
+  author: Yu Zhou
+  publishedAt: 2026-12-21T14:00:00+0900
+  words: 7501
+  image: https://arxiv.org/html/2612.30657v1/fig01_overview.png
+paper:
+  arxivId: '2612.30657'
+  authors:
+  - Yu Zhou
+  - Justin Sonneck
+  - Hang Yin
+  - Lukas Johanns
+  - Matthias Gunzer
+  - Jianxu Chen
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+현대 바이오 의학에서 세포의 이동과 증식을 연구하기 위한 시계열 현미경 관찰은 필수적이다. 하지만 현재의 분석 소프트웨어는 대부분 세분화 후 연결을 수행하는 2단계 방식을 따르고 있다. 이 과정에서 발생하는 세분화 오류는 후속 연결 단계에서 치명적인 실패를 초래하며, 기존의 오류 인식 알고리즘만으로는 이를 완전히 해결하기 어렵다.
+
+이러한 한계로 인해 연구자들은 여전히 수동으로 세분화 모델을 재학습하거나 연결 알고리즘을 비교하고 오류를 직접 수정하는 반복적인 과정을 거쳐야 한다. 본 연구는 전문가들의 이러한 번거로운 수동 검수 과정을 줄이기 위해 시각-언어 모델(VLM) 에이전트 프레임워크를 도입했다. 이 프레임워크는 세분화, 연결, 분열 오류를 통합적으로 해결하며 초기 추적 결과를 복구한다.
+
+연구진은 VLM이 세포의 형태와 운동 궤적을 능동적으로 검사하고 추적 오류를 직접 수정할 수 있도록 돕는 에이전트 기반 복구 시스템을 구축했다. 또한 다양한 이미지 모달리티와 세포 유형에 걸쳐 현재의 VLM이 추적 오류를 어떻게 처리하는지 체계적으로 평가하기 위한 다중 수집 추적 복구 벤치마크를 구축했다.
+
+저자들은 로컬 배포가 가능하도록 소형 오픈 웨이트 VLM을 미세 조정했으며, 이 모델이 폐쇄형 프런티어 모델과의 격차를 좁히고 학습하지 않은 데이터셋에서도 일반화될 수 있다고 주장한다. 이 연구는 자동화된 세포 추적과 신뢰할 수 있는 정량적 해석 사이의 간극을 메우는 데 기여할 것이다.
+
+---
+
+원문: [Agentic Proofreading for Live-Cell Microscopy Tracking](https://arxiv.org/abs/2612.30657)

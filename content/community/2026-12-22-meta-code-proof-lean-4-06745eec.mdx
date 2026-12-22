@@ -1,0 +1,35 @@
+---
+title: Meta가 공개한 AI 코딩 에이전트용 코드 검증 기술
+category: community
+axis: vibe-coding
+format: explainer
+summary: Meta Superintelligence Labs는 AI 에이전트가 Lean 4를 활용해 코드의 버그를 찾고 C 코드의 정확성을 증명할 수 있는 'code-proof' 기술을 공개했다. 이 기술은 에이전트가 생성한 증명을 Lean 커널이 검증하는 구조를 통해 코드의 안전성을 확보한다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- Claude Code
+- Codex
+- Cursor
+- Gemini CLI
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/code-proof-meta-lean-4-c/12866
+  title: 'code-proof: Meta가 공개한, 코딩 에이전트가 Lean 4로 버그를 찾고 C 코드의 정확성까지 증명하는 스킬'
+  author: 9bow
+  publishedAt: 2026-12-19T10:00:58+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/0/f/0fe4e1b4ed847d8bbe669387a68584b10df86ee3_2_1028x672.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+Meta Superintelligence Labs는 AI 에이전트가 코드의 성질을 증명하도록 돕는 에이전트 스킬인 code-proof와 관련 저장소들을 공개했다. 이 기술은 코딩 에이전트가 코드를 Lean 4 증명 보조기로 옮겨 버그를 탐색하거나, C 코드에 대해 버그가 없음을 증명하도록 안내하는 역할을 수행한다.
+
+code-proof의 핵심은 호어 논리(Hoare Logic)를 Lean 언어로 옮긴 Leanified Hoare Logic(LHL)에 기반한다. 이 구조에서 AI 에이전트는 증명을 찾는 보조 역할을 수행하고, 실제 검증은 Lean 커널이 언어의 의미론에 비추어 수행한다. 이를 통해 에이전트의 결과물을 무조건 신뢰하는 대신, 검증된 커널과 사람이 확인한 명세를 바탕으로 코드의 안전성을 확인한다.
+
+Meta는 이 기술을 활용해 Apache HTTP Server의 경로 탐색 취약점 사례를 분석했다. 2.4.51 버전의 C 코드에 대해 증명을 생성하고 Lean으로 검사한 결과, 명세가 다루는 모든 요청 경로에서 결과값이 특정 조건에 부합함을 증명해냈다. code-proof는 크게 세 가지 방식인 Breeze, Flight, Cert으로 나뉘며, 특히 Cert는 실제 언어 의미론을 기준으로 C 코드의 정의되지 않은 동작이나 명세 위반이 없음을 증명하는 데 사용된다.
+
+---
+
+원문: [code-proof: Meta가 공개한, 코딩 에이전트가 Lean 4로 버그를 찾고 C 코드의 정확성까지 증명하는 스킬](https://discuss.pytorch.kr/t/code-proof-meta-lean-4-c/12866)

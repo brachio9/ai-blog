@@ -1,0 +1,32 @@
+---
+title: 'LiveKit Agents 1.9.6 업데이트: Gemini 및 GPT 신규 모델 지원과 안정성 개선'
+category: releases
+axis: agent
+format: explainer
+summary: LiveKit Agents 1.9.6 버전에서는 GPT-6.3 Astra와 Gemini Helium 모델이 새롭게 추가되었다. 또한 Gemini Realtime의 대화 연속성 개선과 MCP 도구 필터링 보안 수정이 포함되었다.
+publishedAt: 2026-12-22T22:00:01+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.6
+  title: livekit-agents@1.9.6
+  author: github-actions[bot]
+  publishedAt: 2026-12-19T04:41:13+0900
+  words: 461
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 새로운 모델 지원이다. OpenAI 플러그인을 통해 GPT-6.3 Astra를 사용할 수 있게 되었으며, Google 플러그인에서는 Gemini Helium 모델이 추가되었다. 두 모델 모두 각각의 추론 및 사고 수준을 조절할 수 있는 기능을 제공한다.
+
+사용자 경험 측면에서는 Gemini Live Duplex의 안정성이 크게 향상되었다. 이제 대화 기록이 세션 간에 유지되어 끊김 없는 대화가 가능하며, 실시간 도구 호출 시 음성 출력이 끝날 때까지 생성이 유지되어 메시지가 잘리는 현상을 방지한다. 또한 서버 드레인 시 재연결이 효율적으로 처리되도록 개선되었다.
+
+보안 및 내부 구조 개선도 포함되었다. MCP 도구 필터링에서 빈 리스트를 전달할 때 모든 도구가 노출되던 오류가 수정되어 보안이 강화되었다. 그 외에도 LangChain과의 호환성 개선 및 내부 리팩토링이 진행되었으나, 이번 업데이트에서 변경된 모든 사항을 다루지는 않았다.
+
+---
+
+원문: [livekit-agents@1.9.6](https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.6)
