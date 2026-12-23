@@ -1,0 +1,32 @@
+---
+title: 'Unsloth 업데이트: 더 똑똑해진 컨텍스트 관리와 Claude 데스크톱 연동'
+category: releases
+axis: agent
+format: explainer
+summary: Unsloth가 컨텍스트 압축(Compaction) 기능을 개선하여 긴 대화나 복잡한 도구 실행 중에도 끊김 없는 추론을 지원한다. 또한 로컬 모델을 Claude 데스크톱 및 CLI에 연결할 수 있는 기능이 추가되었다.
+publishedAt: 2026-12-23T22:00:02+0900
+tags:
+- Codex
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta
+  title: Compaction Improvements
+  author: danielhanchen
+  publishedAt: 2026-12-21T22:07:47+0900
+  words: 688
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 컨텍스트 관리의 안정성이다. 이제 사용자는 자동 압축 임계값을 직접 설정할 수 있으며, 모델이 도구를 사용하거나 긴 답변을 생성할 때 컨텍스트 창이 가득 차더라도 오류 없이 대화를 이어갈 수 있다. 특히 압축 과정에서 사용자의 수정 사항이나 모델의 계획, 최신 도구 실행 결과 등을 유지하도록 개선되어 훨씬 매끄러운 작업이 가능해졌다.
+
+개발 환경과 사용자 편의성도 크게 강화되었다. 이제 macOS, Windows, Linux 환경에서 로컬에 로드된 모델을 Claude 데스크톱 앱에 연결하여 사용할 수 있다. 또한 `unsloth start doctor` 명령어를 통해 에이전트 설정과 컨텍스트 예산을 미리 점검할 수 있는 기능이 추가되었으며, API 연결을 통해 외부 클라우드 제공자의 모델을 활용하는 실험적인 기능도 포함되었다.
+
+성능 및 기능 측면에서도 유의미한 변화가 있다. Unsloth는 특정 하드웨어 환경에서 NemoChonk-Nano 및 Inkling-2-Mini 모델의 응답 속도가 대폭 향상되었다고 주장한다. 이 외에도 이미지와 비디오를 지원하는 파일 채팅 패널, Mac에서의 오디오 지원, 그리고 모호한 요청에 대해 모델이 질문을 던지는 팔로업 기능 등이 포함되었다. 이번 릴리스는 전체 업데이트 중 주요 기능 위주로 요약된 것이며, 세부적인 성능 수치나 기타 기능은 공식 문서를 참조해야 한다.
+
+---
+
+원문: [Compaction Improvements](https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta)

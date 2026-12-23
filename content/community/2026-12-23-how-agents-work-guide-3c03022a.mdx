@@ -1,0 +1,29 @@
+---
+title: 실제 오픈소스 코드로 분석한 AI 에이전트 설계 가이드
+category: community
+axis: agent
+format: explainer
+summary: AI 에이전트 개발 시 발생하는 컨텍스트 초과나 스트림 끊김 문제를 해결하기 위한 실무적인 대응 방안을 정리한 가이드다. 34개의 오픈소스 프로젝트와 PR을 분석하여 도출한 설계 사례와 플레이북을 제공한다.
+publishedAt: 2026-12-23T22:00:02+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/how-agents-work-ai-34/12933
+  title: How Agents Work – 오픈소스 AI 에이전트 34개의 설계 사례를 정리한 가이드와 스킬
+  author: Xnarin
+  publishedAt: 2026-12-22T13:42:14+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+컴퓨터공학 전공 학생인 저자가 AI 에이전트 개발 과정에서 마주치는 실제적인 기술적 난제들을 해결하기 위해 제작한 프로젝트다. 특히 컨텍스트가 가득 찼을 때의 요약 요청 실패나 스트림 중단 시 재시도 지점 선정과 같은 실무적인 고민을 해결하는 데 초점을 맞췄다.
+
+저자는 Cline과 Deep Agents 같은 프로젝트의 소스 코드를 분석하여, 추가 요약 호출을 피하거나 오래된 도구 호출 인자를 먼저 줄이는 등의 구체적인 구현 선택 사례를 정리했다. 이 자료는 19개의 챕터와 41개의 문제로 구성된 웹 가이드와 에이전트 설계 및 디버깅에 활용할 수 있는 스킬로 제공된다.
+
+저자는 이 가이드를 자신의 코드에 직접 적용하여 플레이북 기반의 집중 리뷰를 진행했으며, 스트림 종료 처리 오류와 같은 실제 문제를 발견하고 수정하는 과정을 공유했다. 분석된 코드 링크와 범위는 자동 검증되었으나 해석의 정확성은 사용자들의 피드백을 통해 보완될 예정이다.
+
+---
+
+원문: [How Agents Work – 오픈소스 AI 에이전트 34개의 설계 사례를 정리한 가이드와 스킬](https://discuss.pytorch.kr/t/how-agents-work-ai-34/12933)

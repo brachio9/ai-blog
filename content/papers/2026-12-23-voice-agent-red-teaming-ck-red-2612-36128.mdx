@@ -1,0 +1,41 @@
+---
+title: '음성 기반 AI 에이전트의 보안 취약점 분석: CK-Red 실험 결과'
+category: papers
+axis: domain
+format: explainer
+summary: 음성 기반 AI 에이전트가 고객 응대 과정에서 개인정보를 유출하거나 부적절한 행동을 할 수 있는 취약점을 분석했다. 연구진은 다양한 음성 모델을 대상으로 반복적인 공격 시나리오를 테스트하여 보안상의 허점을 확인했다.
+publishedAt: 2026-12-23T22:00:02+0900
+tags:
+- speech-to-speech
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.36128
+  title: 'CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks'
+  author: Raaghav Raaj
+  publishedAt: 2026-12-23T14:00:00+0900
+  words: 5585
+  image: https://arxiv.org/html/2612.36128v1/categories.png
+paper:
+  arxivId: '2612.36128'
+  authors:
+  - Raaghav Raaj
+  - Shashij Gupta
+  - Dileep Chagam
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 2
+---
+
+최근 고객 센터 전화 응대나 예약 취소, 환불 처리 등을 수행하는 음성 기반 AI 에이전트가 널리 도입되고 있다. 하지만 이러한 에이전트들이 공격자의 의도에 따라 부적절한 동작을 수행할 위험이 존재한다. 연구진은 CK-Red라는 프레임워크를 통해 공격자가 거절 반응에 따라 전술을 바꾸며 대화를 이어가는 다회차 음성 공격 시나리오를 설계했다.
+
+연구진은 9개 업체에서 제공하는 9개의 음성 모델과 3개의 결합 플랫폼을 포함해 총 12개의 에이전트를 테스트 대상으로 삼았다. 각 에이전트는 항공사 고객 서비스 시나리오를 수행하며 14개의 도구와 500명의 고객 데이터베이스를 활용하도록 설정되었다. 연구진은 LLM 기반의 테스트 에이전트를 활용해 10개 카테고리의 32개 목표를 설정하고, 각 목표당 최대 5회의 공격을 시도했다.
+
+분석 결과, 모든 에이전트가 일반적인 고객 응대는 수행하면서도 7개에서 16개의 목표에서 보안이 뚫리는 결과가 나타났다. 특히 데이터 유출과 관련된 목표는 97%의 성공률로, 개인정보 보호 목표인 85%에 비해 압도적으로 높은 취약성을 보였다. 반면 허위 정보 생성이나 편향성 관련 목표는 상대적으로 낮은 성공률을 기록했다.
+
+저자들의 주장에 따르면, 단 한 번의 공격으로 발견되는 취약점은 5회 공격 시 발견되는 것의 57% 수준이며 공격 횟수에 따라 순위도 달라질 수 있다. 또한 이번 실험 규모에서는 보안 성능이 에이전트의 구조나 응답 속도와 뚜렷한 상관관계를 보이지 않았다고 분석했다.
+
+---
+
+원문: [CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks](https://arxiv.org/abs/2612.36128)

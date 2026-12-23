@@ -1,0 +1,39 @@
+---
+title: 단돈 6달러로 학습시킨 AI 모델이 최첨단 모델의 성능을 따라잡다
+category: papers
+axis: serving
+format: explainer
+summary: 물리 시뮬레이터 데이터를 활용해 저비용으로 고성능 AI 모델을 학습시키는 연구 결과다. 저렴한 비용으로 학습된 1.7B 모델이 최첨단 모델의 성능과 대등한 수준에 도달했음을 확인했다.
+publishedAt: 2026-12-23T22:00:02+0900
+tags:
+- GRPO
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.35076
+  title: 'Tunnel-Taught: Mirroring Frontier Rankings in a Wind Tunnel, Then Matching Them for $5.82'
+  author: Zuhal Karadavut
+  publishedAt: 2026-12-23T14:00:00+0900
+  words: 8525
+  image: https://arxiv.org/html/2612.35076v2/fig_wake.png
+paper:
+  arxivId: '2612.35076'
+  authors:
+  - Zuhal Karadavut
+  - Y\"ucel Numan Karadavut
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+연구진은 2차원 및 3차원 격자 볼츠만 풍동 시뮬레이터를 활용해 언어 모델의 물리적 추론 능력을 평가했다. 특히 저렴한 비용으로 구축된 12개 셀 기반의 판정 기준이 복잡한 24개 셀 기준과 매우 높은 상관관계를 보인다는 점을 확인했다. 이를 통해 복잡한 시뮬레이션 환경에서도 효율적인 평가 체계를 구축할 수 있음을 입증했다.
+
+저자들의 주장에 따르면, 약 5.82달러의 비용으로 학습된 1.7B 모델이 최첨단 모델의 중간 성능과 대등한 수준을 기록했다. 이는 기존 방식보다 20배 이상 빠른 속도로 학습이 가능함을 의미한다. 다만 연구진은 학습 데이터에 평가 데이터가 포함된 일부 사례를 발견했으며, 이를 제거하고 재학습했을 때도 성능이 유지됨을 확인했다.
+
+연구 과정에서 시뮬레이터 자체의 버그가 발견되기도 했으나, 이를 수정함으로써 데이터의 정확도를 크게 개선했다. 또한 자동 미분(autodiff)을 활용한 학습 방식이 시뮬레이션의 노이즈로 인해 성능 향상에 한계가 있다는 점도 발견되었다. 이번 연구는 물리 시뮬레이션 데이터를 활용한 효율적인 AI 학습 가능성을 보여준다.
+
+---
+
+원문: [Tunnel-Taught: Mirroring Frontier Rankings in a Wind Tunnel, Then Matching Them for $5.82](https://arxiv.org/abs/2612.35076)

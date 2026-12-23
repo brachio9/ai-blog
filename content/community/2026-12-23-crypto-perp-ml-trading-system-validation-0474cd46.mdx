@@ -1,0 +1,32 @@
+---
+title: 딥러닝 트레이딩 시스템의 데이터 누수와 회계 오류 검증 프로젝트
+category: community
+axis: domain
+format: explainer
+summary: Linus-Ma는 딥러닝 기반 트레이딩 시스템에서 발생할 수 있는 데이터 누수와 회계 오류를 검증하기 위한 PyTorch 프로젝트를 공개했다. 이 프로젝트는 실제 매매 전략이 아닌 합성 데이터를 활용한 오프라인 리플레이 환경을 제공한다.
+publishedAt: 2026-12-23T22:00:02+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/cryptoperpml-pytorch/12909
+  title: 'CryptoPerpML: 딥러닝 트레이딩 시스템의 누수 검증과 부분 체결 회계를 합성 데이터로 실행하는 PyTorch 프로젝트'
+  author: 9bow
+  publishedAt: 2026-12-23T19:30:29+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/1/c/1cf3e7de25df3fe110cedecc7bec0576fe541fec_2_1028x637.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+Linus-Ma는 시계열 모델을 활용한 트레이딩 시스템을 구축할 때 백테스트 결과가 실제 계좌에서 재현되지 않는 원인으로 데이터 누수와 회계 오류를 지목한다. 특히 결정 시점에 아직 공개되지 않은 값이 입력에 포함되거나, 주문 수량의 부분 체결을 제대로 반영하지 못하는 문제가 수익률에 큰 영향을 미친다고 주장한다.
+
+CryptoPerpML은 이러한 문제를 해결하기 위해 수수료, 펀딩비, 불완전한 체결이 포트폴리오에 미치는 영향을 측정하는 도구다. 이 프로젝트는 실제 매매 전략이나 거래소 연동 코드를 포함하지 않으며, 대신 합성 데이터를 사용하여 시스템의 논리적 무결성을 검증하는 오프라인 리플레이 환경을 제공한다.
+
+공개된 코드는 PyTorch와 NumPy 등을 기반으로 하며, 데이터 생성부터 모델 학습, 리스크 검사, 원장 기록까지의 과정을 모듈화하여 포함하고 있다. 개발자는 이 프로젝트를 통해 시점 기준의 입력 구성과 워크 포워드 분할, 그리고 부분 체결이 두 장부에 기록되는 방식 등을 테스트하고 확인할 수 있다.
+
+참고로 프로젝트의 README에 포함된 수치와 결과는 모두 합성 데이터에서 도출된 것이며, 저자가 실제 시스템에서 측정한 운영 데이터는 외부에서 재확인할 수 없다. 또한 저자는 재배포 라이선스를 부여하지 않는다고 밝히고 있으므로, 코드를 사용하기 전에는 반드시 저자에게 확인이 필요하다.
+
+---
+
+원문: [CryptoPerpML: 딥러닝 트레이딩 시스템의 누수 검증과 부분 체결 회계를 합성 데이터로 실행하는 PyTorch 프로젝트](https://discuss.pytorch.kr/t/cryptoperpml-pytorch/12909)

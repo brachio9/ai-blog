@@ -1,0 +1,32 @@
+---
+title: 데이터 품질 관리, 왜 이렇게 어려운 걸까?
+category: news
+axis: agent
+format: explainer
+summary: 데이터 품질은 단순히 '좋고 나쁨'의 문제가 아니라 사용 목적에 맞는 적합성의 문제다. 당근은 데이터 품질을 체계적으로 관리하기 위해 6가지 품질 차원을 정의하고 이를 모니터링 시스템으로 구축했다.
+publishedAt: 2026-12-23T22:00:02+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4
+  title: Building a Data Monitoring System Where Anyone Can Create Monitors
+  author: Kyoung Ryul Park
+  publishedAt: 2026-12-22T10:52:09+0900
+  image: https://cdn-images-1.medium.com/max/1024/1*WBCx7ZHgjA4jl7HLq9fGOw.png
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+데이터 품질은 특정 목적을 위해 데이터를 얼마나 신뢰할 수 있는지를 의미한다. 이를 데이터 분야에서는 '사용 적합성(fitness for use)'이라고 부르는데, 동일한 데이터라도 분석 목적에 따라 품질 기준이 달라질 수 있다. 예를 들어 월간 트렌드를 파악하는 대시보드에서는 약간의 지연이 허용될 수 있지만, 실시간 정산이나 매출 집계에서는 단 하나의 데이터 누락도 허용되지 않는다.
+
+데이터 품질을 객관적으로 평가하기 위해서는 '데이터에 문제가 있는가?'라는 막연한 질문을 구체적인 쿼리로 변환해야 한다. 이를 위해 데이터 분야에서는 품질 차원(Quality dimensions)이라는 개념을 활용한다. 사용자 ID에 NULL 값이 있는지, 동일한 이벤트가 중복으로 들어오지는 않았는지, 전날 데이터가 정해진 시간 내에 모두 도착했는지와 같은 구체적인 질문으로 나누어 검증해야 한다.
+
+하지만 데이터 품질을 지속적으로 유지하는 것은 매우 어려운 일이다. 실제 사례로, 새로운 앱 버전 출시 후 12일 동안 특정 이벤트 데이터가 유실되었으나 파이프라인에 오류가 표시되지 않아 뒤늦게 발견된 적이 있다. 이처럼 데이터 품질은 단순히 기술적인 문제를 넘어, 데이터가 의도한 대로 흐르고 있는지 끊임없이 확인해야 하는 과제다.
+
+---
+
+원문: [Building a Data Monitoring System Where Anyone Can Create Monitors](https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4)

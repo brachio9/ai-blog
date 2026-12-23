@@ -1,0 +1,42 @@
+---
+title: 연속 학습에서 방향보다 중요한 것은 업데이트 스펙트럼의 용량이다
+category: papers
+axis: serving
+format: explainer
+summary: 기존의 연속 학습 방식은 업데이트 방향을 제한하는 데 집중했지만, 핵심은 업데이트 스펙트럼의 용량에 있다. 연구진은 방향 제약 없이 스펙트럼만 조절해도 성능이 유지됨을 확인하고 이를 활용한 SPAR 알고리즘을 제안했다.
+publishedAt: 2026-12-23T22:00:02+0900
+tags:
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.36720
+  title: Rethinking Directional Constraints in Continual Learning through Spectral Capacity
+  author: Longhua Li
+  publishedAt: 2026-12-23T14:00:00+0900
+  words: 14749
+paper:
+  arxivId: '2612.36720'
+  authors:
+  - Longhua Li
+  - Jiaze Xu
+  - Junhao Lv
+  - Wenxuan Zhu
+  - Lei Qi
+  - Xin Geng
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+기존의 부분 공간 기반 연속 학습 방법들은 서로 상충하는 방식으로 업데이트 방향을 제한해 왔다. 어떤 방식은 간섭을 줄이기 위해 작업별 업데이트를 직교하는 부분 공간으로 격리하고, 다른 방식은 전이를 촉진하기 위해 부분 공간을 공유하도록 유도한다. 하지만 두 방식 모두 일반적인 미세 조정과는 확연히 다른 업데이트 스펙트럼 패턴을 보인다는 공통점이 있다.
+
+연구진은 이러한 스펙트럼 효과를 분리하기 위해 방향 제약 대신 훈련 시점의 스펙트럼 제약을 도입하는 실험을 진행했다. 실험 결과, 방향을 제한하지 않고 스펙트럼만 일치시켜도 기존의 방향 제약 방식과 비슷하거나 오히려 더 나은 성능을 낼 수 있음을 확인했다. 특히 전체 스펙트럼을 정밀하게 맞출 필요 없이, LoRA 랭크와 같은 훈련 인자를 통해 스펙트럼 에너지와 유효 랭크를 조절하는 것만으로도 성능이 크게 개선된다는 사실을 발견했다.
+
+이러한 통찰을 바탕으로 연구진은 SPAR(Spectral Probing for Adaptive Rank)를 제안했다. 이 방법은 몇 번의 프로빙 업데이트를 통해 각 작업이 요구하는 스펙트럼 용량을 추정하고, 그에 맞춰 LoRA 랭크를 동적으로 할당한다. 저자들의 주장에 따르면, 이 단순한 스케줄러는 복잡한 방향 제약이나 보조 메커니즘 없이도 다양한 벤치마크에서 경쟁력 있거나 우수한 성능을 보여준다.
+
+---
+
+원문: [Rethinking Directional Constraints in Continual Learning through Spectral Capacity](https://arxiv.org/abs/2612.36720)

@@ -1,0 +1,33 @@
+---
+title: 코딩 에이전트가 하위 에이전트를 할당할 때 필요한 컨텍스트의 양
+category: community
+axis: vibe-coding
+format: explainer
+summary: Aptly 개발자는 코딩 에이전트가 하위 에이전트를 적절히 배정하기 위해 필요한 컨텍스트 수준에 대해 논의했다. 실험 결과에 따르면 작업 이름만으로는 정보가 부족할 수 있으며, 호출자가 추가 정보를 제공하는 것이 중요하다.
+publishedAt: 2026-12-23T22:00:02+0900
+tags:
+- Claude Code
+- Codex
+- MCP
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/aptly-when-a-coding-agent-has-enough-context-to-route-a-subagent/194414
+  title: 'Aptly: when a coding agent has enough context to route a subagent'
+  author: abruption
+  publishedAt: 2026-12-23T13:29:13+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Aptly 개발자는 Claude Code와 Codex에서 하위 에이전트 모델과 추론 수준을 추천하는 오픈소스 도구 Aptly를 유지 관리하고 있다. 이 도구는 OpenAI Decisions API를 사용하여 작업 설명을 분류하며, 호스트가 하위 에이전트를 실행할 때 모델과 권한 설정을 유지한다.
+
+개발자는 에이전트 라우터가 작업을 분류할 때 어느 정도의 컨텍스트가 필요한지 실험했다. 한국어 README를 영어 소스와 비교하는 작업을 테스트한 결과, 작업 이름만으로는 정보가 부족하다는 결과가 나왔다. 리포지토리와 파일 URL을 포함했을 때와 작업 요약을 포함했을 때의 결과가 동일하게 나타났으며, 이는 라우터가 판단을 유보하고 호출자에게 더 많은 컨텍스트를 요청하는 것이 중요하다는 점을 시사한다.
+
+실험에서 추천된 프로파일을 사용했을 때 API 비용이 약 52~58% 절감되는 것으로 나타났으나, 이는 단일 번역 검토 작업에 기반한 추정치이며 품질이나 일반적인 절감 효과를 보장하는 것은 아니다. 개발자는 에이전트 라우터를 구축할 때 기본 모델을 변경하기 위해 어떤 증거가 필요한지, 그리고 언제 추가 컨텍스트를 요청해야 하는지에 대해 질문을 던졌다.
+
+---
+
+원문: [Aptly: when a coding agent has enough context to route a subagent](https://discuss.huggingface.co/t/aptly-when-a-coding-agent-has-enough-context-to-route-a-subagent/194414)
