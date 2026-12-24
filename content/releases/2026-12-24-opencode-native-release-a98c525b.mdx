@@ -1,0 +1,34 @@
+---
+title: Rust로 구현된 OpenCode 전용 터미널 클라이언트 출시
+category: releases
+axis: vibe-coding
+format: explainer
+summary: OpenCode의 새로운 터미널 클라이언트인 opencode-native가 0.1.0-preview.8 버전으로 공개되었다. Rust로 개발된 이 클라이언트는 기존 TUI와 유사한 사용자 경험을 제공하며 서버를 내장하고 있다.
+publishedAt: 2026-12-24T22:00:01+0900
+tags:
+- OpenCode
+draft: false
+source:
+  url: https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.8
+  title: opencode-native 0.1.0-preview.8
+  author: github-actions[bot]
+  publishedAt: 2026-12-22T22:31:20+0900
+  words: 794
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 Subagents 팝업 내의 코드 실행 및 뷰어 개선이다. 이제 코드 모드 스크립트가 실행될 때 해당 세션 아래에 인라인으로 표시되며, 엔터 키를 눌러 전체 실행 뷰어를 확인하거나 단축키를 통해 스크립트 중단 및 작업 관리가 훨씬 매끄러워졌다.
+
+또한 내부적인 작업 추적 및 동기화 로직이 개선되었다. Held subagent 작업이 자식 실행 종료 시까지 활성 상태를 유지하도록 유지되며, LiteLLM 게이트웨이의 플래그와 타입 정의가 최신화되었다. 서버 버전 역시 2.6.7로 업데이트되어 안정성을 높였다.
+
+현재 이 소프트웨어는 프리뷰 단계로 Linux x64 환경에서 테스트를 마쳤으며, macOS와 Windows, Linux arm64용 빌드도 제공된다. 사용자는 기존 설치 파일이 있는 경우 `opencode-native update` 명령어를 통해 간편하게 업데이트할 수 있다.
+
+이번 릴리스 노트에는 많은 변경 사항이 포함되어 있으나, 위 내용은 핵심적인 기능 개선과 안정성 업데이트를 중심으로 요약한 것이다. 전체 변경 사항은 공식 저장소의 릴리스 노트를 확인해야 한다.
+
+---
+
+원문: [opencode-native 0.1.0-preview.8](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.8)

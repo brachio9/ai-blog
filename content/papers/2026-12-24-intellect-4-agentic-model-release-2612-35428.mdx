@@ -1,0 +1,78 @@
+---
+title: 에이전트 업무 수행 능력을 극대화한 284B 파라미터 모델 INTELLECT-4 공개
+category: papers
+axis: agent
+format: explainer
+summary: DeepSeek-V4-Flash-Base를 기반으로 한 대규모 에이전트 특화 모델 INTELLECT-4가 공개되었다. 이 모델은 데이터 생성부터 강화 학습까지 통합된 스택을 통해 에이전트 작업에 최적화된 성능을 보여준다.
+publishedAt: 2026-12-24T22:00:01+0900
+tags:
+- fine-tuning
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.35428
+  title: Intellect-4
+  author: Prime Intellect Team
+  publishedAt: 2026-12-21T09:00:00+0900
+  words: 29935
+  image: https://arxiv.org/html/2612.35428v2/figures/prime-intellect-butterfly.png
+paper:
+  arxivId: '2612.35428'
+  authors:
+  - Prime Intellect Team
+  - Konstantin Ntounas
+  - Mika Senghaas
+  - Daniel Auras
+  - Phi Nguyen
+  - Fares Obeid
+  - Garrett Goon
+  - Florian Brand
+  - Seth Karten
+  - Sebastian Müller
+  - Elie Bakouch
+  - Mario Sieg
+  - Alex Zhang
+  - Radhika Gaonkar
+  - Eli Gottlieb
+  - Kyle Wong
+  - Parker Pettit
+  - Anirudh Ravichandran
+  - Brendan Rappazzo
+  - Ilija Lichkovski
+  - Hubert Pyskło
+  - Christian Reetz
+  - Will Brown
+  - Damian Barabonkov
+  - Stu Cao
+  - Andrew Kirillov
+  - Simon Kirsten
+  - Aiman Ismail
+  - Sai Krishna
+  - Scott Cabrinha
+  - Minh Hoang
+  - Kevin Thomas
+  - Chi McIsaac
+  - Jannik Straube
+  - Johannes Hagemann
+  - Vincent Weisser
+  - Sami Jaghouar
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 35
+---
+
+INTELLECT-4는 단순한 모델 업데이트를 넘어 데이터 생성, 지도 학습, 비동기 강화 학습 및 평가를 아우르는 통합 스택을 통해 개발되었다. 저자들은 이 모델이 복잡한 에이전트 업무를 수행할 때 필요한 환경과 인프라를 공동 설계함으로써 성능을 끌어올렸다고 설명한다.
+
+이 모델은 prime-agent 환경에서 기본적으로 재귀적 언어 모델(RLM)로 작동하도록 훈련되었다. 이를 통해 파이썬 코드를 지속적인 커널에서 작성하고, 코드에서 도구를 호출하며, 컨텍스트를 압축하거나 하위 작업을 서브 에이전트에게 위임하는 등의 복잡한 동작이 가능하다.
+
+저자들의 주장에 따르면 INTELLECT-4는 14개의 에이전트 벤치마크에서 동일한 베이스 모델을 사용한 DeepSeek-V4-Flash-0731보다 13개 항목에서 우수한 성능을 보였다. 또한 6개의 오픈 웨이트 모델 중 종합 1위를 차지했으며, 추론 비용 대비 성능 측면에서도 최적의 효율을 보여준다고 주장한다.
+
+실험 결과에 따르면 모델 가중치를 고정한 상태에서 모델-하네스 공동 학습을 진행했을 때, 외부 하네스를 사용하는 것보다 prime-agent 내부에서 RLM으로 실행하는 것이 비용 대비 통과율 측면에서 더 높은 성과를 냈다고 한다.
+
+---
+
+원문: [Intellect-4](https://huggingface.co/papers/2612.35428)

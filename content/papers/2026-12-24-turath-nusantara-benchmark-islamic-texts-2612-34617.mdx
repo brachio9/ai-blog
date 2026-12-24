@@ -1,0 +1,39 @@
+---
+title: 동남아시아 이슬람 고전 문헌의 복잡한 문자와 성조를 해결하는 새로운 벤치마크
+category: papers
+axis: domain
+format: explainer
+summary: 동남아시아 이슬람 전통 문헌의 복잡한 다국어 및 다중 문자를 정확하게 처리하기 위한 새로운 벤치마크와 도구가 공개되었다. 기존 LLM이 겪던 유니코드 충돌과 성조 오류를 해결하기 위해 신경-심볼릭(Neuro-Symbolic) 접근 방식을 도입했다.
+publishedAt: 2026-12-24T22:00:01+0900
+tags:
+- neuro-symbolic
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.34617
+  title: 'Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul'
+  author: Ridlo Abelian
+  publishedAt: 2026-12-21T09:00:00+0900
+  words: 2441
+paper:
+  arxivId: '2612.34617'
+  authors:
+  - Ridlo Abelian
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 0
+---
+
+동남아시아의 이슬람 전통 문헌은 고전 아랍어, 자바/순다/마두라의 아크사라 페곤, 말레이 아크사라 자위 등 다양한 언어와 문자가 혼재되어 있다. 하지만 기존의 대규모 언어 모델(LLM)은 이러한 문헌 체계를 개별적인 영역으로 파편화하여 인식하며, 특히 유니코드 16.0 표준에서 발생하는 문자의 충돌이나 성조(Tashkeel) 처리에서 심각한 오류를 일으킨다.
+
+연구진은 이러한 문제를 해결하기 위해 4개 트랙으로 구성된 240개의 항목을 포함하는 'Turath-Nusantara v0.2' 벤치마크를 구축했다. 이 벤치마크는 단순한 데이터셋을 넘어 독립적인 심볼릭 툴킷과 신경-심볼릭 가드(Guarded Auto-Tashkeel) 파이프라인을 포함하여, 모델이 문자를 왜곡하거나 잘못된 자음을 생성하는 문제를 방지하도록 설계되었다.
+
+저자들의 주장에 따르면, 순수 LLM 모델을 사용하여 테스트했을 때 정확도는 매우 낮은 수준에 머물렀다. 특히 유니코드 스크립트 정규화와 자음 환각 현상이 빈번하게 발생했다. 그러나 연구진이 제안한 신경-심볼릭 가드를 통합했을 때, 정확도는 대폭 상승했으며 자음의 무결성을 100% 확보하고 오류율을 유의미하게 낮출 수 있었다고 주장한다.
+
+---
+
+원문: [Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul](https://huggingface.co/papers/2612.34617)

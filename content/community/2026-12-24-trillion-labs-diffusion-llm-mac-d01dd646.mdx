@@ -1,0 +1,30 @@
+---
+title: 맥북에서 실행 가능한 4B 디퓨전 LLM 모델과 trida-stack 공개
+category: community
+axis: serving
+format: explainer
+summary: 트릴리온랩스가 Qwen 기반의 AR 모델을 디퓨전 LLM으로 변환하고 서빙할 수 있는 trida-stack을 오픈소스로 공개했다. 이 프로젝트는 4B 규모의 모델을 활용하며 로컬 환경에서의 실행에 최적화되어 있다.
+publishedAt: 2026-12-24T22:00:01+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/4b-llm-trida-stack/12953
+  title: 맥북에서도 돌아가는 4B 디퓨전 LLM, 학습부터 서빙까지 (trida-stack)
+  author: Luke_Kim
+  publishedAt: 2026-12-23T15:52:33+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/8/8/88a7ed815b627648a0e66df47e72b98de80ebc98_2_695x347.png
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+트릴리온랩스는 Qwen 기반의 자기회귀(Autoregressive) 모델을 블록 디퓨전(Block-diffusion) LLM으로 변환하고 이를 서빙하기 위한 trida-stack을 공개했다. 이 프로젝트는 모델의 학습부터 서빙까지 아우르는 통합적인 환경을 제공한다.
+
+해당 모델은 4B 규모로 제작되어 가벼운 특징을 가진다. 트릴리온랩스는 8비트 양자화를 적용할 경우 메모리 16GB 수준의 M 시리즈 맥에서도 구동이 가능하다고 주장한다. 이는 개인용 기기에서도 충분히 활용 가능한 수준이다.
+
+사용자는 맥에서 서버를 실행한 뒤 주소를 입력하는 것만으로 Hermes Agent에 모델을 바로 연결할 수 있다. 트릴리온랩스는 관련 설정 방법을 포함하여 로컬 환경에서의 활용성을 강조했다.
+
+---
+
+원문: [맥북에서도 돌아가는 4B 디퓨전 LLM, 학습부터 서빙까지 (trida-stack)](https://discuss.pytorch.kr/t/4b-llm-trida-stack/12953)

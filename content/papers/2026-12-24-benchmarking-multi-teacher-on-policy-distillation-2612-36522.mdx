@@ -1,0 +1,49 @@
+---
+title: 여러 전문가 모델을 하나로 합치는 MOPD 기술의 실질적 성능 비교
+category: papers
+axis: serving
+format: explainer
+summary: 다양한 전문성을 가진 교사 모델을 하나의 학생 모델로 통합하는 MOPD 방식의 성능을 체계적으로 벤치마킹했다. 연구 결과, 단순한 목적 함수만으로도 높은 정확도에 도달하지만 학습 속도와 안정성 측면에서는 큰 차이가 존재한다.
+publishedAt: 2026-12-24T22:00:01+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.36522
+  title: Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation
+  author: Linhao Zhong
+  publishedAt: 2026-12-22T09:00:00+0900
+  words: 114694
+paper:
+  arxivId: '2612.36522'
+  authors:
+  - Linhao Zhong
+  - Huanyi Zheng
+  - Liyang Li
+  - Xuehao Wang
+  - Duochao Shi
+  - Haokai Zhang
+  - Jiuhe Shu
+  - Xiaoman Li
+  - Hao Chen
+  - Jingdong Chen
+  - Chunhua Shen
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 3
+  popularity:
+    kind: hf-upvotes
+    count: 13
+---
+
+최근 대규모 언어 모델의 사후 학습에서 여러 전문 분야의 교사 모델을 하나의 학생 모델로 통합하는 MOPD 방식이 주목받고 있다. 하지만 기존 연구들은 단일 교사 설정에 치중되어 있거나, 서로 다른 데이터 혼합 및 프로토콜을 사용하여 비교가 어려웠다. 이를 해결하기 위해 연구진은 6개 도메인과 3가지 모델 크기를 대상으로 10개의 대표적인 방법을 벤치마킹했다.
+
+저자들의 주장에 따르면, 표준적인 OPD 목적 함수를 사용한 기본적인 MOPD만으로도 교사 모델들의 통합 결과에 근접하는 정확도를 확보할 수 있어 추가적인 정확도 개선 여지는 제한적이다. 그러나 최종 점수가 비슷하더라도 학습 수렴 속도, 훈련 안정성, 그리고 다중 교사 활용 시 발생하는 계산 비용 측면에서는 모델마다 상당한 차이가 발생한다.
+
+특히 단일 턴 성능에서는 유사한 결과를 보이지만, 다중 턴이 필요한 에이전트 작업에서는 모델 간의 성능 차이가 극명하게 갈리며 성능 저하가 심하게 나타나는 특징이 확인되었다. 연구진은 연구자들이 단일 교사 설정을 넘어 실질적인 MOPD 연구에 집중할 수 있도록 모든 코드와 전문 교사 모델, 평가 파이프라인을 공개할 예정이다.
+
+---
+
+원문: [Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation](https://huggingface.co/papers/2612.36522)
