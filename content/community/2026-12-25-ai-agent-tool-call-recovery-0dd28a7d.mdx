@@ -1,0 +1,31 @@
+---
+title: AI 에이전트가 도구 실행 결과 확인을 못 할 때 어떻게 대응해야 할까?
+category: community
+axis: agent
+format: explainer
+summary: BrapAI 유지관리자는 도구 호출 후 에이전트가 중단되었을 때 발생하는 상태 불일치 문제를 해결하기 위한 실험을 진행 중이다. 단순히 재시도하는 대신 불확실한 결과를 명시적으로 처리하는 방식을 제안한다.
+publishedAt: 2026-12-25T22:00:03+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/what-should-an-ai-agent-do-when-a-tool-call-loses-its-receipt-a-local-brapai-recovery-test/194554
+  title: What should an AI agent do when a tool call loses its receipt? A local BrapAI recovery test
+  author: sadityac
+  publishedAt: 2026-12-25T21:39:42+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+BrapAI 유지관리자는 에이전트가 도구 호출을 보낸 직후 중단될 경우, 재시작된 워커가 해당 요청을 목적지가 실제로 수신했는지 로컬 상태만으로 판단할 수 없다는 문제를 지적한다. 단순히 고유 키를 사용하는 방식은 수신 측에서 이를 준수할 때만 유효하기 때문에, 무조건적인 재시도보다는 불확실한 결과를 명시적으로 다루는 방식을 실험하고 있다.
+
+이 실험은 BrapAI의 Python v0.2.1 개발자 프리뷰에 포함된 로컬 데모를 통해 확인 가능하다. 이 데모는 외부 API나 서비스 없이도 시뮬레이션된 중단 상황에서 작업을 재개하고 차단된 이메일과 로컬 감사 보고서를 생성하는 과정을 보여준다.
+
+작성자는 실제 서비스 환경에서 수신 확인이 누락되었을 때 재시도 여부를 결정하기 위해 어떤 독립적인 증거를 사용하는지 질문하며, 해당 실험의 재현 가능성을 공유했다.
+
+---
+
+원문: [What should an AI agent do when a tool call loses its receipt? A local BrapAI recovery test](https://discuss.huggingface.co/t/what-should-an-ai-agent-do-when-a-tool-call-loses-its-receipt-a-local-brapai-recovery-test/194554)

@@ -1,0 +1,30 @@
+---
+title: 하루 5만 개의 Spark 애플리케이션을 효율적으로 관리하는 법
+category: news
+axis: serving
+format: explainer
+summary: 당근의 데이터 전송 플랫폼은 다양한 데이터 소스를 처리하며 하루 5만 개 이상의 Spark 애플리케이션을 실행한다. 하지만 개별 작업의 성공 여부만으로는 실제 리소스 사용 효율을 파악하기 어렵다는 문제를 발견했다.
+publishedAt: 2026-12-25T22:00:03+0900
+draft: false
+source:
+  url: https://medium.com/daangn/%ED%95%98%EB%A3%A8-5%EB%A7%8C-%EA%B0%9C%EC%9D%98-spark-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B3%A0-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0-16ecf72037a4?source=rss----4505f82a2dbd---4
+  title: 하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기
+  author: Haram Lee
+  publishedAt: 2026-12-24T17:29:23+0900
+  image: https://cdn-images-1.medium.com/max/1024/1*c_ZsB5E4vRZ6fWbXOKTBhg.png
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: low
+  crossSources: 1
+---
+
+당근의 데이터 전송 플랫폼(DT Platform)은 다양한 DB와 소스에서 데이터를 BigQuery로 옮기는 역할을 수행한다. 플랫폼이 확장되면서 데이터 전송 단위가 세분화되었고, 그 결과 하루에 약 5만 7천 개의 Spark 애플리케이션이 실행되는 규모에 이르렀다. 각 테이블이나 스트림마다 독립적인 리소스를 할당할 수 있게 되었지만, 정작 실제 실행 기록을 바탕으로 설정이 적절한지 검증하는 모니터링 체계는 부족한 상황이었다.
+
+운영 과정에서 특정 애플리케이션이 할당된 리소스 대비 매우 낮은 점유율을 보이는 사례가 발견되었다. 데이터 전송 자체는 성공하더라도 리소스 효율이 극도로 낮은 경우가 있었으며, 이는 단순히 성공 여부만 확인해서는 파악하기 어려운 문제였다. 특히 Airflow에서는 성공으로 표시되더라도 실제로는 메모리 부족(OOM)으로 인해 재시도되어 완료된 사례도 존재했다.
+
+데이터의 크기와 분포는 끊임없이 변하기 때문에 단 한 번의 수동 최적화로는 한계가 있다. 따라서 개별 실행을 일일이 확인하는 방식에서 벗어나, 성공한 작업을 포함한 전체 실행 기록을 기반으로 리소스 사용 효율을 지속적으로 관측하고 개선할 수 있는 체계적인 접근이 필요하다.
+
+---
+
+원문: [하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기](https://medium.com/daangn/%ED%95%98%EB%A3%A8-5%EB%A7%8C-%EA%B0%9C%EC%9D%98-spark-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B3%A0-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0-16ecf72037a4?source=rss----4505f82a2dbd---4)

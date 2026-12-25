@@ -1,0 +1,32 @@
+---
+title: 하루 5만 건의 Spark 애플리케이션을 효율적으로 관리하는 방법
+category: news
+axis: serving
+format: explainer
+summary: 당근은 데이터 이동 플랫폼을 통해 하루 5만 개 이상의 Spark 애플리케이션을 실행한다. 대규모 데이터를 처리하며 발생하는 리소스 낭비 문제를 발견하고 이를 개선하기 위한 모니터링 체계를 구축했다.
+publishedAt: 2026-12-25T22:00:03+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://medium.com/daangn/how-we-monitor-and-optimize-50-000-spark-applications-a-day-8d8cce79f2e7?source=rss----4505f82a2dbd---4
+  title: How We Monitor and Optimize 50,000 Spark Applications a Day
+  author: Haram Lee
+  publishedAt: 2026-12-24T17:29:56+0900
+  image: https://cdn-images-1.medium.com/max/1024/1*c_ZsB5E4vRZ6fWbXOKTBhg.png
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: low
+  crossSources: 1
+---
+
+당근의 데이터 이동 플랫폼(DT Platform)은 다양한 서비스의 데이터를 BigQuery로 옮기는 역할을 수행한다. 현재 운영 환경과 테스트 환경을 포함해 400개 이상의 파이프라인을 관리하고 있으며, 데이터 소스에 따라 독립적인 리소스 설정을 지원한다.
+
+대규모 데이터를 처리하는 과정에서 특정 애플리케이션이 20개의 익스큐터(executor)를 할당받았음에도 단 하나의 태스크만 실행되는 사례를 발견했다. 이는 할당된 코어 시간의 단 4%만 사용되었음을 의미하며, 데이터가 성공적으로 도착했다는 결과만 확인해서는 놓칠 수 있는 리소스 낭비 사례다.
+
+당근은 이러한 리소스 유휴 상태를 파악하기 위해 실행 이력을 분석하고 모니터링 시스템을 구축했다. 특히 데이터베이스 전체를 한 번에 옮기던 기존 방식에서 테이블 단위로 작업을 분리하여 실행함으로써, 각 테이블의 특성에 맞춰 리소스를 최적화할 수 있는 구조로 개선했다.
+
+---
+
+원문: [How We Monitor and Optimize 50,000 Spark Applications a Day](https://medium.com/daangn/how-we-monitor-and-optimize-50-000-spark-applications-a-day-8d8cce79f2e7?source=rss----4505f82a2dbd---4)

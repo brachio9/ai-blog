@@ -1,0 +1,36 @@
+---
+title: 방대한 데이터 없이도 구현하는 실시간 양방향 대화 AI 모델
+category: papers
+axis: voice
+format: explainer
+summary: 새로운 언어에서 양방향 대화 모델을 구축할 때 필요한 방대한 양의 2채널 녹음 데이터 대신 웹상의 분리된 오디오를 활용하는 방법이 제시되었다. 연구진은 이를 통해 힌디어 기반의 77억 파라미터 모델인 Manushya-7B를 성공적으로 학습시켰다.
+publishedAt: 2026-12-25T22:00:03+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.40799
+  title: 'Manushya-7B: Full-Duplex Spoken Dialogue in Hindi'
+  author: Indrayudh Mandal
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 6022
+paper:
+  arxivId: '2612.40799'
+  authors:
+  - Indrayudh Mandal
+  - Vandan Raval
+  - Mayank Singh
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+기존의 양방향 대화(Full-duplex) 음성 모델은 새로운 언어에 적용할 때 수천 시간 분량의 고품질 2채널 대화 데이터가 필요했다. 하지만 이번 연구에서는 화자가 분리된 웹 오디오를 주요 학습 소스로 활용하여 데이터 확보의 한계를 극복했다. 연구진은 유튜브의 크리에이티브 커먼즈 라이선스 영상을 활용해 약 16,503시간 분량의 힌디어 대화 데이터를 구축했다.
+
+연구진은 이 데이터를 바탕으로 Moshi 구조를 활용한 77억 파라미터 규모의 Manushya-7B 모델을 개발했다. 이 모델은 단일 노드에서 약 600 H200 GPU 시간을 투입해 학습되었으며, 기존의 공개 모델인 Human-1과 비교 실험을 진행했다. 저자들의 주장에 따르면 Manushya-7B는 백채널 테스트에서 95.0%의 성공률을 기록하며 사용자가 대화의 주도권을 유지하는 데 더 유리한 것으로 나타났다.
+
+또한 저자들은 이 모델이 휴지기 처리와 스크립트 기반의 서비스 호출 답변 품질에서 더 높은 점수를 받았다고 주장한다. 연구진은 모델 가중치와 학습 데이터의 일부, 그리고 데이터 구축 파이프라인을 공개하여 관련 연구를 지원한다.
+
+---
+
+원문: [Manushya-7B: Full-Duplex Spoken Dialogue in Hindi](https://arxiv.org/abs/2612.40799)

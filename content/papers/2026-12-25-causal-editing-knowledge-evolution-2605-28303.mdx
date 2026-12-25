@@ -1,0 +1,46 @@
+---
+title: LLM 지식 편집에서 발생하는 자기부정 문제와 인과적 해결책
+category: papers
+axis: serving
+format: explainer
+summary: 기존의 지식 편집 방식은 모델이 가진 기존 지식과 충돌하여 자기부정 현상을 일으킨다. 본 논문은 이를 해결하기 위해 단순 사실 교정이 아닌 인과적 서사를 활용한 CODE 프레임워크를 제안한다.
+publishedAt: 2026-12-25T22:00:03+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2605.28303
+  title: 'From Fact Overwriting to Causal Editing: Knowledge Evolution via On-Policy Self-Distillation'
+  author: Shuaike Li
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 19398
+  image: https://arxiv.org/html/2605.28303v2/case_study_schizophrenia.png
+paper:
+  arxivId: '2605.28303'
+  authors:
+  - Shuaike Li
+  - Xianquan Wang
+  - Kai Zhang
+  - Jiachen Liu
+  - Shengpeng Mo
+  - Yupeng Han
+  - Lu Pan
+  - Ke Zeng
+  - Xunliang Cai
+  - Jiaye Lin
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+현재의 지식 편집(Knowledge Editing)은 대규모 언어 모델을 독립적인 데이터베이스로 취급하여 개별 사실을 강제로 주입하는 방식을 취한다. 하지만 이러한 방식은 모델이 이미 보유한 기존 지식과 충돌을 일으키며, 모델이 새로 주입된 정보를 부정하는 '인식적 부조화' 문제를 야기한다. 저자들은 이를 단순한 알고리즘 노이즈가 아닌 시스템적 한계로 정의하며, 실험을 통해 높은 자기부정 비율을 확인했다.
+
+실제 세상의 지식은 인과관계에 기반하여 형성되므로, 지식 업데이트를 명확한 인과적 서사에 기반하여 수행하면 이러한 충돌을 억제할 수 있다. 이를 위해 저자들은 인과적 부트스트래핑과 비대칭 온폴리시 증류를 결합하여 모델 파라미터에 인과 논리를 통합하는 CODE 프레임워크를 제안한다.
+
+저자들의 주장에 따르면 CODE는 LLaMA-3.1과 Qwen-2.5 모델에서 자기부정률을 1.8%까지 낮추는 동시에 높은 다단계 추론 정확도를 확보한다. 또한 단순한 표면적 암기가 아니라 모델이 인과관계를 실제로 내재화했음을 입증하며, 개별 사실의 덮어쓰기를 일관성 있는 지식 진화로 끌어올린다.
+
+---
+
+원문: [From Fact Overwriting to Causal Editing: Knowledge Evolution via On-Policy Self-Distillation](https://arxiv.org/abs/2605.28303)

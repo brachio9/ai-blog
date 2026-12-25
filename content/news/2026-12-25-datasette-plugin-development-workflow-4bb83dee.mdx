@@ -1,0 +1,30 @@
+---
+title: Datasette 플러그인 개발부터 배포까지의 워크플로우
+category: news
+axis: vibe-coding
+format: explainer
+summary: Simon Willison이 Datasette 플러그인을 구축하고 배포하는 전체 과정을 공유한다. 그는 전용 템플릿과 GitHub Actions, 그리고 Claude Code를 활용하는 방식을 설명한다.
+publishedAt: 2026-12-25T22:00:03+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://simonwillison.net/2026/Dec/25/building-datasette-plugins/
+  title: How I build and release Datasette plugins (Datasette Advent Day 25)
+  publishedAt: 2026-12-25T20:31:54+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+Simon Willison은 Datasette 플러그인을 제작하고 배포하는 자신의 전체 프로세스를 공개했다. 이번 포스팅에서는 특히 `datasette-sparklines` 플러그인을 예시로 들어 실제 개발 과정을 설명한다.
+
+그는 플러그인 개발을 위해 `datasette-plugin` 쿠키커터 템플릿을 기반으로 작업하며, 배포 과정에서는 GitHub Actions를 활용한다. 또한 개발 과정에서 Claude Code의 도움을 받았음을 밝히고 있다.
+
+이번에 소개된 `datasette-sparklines` 플러그인은 JSON 숫자 배열을 인라인 차트로 변환해주는 도구다. 이 플러그인은 현재 PyPI에 등록되어 있으며 Datasette Lite에서도 사용해 볼 수 있다.
+
+---
+
+원문: [How I build and release Datasette plugins (Datasette Advent Day 25)](https://simonwillison.net/2026/Dec/25/building-datasette-plugins/)

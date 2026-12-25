@@ -1,0 +1,39 @@
+---
+title: LLM 반복 구조에서 KV 캐시 재사용 시 발생하는 읽기-쓰기 간섭 문제
+category: papers
+axis: serving
+format: explainer
+summary: 루프 구조의 트랜스포머 모델에서 KV 캐시를 재사용할 때 읽기와 쓰기 역할이 충돌하는 현상을 분석했다. 특정 정책이 읽기에는 뛰어나지만 쓰기에는 부적합할 수 있음을 실험으로 확인했다.
+publishedAt: 2026-12-25T22:00:03+0900
+tags:
+- vLLM
+- KV cache
+- MMLU
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.41143
+  title: 'Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models'
+  author: Mengqi Li
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 45146
+paper:
+  arxivId: '2612.41143'
+  authors:
+  - Mengqi Li
+  - Xiao Li
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+루프형 트랜스포머는 토큰당 여러 번의 패스를 거치며 매번 새로운 키와 값(KV)을 기록한다. 이 과정에서 이전 패스의 데이터를 읽고 현재 상태를 전달하기 때문에, 버려지는 패스조차 이후의 쓰기 작업에 영향을 미친다. 이는 모델이 캐시를 읽는 능력과 캐시를 구축하는 능력이 서로 결합되어 있음을 의미한다.
+
+연구진은 고정된 모델에서 읽기와 쓰기 역할을 분리하여 실험했다. 저자들의 주장에 따르면, 특정 모델에서 읽기 성능이 우수한 정책이 쓰기 성능은 떨어질 수 있음이 확인되었다. 또한 한 정책의 쓰기 결과와 다른 정책의 읽기 조합이 개별 정책보다 나은 성능을 보이기도 하며, 읽히지 않은 패스에서 발생한 변화가 최종 생성과 대화에 영향을 미친다는 점을 발견했다.
+
+연구팀은 읽기 의존성을 추적하여 프리필(prefill)의 핵심 경로를 파악하고, 복사 범위와 프리픽스 클래스를 정의했다. 이를 바탕으로 vLLM 시스템에 클래스 기반 프리픽스를 도입하여 데이터 오염을 방지하고, 특정 조건에서 프리필 시간을 단축하는 결과를 얻었다. 또한 읽기 전용 터미널 재사용(RTR-RO) 방식을 통해 학습된 깊이의 프리픽스를 공유하며 더 빠른 프리필 성능을 확보할 수 있음을 확인했다.
+
+---
+
+원문: [Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models](https://arxiv.org/abs/2612.41143)

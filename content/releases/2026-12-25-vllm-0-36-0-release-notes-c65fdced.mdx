@@ -1,0 +1,40 @@
+---
+title: 'vLLM 0.36.0 업데이트: 멀티모달 지원 확대와 NVIDIA/AMD 성능 최적화'
+category: releases
+axis: serving
+format: explainer
+summary: vLLM 0.36.0 버전은 Qwen4 MoE 및 Molmo3와 같은 새로운 모델과 멀티모달 지원을 대폭 강화했다. 특히 NVIDIA와 AMD 환경에서 추론 처리량과 지연 시간을 개선하기 위한 핵심 커널 최적화가 포함되었다.
+publishedAt: 2026-12-25T22:00:03+0900
+tags:
+- Claude Code
+- vLLM
+- quantization
+- LoRA
+- speculative decoding
+- KV cache
+- ASR
+draft: false
+source:
+  url: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
+  title: v0.36.0
+  author: khluu
+  publishedAt: 2026-12-25T19:21:27+0900
+  words: 4418
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 릴리스에서 가장 눈에 띄는 변화는 광범위한 모델 지원과 멀티모달 기능의 확장이다. Qwen4 MoE를 NVIDIA, AMD ROCm, Intel XPU 환경에서 사용할 수 있게 되었으며, Molmo3 및 다양한 음성 인식 모델과 임베딩 모델에 대한 지원이 추가되었다. 이는 다양한 하드웨어 가속기에서 최신 모델을 더 유연하게 구동할 수 있음을 의미한다.
+
+성능 측면에서는 NVIDIA Hopper 아키텍처를 활용한 최적화가 대폭 강화되었다. GLM-5.3-Flash 모델의 경우 특정 디코딩 최적화를 통해 전체 처리량이 약 11.8~12.0% 향상되었다고 발표되었으며, Qwen4Exp 및 Kimi K3 모델에 대한 전용 커널 최적화도 포함되었다. 또한 Triton 기반의 샘플러 속도를 약 3배 향상시키는 등 전반적인 추론 효율성을 높이는 작업이 진행되었다.
+
+AMD ROCm 사용자들을 위한 업데이트도 활발하다. ROCm 10.1 이미지 업그레이드와 더불어 DeepSeek-V4.1-Flash 모델의 FP8 KV 캐시 활용 및 DSpark 드래프트 융합을 통한 성능 개선이 이루어졌다. 특히 MI350/MI355 하드웨어에서 NVFP4 기반의 디코딩과 인덱스 최적화가 적용되어 AMD 환경에서의 추론 성능이 강화되었다.
+
+마지막으로 사용자 경험과 편의성을 위한 API 및 프런트엔드 개선이 포함되었다. Anthropic 스타일의 `/v1/messages` 엔드포인트 지원과 도구 호출(tool_call) 관련 기능이 추가되었으며, KV 캐시 크기 조절 및 워밍업 기능 등 운영 효율을 높이는 기술적 개선이 함께 포함되었다. 이번 업데이트는 방대한 양의 커밋을 포함하고 있으므로 모든 변경 사항을 확인하기보다는 주요 성능 개선 사항 위주로 확인하는 것이 좋다.
+
+---
+
+원문: [v0.36.0](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
