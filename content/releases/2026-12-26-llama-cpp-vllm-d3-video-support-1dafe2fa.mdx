@@ -1,0 +1,32 @@
+---
+title: 'llama.cpp 업데이트: vllm-d3를 통한 비디오 처리 지원'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리즈에서는 vllm-d3를 활용한 비디오 읽기 기능이 추가되었다. 이번 업데이트를 통해 /v1/systemone 엔드포인트에서 비디오 데이터를 처리할 수 있게 되었다.
+publishedAt: 2026-12-26T22:00:02+0900
+tags:
+- vLLM
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13707
+  title: b13707
+  author: github-actions[bot]
+  publishedAt: 2026-12-25T08:19:03+0900
+  words: 722
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 llama.cpp b13707 릴리즈에서 가장 주목할 만한 변화는 서버 측의 비디오 처리 능력 강화다. vllm-d3를 활용하여 /v1/systemone 경로에서 비디오를 읽어오는 기능이 새롭게 도입되었다.
+
+기술적으로는 vllm-d3의 비디오 제한 사항을 하드코딩하여 구현되었으며, 별도의 새로운 gguf 메타데이터 추가 없이도 작동하도록 설계되었다. 이는 멀티모달 데이터를 처리하는 과정에서 효율성을 높이기 위한 조치로 풀이된다.
+
+이번 업데이트는 다양한 하드웨어 환경을 지원한다. macOS Apple Silicon, Linux CPU 및 GPU(CUDA, Vulkan, ROCm 등), 그리고 OpenVINO와 SYCL 환경을 포함한 다양한 빌드가 포함되어 있다. 이번 릴리즈는 비디오 처리 기능을 포함한 일부 주요 변경 사항을 담고 있으며, 전체 변경 내역 중 핵심적인 부분만을 반영한 것이다.
+
+---
+
+원문: [b13707](https://github.com/ggml-org/llama.cpp/releases/tag/b13707)

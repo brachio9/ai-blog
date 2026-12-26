@@ -1,0 +1,30 @@
+---
+title: 하루 160억 건의 데이터를 처리하는 당근의 실시간 이벤트 버스 구조
+category: news
+axis: serving
+format: explainer
+summary: 당근은 하루 160억 건에 달하는 사용자 행동 데이터를 처리하기 위해 전사 플랫폼인 Event Bus를 구축했다. 이 시스템은 원본 데이터를 한 번만 읽어 각 팀이 필요한 이벤트만 골라 실시간으로 전달하는 구조를 가진다.
+publishedAt: 2026-12-26T22:00:02+0900
+draft: false
+source:
+  url: https://medium.com/daangn/%ED%95%98%EB%A3%A8-160%EC%96%B5-%EA%B1%B4%EC%9D%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%A5%BC-%ED%95%84%EC%9A%94%ED%95%9C-%ED%8C%80%EC%97%90-%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9C%BC%EB%A1%9C-event-bus-56851bab985a?source=rss----4505f82a2dbd---4
+  title: '하루 160억 건의 이벤트를 필요한 팀에 실시간으로: Event Bus'
+  author: Seungki Kim
+  publishedAt: 2026-12-24T11:16:16+0900
+  image: https://cdn-images-1.medium.com/max/1024/1*iRBYbGUh02qNKXfwl0TRMA.png
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+당근에서는 하루에 약 160억 건의 사용자 행동 이벤트가 발생한다. 기존에는 각 팀이 이 방대한 로그를 직접 읽어 처리 파이프라인을 구축해야 했기에 실시간 대응이 어려웠고, 데이터가 쌓인 후 확인하는 방식에 의존해야 하는 한계가 있었다.
+
+단순히 원본 토픽을 모든 팀이 공유하면 브로커에 과도한 부하가 가고, 각 팀은 불필요한 데이터까지 모두 읽어 필터링해야 하는 비효율이 발생한다. 이를 해결하기 위해 당근은 원본 데이터를 한 번만 읽고 구독한 팀별로 데이터를 분류해 전달하는 라우터 구조를 도입했다.
+
+Event Bus는 데이터 처리를 담당하는 Data Plane과 설정 관리를 담당하는 Control Plane으로 나뉜다. Flink를 활용해 실시간 스트림을 처리하며, 구독 팀이 늘어나도 데이터 전달 비용이 팀 수에 비례해 늘어나지 않는 구조를 설계했다. 또한 시스템 재시작 없이도 구독 설정을 실시간으로 반영할 수 있도록 전체 스냅샷 기반의 설정 전달 방식을 채택했다.
+
+---
+
+원문: [하루 160억 건의 이벤트를 필요한 팀에 실시간으로: Event Bus](https://medium.com/daangn/%ED%95%98%EB%A3%A8-160%EC%96%B5-%EA%B1%B4%EC%9D%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%A5%BC-%ED%95%84%EC%9A%94%ED%95%9C-%ED%8C%80%EC%97%90-%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9C%BC%EB%A1%9C-event-bus-56851bab985a?source=rss----4505f82a2dbd---4)

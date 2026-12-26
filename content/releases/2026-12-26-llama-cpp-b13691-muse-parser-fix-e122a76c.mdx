@@ -1,0 +1,34 @@
+---
+title: 'llama.cpp b13691 업데이트: Muse 파서의 도구 인자 오류 수정'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리즈인 b13691이 공개되었다. 이번 업데이트에서는 Muse 파서 내의 유니온 타입 도구 인자 관련 오류가 수정되었다.
+publishedAt: 2026-12-26T22:00:02+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13691
+  title: b13691
+  author: github-actions[bot]
+  publishedAt: 2026-12-25T01:13:24+0900
+  words: 696
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+llama.cpp 프로젝트에서 b13691 버전이 새롭게 출시되었다. 이번 업데이트는 특히 Muse 파서를 사용하는 환경에서 발생하던 도구 인자 처리 문제를 해결하는 데 집중했다.
+
+주요 변경 사항은 Muse 파서에서 유니온 타입(union-typed)으로 정의된 도구 인자들을 처리할 때 발생하는 오류를 수정한 것이다. 이는 모델이 도구를 호출하거나 파싱하는 과정에서 발생할 수 있는 데이터 구조의 불일치를 해결하여 안정성을 높이는 데 기여한다.
+
+이번 릴리즈는 다양한 플랫폼을 지원하며, macOS, Linux, Windows 환경에서 CPU 및 GPU 가속을 활용한 실행 파일이 포함되어 있다. 특히 CUDA 12 및 13, Vulkan, OpenVINO, SYCL 등 다양한 가속 프레임워크에 대한 지원이 포함되어 있다.
+
+이번 업데이트는 전체 변경 사항 중 일부만을 요약한 것이며, 상세한 변경 내역은 공식 릴리스 노트를 통해 확인할 수 있다.
+
+---
+
+원문: [b13691](https://github.com/ggml-org/llama.cpp/releases/tag/b13691)

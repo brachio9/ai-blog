@@ -1,0 +1,34 @@
+---
+title: 'llama.cpp 업데이트: NEON 연산 최적화로 CPU 추론 정확도 개선'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리즈에서 ARM 기반 CPU를 위한 NEON 연산 최적화가 포함되었다. 이번 업데이트를 통해 특정 양자화 모델에서 발생하던 연산 불일치 문제를 해결하고 수치적 정확도를 높였다.
+publishedAt: 2026-12-26T22:00:02+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13704
+  title: b13704
+  author: github-actions[bot]
+  publishedAt: 2026-12-25T05:27:38+0900
+  words: 845
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 llama.cpp b13704 릴리즈의 핵심은 ARM 프로세서에서 사용하는 NEON 가속 경로의 개선이다. 기존에는 컴파일러에 따라 결과가 달라지는 문제가 있었으나, 이번 업데이트를 통해 SVE 경로와 동일한 실행 순서를 강제함으로써 결과의 일관성을 확보했다.
+
+기술적으로는 q4_K 및 q8_K 모델의 i8mm 경로에서 fused multiply-add(FMA)를 명시적으로 사용하도록 변경되었다. 이를 통해 GCC와 Clang 환경 모두에서 동일한 결과를 보장하며, 기존보다 fp64 대비 높은 정확도를 제공한다.
+
+실제 테스트 결과, Graviton3E 및 Graviton4 환경에서 Q4_K_M 모델을 사용할 때 개선된 수치가 확인되었다. 다만 이번 업데이트는 연산 정확도와 일관성에 초점을 맞춘 것이며, 전체적인 성능이나 다른 모델의 변화는 미미한 수준이다.
+
+이 외에도 다양한 플랫폼을 위한 빌드 파일이 제공되며, 이번 업데이트는 특히 ARM 기반 CPU 환경에서 모델을 구동하는 사용자들에게 중요한 개선 사항이 될 것이다.
+
+---
+
+원문: [b13704](https://github.com/ggml-org/llama.cpp/releases/tag/b13704)

@@ -1,0 +1,37 @@
+---
+title: 텍스트를 넘어 바이트 단위로 세상을 읽는 멀티모달 모델 Kairos
+category: papers
+axis: serving
+format: explainer
+summary: Kairos는 서브워드 토큰화 대신 원시 바이트를 직접 처리하는 멀티모달 파운데이션 모델이다. 다양한 모달리티를 통합적으로 학습하기 위해 PyramidalCodec과 Transformer 기반 백본을 결합한 구조를 제안한다.
+publishedAt: 2026-12-26T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2610.12495
+  title: 'KairosFM: Toward a Byte-Level Foundation Model for Every Modality'
+  author: Fabien Furfaro
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 9180
+  image: https://arxiv.org/html/2610.12495v2/fig_overfit_heatmap.png
+paper:
+  arxivId: '2610.12495'
+  authors:
+  - Fabien Furfaro
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 3
+---
+
+기존 언어 모델은 주로 텍스트에 종속된 서브워드 토큰화 방식을 사용하지만, Kairos는 6가지 모달리티에서 읽어온 원시 바이트를 직접 처리한다. 이 모델은 학습된 PyramidalCodec을 통해 시퀀스를 다양한 패치 크기의 병렬 뷰로 인코딩하며, 이를 Transformer 유사 백본에서 처리한 뒤 다시 바이트로 디코딩하는 구조를 가진다.
+
+모델의 핵심 구조는 양방향 게이트 DeltaNet과 윈도우 어텐션, 그리고 희소 혼합 전문가(Sparse Mixture-of-Experts)를 결합한 형태이며 디노이징(denoising) 방식을 통해 학습된다. 저자들은 이 구조가 실제로 유용한지 검증하기에 앞서, 먼저 시스템이 제대로 최적화되는지 확인하는 단계를 거쳤다.
+
+저자들의 주장에 따르면, 반복되는 문장과 실제 데이터를 활용한 메모리 테스트에서 특정 코덱 변형에 따라 평균 최소 손실이 0.017에서 0.273까지 차이가 나는 것을 확인했다. 또한 모든 모달리티에서 짧은 예시를 메모리화할 수 있음을 확인했으나, 아직 일반화 성능이나 기존 토큰 기반 모델 대비 우월성을 증명한 것은 아니다.
+
+이번 연구는 모델의 구조적 최적화와 분석적 크기 설정을 확인하는 데 집중했다. 연구팀은 모델의 구현 코드를 공개하였으며, 이를 통해 바이트 단위의 멀티모달 학습 가능성을 탐색했다.
+
+---
+
+원문: [KairosFM: Toward a Byte-Level Foundation Model for Every Modality](https://arxiv.org/abs/2610.12495)

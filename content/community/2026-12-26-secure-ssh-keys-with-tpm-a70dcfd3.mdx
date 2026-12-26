@@ -1,0 +1,29 @@
+---
+title: TPM을 활용해 특정 노트북에서만 작동하는 SSH 키 만들기
+category: community
+axis: agent
+format: explainer
+summary: TPM 하드웨어를 활용해 SSH 키를 특정 기기에 종속시키는 방법을 소개한다. 키의 일부를 하드웨어에 저장함으로써 파일 유출 시에도 타 기기에서의 사용을 차단한다.
+publishedAt: 2026-12-26T22:00:02+0900
+draft: false
+source:
+  url: https://news.hada.io/topic?id=39667&utm_source=geeknews&utm_medium=rss&utm_campaign=news
+  title: TPM으로 SSH 키를 내 노트북에 묶어 두기
+  author: neo
+  publishedAt: 2026-12-25T16:01:41+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Foxboron은 ssh-tpm-agent를 사용하여 SSH 키를 노트북의 신뢰 플랫폼 모듈(TPM)에 묶어두는 방식을 제안한다. 이 방식을 사용하면 키의 일부가 TPM 내부에 존재하게 되어, 사용자의 ~/.ssh 폴더가 통째로 유출되더라도 암호가 없는 개인 키 파일만으로는 다른 기기에서 인증을 시도할 수 없다.
+
+노트북 자체가 도난당하는 상황에 대비하기 위해 키에 추가적인 암호를 설정하는 것이 권장된다. 리눅스 환경에서는 사용자에게 TPM 접근 권한을 부여하고 systemd로 에이전트를 활성화한 뒤, SSH 설정에서 공개 키와 에이전트 소켓을 지정하는 방식으로 구성한다.
+
+이 구성은 SSH 인증 보안을 강화하는 효과가 있다. 다만 인증 과정에서 추가적인 절차가 필요할 수 있음을 인지해야 한다.
+
+---
+
+원문: [TPM으로 SSH 키를 내 노트북에 묶어 두기](https://news.hada.io/topic?id=39667&utm_source=geeknews&utm_medium=rss&utm_campaign=news)
