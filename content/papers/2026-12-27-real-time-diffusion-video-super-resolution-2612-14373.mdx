@@ -1,0 +1,44 @@
+---
+title: 실시간 스트리밍을 위한 고화질 비디오 초해상도 기술
+category: papers
+axis: serving
+format: explainer
+summary: 기존 확산 모델 기반 비디오 초해상도 기술의 느린 처리 속도를 개선한 Stream-STVSR이 공개되었다. 이 기술은 실시간 스트리밍 환경에서 고해상도 영상을 구현하는 데 최적화되어 있다.
+publishedAt: 2026-12-27T22:00:01+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.14373
+  title: 'Stream-STVSR: Real-Time Streaming Space-Time Video Super-Resolution with Diffusion Models'
+  author: Peilin Sun
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 8558
+  image: https://arxiv.org/html/2612.14373v2/figures/fig01-teaser/example-ours-tiny.png
+paper:
+  arxivId: '2612.14373'
+  authors:
+  - Peilin Sun
+  - Guo-Hua Wang
+  - Xiaohao Chen
+  - Qing-Guo Chen
+  - Zhao Xu
+  - Weihua Luo
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+비디오 초해상도(STVSR) 기술은 영상의 공간적 해상도와 프레임 속도를 동시에 높이는 것을 목표로 한다. 기존의 확산 모델 기반 방식은 복원 품질은 뛰어나지만, 높은 추론 비용 때문에 연속적인 비디오 스트림을 실시간으로 처리하는 데 한계가 있었다.
+
+연구진은 이러한 문제를 해결하기 위해 실시간 스트리밍에 최적화된 확산 기반 프레임워크인 Stream-STVSR을 제안했다. 이 모델은 블록 인과 모델링을 통해 시간적 맥락을 통합하고, 단일 단계에서 고해상도 프레임을 복원하며 이를 중간 프레임 생성의 가이드로 활용한다.
+
+공간적 정보의 품질을 높이기 위해 연구진은 롤링 참조 메모리(RRM)와 이미지 사전 증류(IPD) 기술을 도입했다. RRM은 선택된 입력 프레임을 이미지 초해상도 모델로 강화하며 최신 참조 정보를 유지하고, IPD는 이미지 초해상도 모델의 공간적 사전 지식을 비디오 모델로 전달하여 세부 묘사와 지각적 품질을 개선한다.
+
+저자들의 주장에 따르면, Stream-STVSR은 기존 확산 기반 방식보다 약 40.3배 빠른 속도로 1080p 영상을 48 FPS로 실시간 출력하며 우수한 지각적 품질을 유지한다.
+
+---
+
+원문: [Stream-STVSR: Real-Time Streaming Space-Time Video Super-Resolution with Diffusion Models](https://arxiv.org/abs/2612.14373)

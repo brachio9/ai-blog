@@ -1,0 +1,54 @@
+---
+title: 금융 팩터 추출에 특화된 LLM, FactorLLM 1.0 공개
+category: papers
+axis: domain
+format: explainer
+summary: 금융 데이터 분석의 핵심인 팩터 마이닝에 최적화된 FactorLLM 1.0 모델이 발표되었다. 연구진은 금융 리포트와 백테스트 데이터를 활용해 모델을 학습시켰으며, 전용 벤치마크와 모델 가중치를 공개했다.
+publishedAt: 2026-12-27T22:00:01+0900
+tags:
+- distillation
+- fine-tuning
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.41077
+  title: FactorLLM1.0 Technical Report
+  author: Yuehan Jin
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 8266
+  image: https://arxiv.org/html/2612.41077v1/FactorLLM_Figure1.png
+paper:
+  arxivId: '2612.41077'
+  authors:
+  - Yuehan Jin
+  - Ziyang Xu
+  - Kaiqi Zhong
+  - Xiyuan Zhang
+  - Gaochen Wu
+  - Junhui Liu
+  - Dingbin Huang
+  - Hengyu Zhang
+  - Yu Lei
+  - Ze Gong
+  - Dongting Xie
+  - Zixiao Zhao
+  - Junqing He
+  - Yi Pang
+  - Zhiyi Chen
+  - Min Yang
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+FactorLLM 1.0은 금융 분야의 팩터 마이닝이라는 특수 목적을 위해 개발된 대규모 언어 모델이다. 연구진은 금융 연구 보고서, 연산자가 포함된 공공 팩터 라이브러리, 그리고 강력한 언어 모델에서 추출한 백테스트 데이터를 결합하여 추론 중심의 학습 데이터를 구축했다.
+
+모델 학습은 Qwen3.8-27B 모델을 기반으로 지도 학습 미세 조정(SFT)을 통해 진행되었다. 연구진은 모델의 지식 수준과 생성된 팩터의 품질을 평가하기 위해 자체 데이터와 Alpha-Kernel 백테스팅 엔진을 활용한 FactorLLM-Benchmark를 구축했다. 이 벤치마크는 기초 지식, 답변의 완결성, 설명 가능성 및 팩터 성능을 다각도로 측정한다.
+
+저자들의 주장에 따르면 소규모 데이터 실험에서 200개의 예시를 활용한 변형 모델들이 기본 모델보다 주요 벤치마크 지표에서 개선된 성능을 보였다. 다만 전체적인 종합 지표에서는 여전히 가장 강력한 API 모델이 앞서는 것으로 나타났다. 연구진은 이러한 결과를 바탕으로 데이터 구성과 사후 학습에 대한 추가적인 통제 실험이 필요하다고 주장하며, 학습된 모델 가중치와 벤치마크를 공개했다.
+
+---
+
+원문: [FactorLLM1.0 Technical Report](https://arxiv.org/abs/2612.41077)

@@ -1,0 +1,32 @@
+---
+title: RTX 5090에서 Qwen4-35B 모델 사용 시 한국어 한자 섞임 해결법
+category: community
+axis: serving
+format: explainer
+summary: RTX 5090 환경에서 Qwen4-35B 모델을 구동할 때 발생하는 한국어와 한자 혼용 문제를 해결한 테스트 결과다. 샘플링 조정보다 LoRA를 활용하는 방식이 효과적임이 확인되었다.
+publishedAt: 2026-12-27T22:00:01+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/qwen4-35b-a3b-rtx-5090-logit-bias-vs-lora-v3-1/13022
+  title: Qwen4-35B-A3B RTX 5090 테스트 및 한국어 한자 섞임 해결 비교 (logit_bias vs LoRA v3.1)
+  author: wkdalxpfl12
+  publishedAt: 2026-12-27T16:27:37+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/4/0/409395985f5971a7bf678be12c1d97537cd7747c_2_1028x534.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+작성자는 RTX 5090 32GB 환경에서 Qwen4-35B-A3B 모델을 테스트하며 초당 약 192.6 토큰의 생성 속도를 확인했다. Hermes Agent 과제 3종에서 모두 성공적인 결과를 얻었으나, 한국어 답변에서 한자나 외국어가 섞이는 문제가 빈번하게 발생했다.
+
+작성자는 이 문제를 해결하기 위해 다양한 설정을 시도했으나 샘플링이나 MTP 조정으로는 큰 효과를 보지 못했다. 반면 logit_bias를 활용하거나 Multilingual-Fix-LoRA v3.1을 적용했을 때는 문장 중간에 한자가 섞이는 현상이 사라지는 결과를 얻었다.
+
+특히 LoRA를 적용했을 때 문장 중간 한자 섞임이 0개가 되었으며, 속도 저하도 약 3.5% 수준으로 매우 낮았다. 작성자는 한글에 붙는 영어 단어 역시 절반으로 줄어드는 효과를 확인했다고 밝혔다.
+
+---
+
+원문: [Qwen4-35B-A3B RTX 5090 테스트 및 한국어 한자 섞임 해결 비교 (logit_bias vs LoRA v3.1)](https://discuss.pytorch.kr/t/qwen4-35b-a3b-rtx-5090-logit-bias-vs-lora-v3-1/13022)

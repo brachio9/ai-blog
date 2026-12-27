@@ -1,0 +1,32 @@
+---
+title: AMD RDNA3 그래픽 카드의 Vulkan 성능 최적화 업데이트
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리스에서 AMD RDNA3 아키텍처를 위한 Vulkan 최적화가 포함되었다. 특정 가중치 타입에서 연산 속도를 개선하기 위해 작업 그룹 크기를 조정했다.
+publishedAt: 2026-12-27T22:00:01+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13663
+  title: b13663
+  author: github-actions[bot]
+  publishedAt: 2026-12-24T00:33:51+0900
+  words: 784
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 AMD RDNA3 GPU를 사용하는 환경에서 Vulkan을 통해 실행되는 성능 개선이다. 개발팀은 Q8_0, F16, BF16 가중치의 역양자화 경로에서 발생하는 행렬-벡터 연산 속도를 높이기 위해 더 큰 작업 그룹(workgroups)을 사용하도록 수정했다.
+
+모든 유형에 이 변화가 적용되는 것은 아니다. Q8_1 경로와 MUL_MAT_ID 등에서는 오히려 더 큰 작업 그룹이 느린 결과를 초래했기 때문에 기존의 단일 서브그룹 작업 그룹 방식을 유지했다. 이는 하드웨어 특성에 맞춰 최적의 성능을 끌어내기 위한 선택이다.
+
+이번 릴리스에는 이 외에도 다양한 유형에 대한 튜닝과 확장 작업이 포함되어 있다. 다만 이번 요약에서는 AMD RDNA3 사용자에게 직접적인 영향을 주는 Vulkan 최적화 사항을 중심으로 설명했다. 전체 변경 사항은 공식 릴리스 노트를 통해 확인할 수 있다.
+
+---
+
+원문: [b13663](https://github.com/ggml-org/llama.cpp/releases/tag/b13663)

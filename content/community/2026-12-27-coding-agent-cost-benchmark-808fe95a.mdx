@@ -1,0 +1,32 @@
+---
+title: 코딩 에이전트 운영 시 프롬프트 캐시 비용과 모델별 단가 비교
+category: community
+axis: vibe-coding
+format: explainer
+summary: 코딩 에이전트 운영 시 실제 비용은 단순 입력 단가가 아니라 프롬프트 캐시 적중률에 의해 결정된다. GPT-6.3 Astra와 Claude Opus 5.5/5.6의 토큰 단가 및 캐시 효율을 비교한 분석 자료를 공유한다.
+publishedAt: 2026-12-27T22:00:01+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/gpt-6-3-astra-vs-claude-opus-5-5-5-6/13012
+  title: GPT-6.3 Astra vs Claude Opus 5.5/5.6 코딩 에이전트 원화 비용·캐시 적중률 벤치마크
+  author: hao_kang
+  publishedAt: 2026-12-27T10:07:34+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/9/b/9b90d1263ab9ac76cb9f12b14520a026b4773c6b_2_1028x1028.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+코딩 에이전트를 실무에 도입하여 멀티파일 리팩토링이나 테스트 자동 수정과 같은 복잡한 작업을 수행할 때는 30~50턴 이상의 긴 대화가 이어지게 된다. 이 과정에서 시스템 프롬프트와 코드 컨텍스트가 매번 반복 전송되기 때문에, 실제 월말 청구서에 큰 영향을 미치는 것은 표면적인 입력 단가보다 프롬프트 캐시 적중률과 컨텍스트 구간별 라우팅 전략이다.
+
+작성자는 2026년 12월 26일 기준의 실시간 BeatAPI 단가와 환율을 바탕으로 GPT-6.3 Astra와 Claude Opus 5.5/5.6의 비용을 정밀하게 계산했다. 분석 결과 Claude Opus 5.6은 2026년 12월 21~22일 정식 출시되었으며, BeatAPI에서 Opus 5.5와 동일한 65% 절감 단가로 과금된다는 점을 확인했다.
+
+비용 측면에서 GPT-6.3 Astra는 272K 이내 입력 시 약 2,671원, 초과 시 약 5,342원의 단가를 보이며, 캐시 읽기 시 입력 대비 95% 절감된 약 134원 수준의 비용이 발생한다. 반면 Claude Opus 5.5/5.6은 입력 시 약 1,870원, 캐시 읽기 시 약 93원의 단가를 기록하며 상대적으로 낮은 비용 구조를 보여준다.
+
+작성자는 작업의 난이도에 따라 두 모델을 동적으로 선택하여 사용하는 Python 코드를 함께 제공하며, 모델별 강점 영역에 따른 활용법을 제시했다. GPT-6.3 Astra는 복잡한 프론트엔드나 WebGL2/3D, 대규모 코드 마이그레이션에 강점이 있다는 것이 작성자의 분석이다.
+
+---
+
+원문: [GPT-6.3 Astra vs Claude Opus 5.5/5.6 코딩 에이전트 원화 비용·캐시 적중률 벤치마크](https://discuss.pytorch.kr/t/gpt-6-3-astra-vs-claude-opus-5-5-5-6/13012)
