@@ -1,0 +1,43 @@
+---
+title: 소리를 텍스트로 변환해 말하는 AI, SpeechReader
+category: papers
+axis: voice
+format: explainer
+summary: 음성 데이터를 텍스트 형태인 SpectroText로 변환하여 기존 언어 모델이 소리를 이해하고 생성하게 만드는 기술이다. 별도의 음성 학습 없이도 기존 LLM의 지식을 활용해 음성 편집과 생성 기능을 구현한다.
+publishedAt: 2026-12-28T22:00:02+0900
+tags:
+- TTS
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.39974
+  title: 'SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It'
+  author: Yi-Jen Shih
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 26229
+  image: https://arxiv.org/html/2612.39974v1/concept.png
+paper:
+  arxivId: '2612.39974'
+  authors:
+  - Yi-Jen Shih
+  - Haohe Liu
+  - Puyuan Peng
+  - David Harwath
+  - Abdelrahman Mohamed
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 3
+---
+
+기존의 음성 LLM은 텍스트 모델에 음성 표현을 결합하는 방식을 사용하지만, 이는 방대한 데이터와 연산 자원을 요구하며 기존 모델의 성능을 저하시키는 문제를 야기한다. 연구진은 음성을 순수 텍스트로 표현할 수 있다면 기존의 고정된 언어 모델을 그대로 활용할 수 있을 것이라 가정하고 SpeechReader를 제안했다.
+
+SpeechReader는 음성의 스펙트로그램을 음소, 지속 시간, 피치, 음량, 스펙트럼 형태를 포함하는 텍스트 시퀀스인 SpectroText로 기술한다. 이를 통해 언어 모델은 소리를 직접 듣지 않고도 텍스트를 읽듯 음성을 이해하고 편집하며 생성할 수 있다. 연구진은 이 방식이 언어적 내용과 타이밍, 음향적 특성을 보존하면서도 인간이 읽고 해석 가능한 형태를 유지한다는 점을 강조한다.
+
+저자들의 주장에 따르면, SpeechReader는 다양한 음성 이해 및 편집 작업에서 뛰어난 성능을 보였다. 특히 MMAU 테스트에서 기존의 오픈 소스 음성 LLM을 능가했으며, SpeechEditBench에서도 기존 모델들보다 높은 점수를 기록했다고 주장한다. 또한 학습된 기술을 통해 음성 복제 시 단어 오류율을 크게 낮추는 성과를 거두었으며, 다회차 피드백을 통한 음성 편집과 같은 새로운 기능도 가능하게 했다.
+
+분석 결과에 따르면 언어 모델이 보유한 음성-음운 지식이 SpectroText 성능을 예측하는 지표가 된다. 이는 언어 모델 자체가 발전함에 따라 SpeechReader의 성능도 자연스럽게 향상될 수 있음을 시사한다. 이 시스템은 음성 데이터를 텍스트로 치환함으로써 기존 LLM의 강력한 추론 능력을 음성 영역으로 확장하는 새로운 접근 방식을 제시한다.
+
+---
+
+원문: [SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It](https://arxiv.org/abs/2612.39974)

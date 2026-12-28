@@ -1,0 +1,30 @@
+---
+title: 기존 방식보다 우수한 새로운 모델 병합 기법 ROSE 소개
+category: community
+axis: serving
+format: explainer
+summary: Hugging Face 포럼에서 한 사용자가 기존의 모든 병합 방식을 능가하는 새로운 방식인 ROSE를 발표했다. 이 방법은 전문가 모델들의 가중치를 결합할 때 입력 방향을 고려하여 리지 회귀를 해결하는 방식이다.
+publishedAt: 2026-12-28T22:00:02+0900
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/rose-row-space-oriented-shrinkage-estimator/194721
+  title: ROSE (Row-space Oriented Shrinkage Estimator)
+  author: 10arjan
+  publishedAt: 2026-12-27T20:06:56+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/optimized/3X/8/f/8f4d3e7950d3358a7ff4f3b8376d431de0fde473_2_666x500.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 1
+---
+
+한 사용자가 기존의 모든 모델 병합 방식을 능가하는 새로운 기법인 ROSE(Row-space Oriented Shrinkage Estimator)를 개발했다고 주장했다. 이 방식은 미세 조정된 여러 전문가 모델을 하나로 결합하는 기술이다.
+
+ROSE는 각 가중치 행렬에 대해 실제 전문가가 의존하는 입력 방향을 사용하여 작은 리지 회귀 문제를 해결한다. 이 과정을 통해 중첩되지 않는 기술은 추가되고 경쟁하는 기술은 평균화된다. 특히 이 방식은 별도의 파라미터 튜닝 없이 작동한다는 특징이 있다.
+
+해당 사용자는 이 기법을 KinetixisMM에서 무료로 사용할 수 있다고 밝혔다. 이 방식이 기존 방식보다 우수하다는 주장은 해당 사용자의 발표에 기반한 것이다.
+
+---
+
+원문: [ROSE (Row-space Oriented Shrinkage Estimator)](https://discuss.huggingface.co/t/rose-row-space-oriented-shrinkage-estimator/194721)

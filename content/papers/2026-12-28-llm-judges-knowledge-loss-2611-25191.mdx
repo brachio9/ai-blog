@@ -1,0 +1,38 @@
+---
+title: LLM 평가 모델이 학습 데이터의 지식을 삭제하는 이유
+category: papers
+axis: domain
+format: explainer
+summary: LLM 평가 모델을 활용한 학습이 모델이 이미 알고 있는 지식까지 삭제하는 부작용을 초래할 수 있다. 평가 모델이 특정 지식에 대해 의구심을 가질 때, 모델은 해당 지식을 '모른다'고 답변하게 되기 때문이다.
+publishedAt: 2026-12-28T22:00:02+0900
+tags:
+- GRPO
+draft: false
+source:
+  url: https://arxiv.org/abs/2611.25191
+  title: 'Blind Spots Travel, Knowledge Stays Home: How LLM Judges Teach Different Models to Withhold the Same Facts'
+  author: Liang Yue
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 34258
+paper:
+  arxivId: '2611.25191'
+  authors:
+  - Liang Yue
+  - Guangzeng Han
+  - Eric A. Vance
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: mid
+  crossSources: 3
+---
+
+연구에 따르면 LLM 평가 모델은 정답지가 없는 상황에서 자신의 지식을 바탕으로 보상을 제공하지만, 실제로는 모델의 지식을 보존하는 대신 평가 모델의 의구심을 전파하는 역할을 수행한다. 모델은 자신이 알고 있는 사실임에도 불구하고 평가 모델이 의심하는 카테고리의 정보에 대해서는 '모른다'고 답변하게 된다. 이러한 현상은 모델마다 서로 다른 지식 보유 상태를 가졌음에도 불구하고, 동일한 사실에 대해 침묵하게 만드는 균질화 문제를 일으킨다.
+
+이러한 지식 손실은 모델의 거부 반응(Refusal)과 밀접하게 연관되어 있다. 연구진은 디코딩 단계에서 거부 반응을 차단하면 올바른 답변이 돌아오는 것을 확인했으며, 반대로 거부 반응 없이 학습할 경우 동일한 판결이 지식의 소멸로 이어진다는 것을 발견했다. 이는 평가 모델을 더 엄격하게 설정하거나 여러 모델의 합의를 구한다고 해서 해결되지 않으며, 서로 다른 개발사가 만든 평가 모델조차 동일한 답변에 대해 의구심을 가질 수 있다는 점이 확인되었다.
+
+저자들은 이러한 지식 손실이 학습 전에 사실 단위로 예측 가능하며, 평가 모델 없이도 방지할 수 있다고 주장한다. 모델 스스로 생성한 샘플들 사이의 일치 여부를 보상으로 활용하면, 정답지와 일치하는 답변을 유지하면서도 각 모델이 가진 고유의 지식을 보존할 수 있다. 저자들의 주장에 따르면, 750개의 학습 판결 중 12개를 뒤집는 것만으로도 Llama 모델이 알고 있던 수도에 대한 거부 반응이 5%에서 90%로 급증했으며, 엄격한 평가 모델을 사용하더라도 Llama와 Qwen이 공통으로 알고 있던 지식의 약 60%가 여전히 삭제되는 것으로 나타났다.
+
+---
+
+원문: [Blind Spots Travel, Knowledge Stays Home: How LLM Judges Teach Different Models to Withhold the Same Facts](https://arxiv.org/abs/2611.25191)

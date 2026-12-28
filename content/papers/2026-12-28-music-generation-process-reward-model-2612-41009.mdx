@@ -1,0 +1,48 @@
+---
+title: '바둑의 전략을 음악 생성에 도입하다: 과정 중심의 보상 모델 MusicGo'
+category: papers
+axis: serving
+format: explainer
+summary: 음악 생성 모델의 품질을 평가할 때 발생하는 결과 중심적 한계를 극복하기 위해 바둑의 TD 학습 개념을 도입한 MusicGo를 제안한다. 부분적인 음악 시퀀스에 밀도 높은 보상을 부여하여 세밀한 정책 최적화와 국소적 오류 수정을 가능하게 한다.
+publishedAt: 2026-12-28T22:00:02+0900
+tags:
+- GRPO
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.41009
+  title: 'Creating Music as a Go Player: a Process Reward Model of Music Generation'
+  author: Ziya Zhou
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 12217
+  image: https://arxiv.org/html/2612.41009v1/overview.png
+paper:
+  arxivId: '2612.41009'
+  authors:
+  - Ziya Zhou
+  - Hongrui Wang
+  - Haotian Zhou
+  - Jiahao Pan
+  - Bei Liu
+  - Zecheng Li
+  - Jing Li
+  - Jiaxin Yang
+  - Wei Xue
+  - Yike Guo
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+기존의 음악 생성 모델은 곡 전체의 결과에 의존하는 거친 보상 체계를 사용하기 때문에, 음악의 동적인 특성을 반영하거나 특정 부분의 오류를 수정하는 데 한계가 있었다. 저자들은 이를 해결하기 위해 알파고와 같은 컴퓨터 바둑에서 사용되는 가치 함수 시간차(TD) 학습 개념을 음악 생성에 도입했다.
+
+MusicGo는 음악의 부분 시퀀스에 대해 밀도 높은 시간적 보상을 부여하는 과정 보상 모델이다. 이 모델은 특정 전개(prefix)가 고품질의 완성으로 이어질 확률을 예측하는 방식으로 작동하며, 최소한의 인간 주석만으로도 결과 중심의 선호도를 세밀한 과정 감독으로 변환한다. 연구진은 이를 위해 음악 생성 분야 최초의 과정 보상 모델 학습 및 검증용 데이터셋인 MusPR을 공개했다.
+
+또한 저자들은 오프라인 및 온라인 강화 학습 환경에서 MusicGo를 평가했으며, 구조적으로 일관된 생성을 위해 구절 단위로 정책 업데이트를 수행하는 PassGRPO 알고리즘을 제안했다. 이 프레임워크는 프레임 단위의 보상 진단과 구절별 그래디언트 업데이트를 통해 음악의 특정 부분 수정, 인페인팅, 세밀한 상호작용 편집을 위한 기반을 마련한다.
+
+저자들의 주장에 따르면, 이러한 프레임워크는 기존의 결과 중심 평가에서 벗어나 음악의 구조적 일관성을 유지하면서도 세부적인 품질을 제어할 수 있는 가능성을 제공한다.
+
+---
+
+원문: [Creating Music as a Go Player: a Process Reward Model of Music Generation](https://arxiv.org/abs/2612.41009)

@@ -1,0 +1,45 @@
+---
+title: 시각-언어 모델(VLM)을 위한 지식 증류 기술의 체계적 정리
+category: papers
+axis: serving
+format: explainer
+summary: 시각-언어 모델(VLM)의 효율적인 배포를 위한 지식 증류(Knowledge Distillation) 기법을 체계적으로 정리한 논문이다. 텍스트 전용 모델과 차별화되는 시각적 모달리티의 특성을 반영한 분류 체계와 연구 방향을 제시한다.
+publishedAt: 2026-12-28T22:00:02+0900
+tags:
+- distillation
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.40399
+  title: A Survey on Knowledge Distillation of Vision-Language Models
+  author: Hoang Tran Vuong
+  publishedAt: 2026-12-25T14:00:00+0900
+  words: 26627
+  image: https://arxiv.org/html/2612.40399v1/Knowledge_Type.jpg
+paper:
+  arxivId: '2612.40399'
+  authors:
+  - Hoang Tran Vuong
+  - Dat Dao
+  - Pham Khanh Chi
+  - Minh-Phuc Truong
+  - Quyen Tran
+  - Linh Ngo Van
+  - Thien Huu Nguyen
+  - Thanh-Toan Do
+  - Trung Le
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+시각-언어 모델(VLM)은 뛰어난 멀티모달 성능을 보여주지만, 실제 서비스에 배포하기에는 비용이 많이 든다는 단점이 있다. 이를 해결하기 위해 대형 모델의 지식을 효율적인 학생 모델로 전달하는 지식 증류 기술이 주목받고 있다. 하지만 기존 연구들은 주로 언어 모델(LLM)에 집중되어 있으며, 시각적 요소가 추가된 VLM의 특성을 반영한 체계적인 분석은 부족한 상태였다.
+
+본 논문은 VLM 지식 증류에 특화된 최초의 종합 조사(Survey)를 제공한다. 저자들은 지식의 유형, 교사 모델의 접근성, 구조적 호환성이라는 세 가지 독립적인 관점을 통해 방법론을 분류하는 통합 분류 체계를 제안한다. 이를 통해 다양한 VLM 증류 설정에서 사용되는 기술들을 체계적으로 정리하였다.
+
+또한 논문은 관련 데이터셋과 평가 프로토콜을 조사하고, 현재 기술 수준에서 해결해야 할 과제와 향후 연구 방향을 제시한다. 저자들은 조사된 논문들을 모아 지속적으로 업데이트되는 GitHub 저장소를 함께 제공하며 연구 커뮤니티의 활용을 돕는다.
+
+---
+
+원문: [A Survey on Knowledge Distillation of Vision-Language Models](https://arxiv.org/abs/2612.40399)
