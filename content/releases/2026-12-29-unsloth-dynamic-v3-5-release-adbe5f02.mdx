@@ -1,0 +1,37 @@
+---
+title: Unsloth가 선보이는 강력한 Qwen4 GGUF와 통합된 멀티미디어 스튜디오
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth가 성능과 편의성을 대폭 강화한 Dynamic v3.5를 공개했다. 이번 업데이트는 강력한 Qwen4 모델 지원과 이미지, 비디오, 오디오를 한곳에서 관리하는 통합 스튜디오 환경을 제공한다.
+publishedAt: 2026-12-29T22:00:04+0900
+tags:
+- MCP
+- LoRA
+- GRPO
+- DPO
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta
+  title: Unsloth Dynamic v3.5 + Reimagined Images + Audio + Video
+  author: shimmyshimmer
+  publishedAt: 2026-12-29T00:48:55+0900
+  words: 863
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Unsloth Dynamic v3.5는 Terminal Bench 4.1에서 매우 우수한 성능을 보여주는 Qwen4 GGUF 모델을 포함한다. Unsloth 측은 이 알고리즘이 다른 양자화 방식보다 BF16 작업 성능을 더 잘 복원하며, 원본 모델과 유사한 추론 능력을 유지하면서도 효율적으로 작동한다고 주장한다. 특히 12~16GB 메모리를 가진 NVIDIA GPU에서 긴 프롬프트를 처리하는 속도가 대폭 개선되었다.
+
+사용자 경험 측면에서는 이미지, 비디오, 오디오를 하나의 창의적 스튜디오로 통합한 것이 핵심이다. 이제 사용자는 한 곳에서 사진을 편집하고 비디오로 변환하거나, 새로운 오디오 페이지에서 팟캐스트, 음악, 효과음 등을 생성할 수 있다. 오디오 기능에는 캐릭터별 목소리를 배정하는 스토리 기능과 화자를 구분해주는 전사 기능이 포함되어 작업 편의성을 높였다.
+
+기술적인 개선도 대폭 이루어졌다. 1,000개 이상의 수정 사항을 통해 시스템 안정성과 속도를 개선했으며, 채팅 기록 및 설정의 백업과 복구 기능을 추가했다. 또한 모델의 처리 속도를 실시간으로 보여주는 라이브 모니터와 보안을 위한 네트워크 방화벽 설정 기능이 새롭게 도입되었다.
+
+이미지 및 비디오 작업에서는 프롬프트 생성 보조 도구와 더 많은 모델에서 지원되는 LoRA 기능이 강화되었다. 특히 Qwen-Image GGUF 모델은 특정 GPU 환경에서 약 3배 빠른 속도를 보여준다. 이번 업데이트는 로컬 및 클라우드 모델 사용 시 토큰 제한을 설정할 수 있는 기능과 파일 기반 답변의 정확도를 높이는 인용 기능까지 포함하고 있다.
+
+---
+
+원문: [Unsloth Dynamic v3.5 + Reimagined Images + Audio + Video](https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta)

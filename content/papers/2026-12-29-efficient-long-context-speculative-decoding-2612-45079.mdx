@@ -1,0 +1,46 @@
+---
+title: 긴 문맥에서도 효율적인 추론을 가능하게 하는 LEND 기법
+category: papers
+axis: serving
+format: explainer
+summary: LEND는 긴 문맥을 가진 입력에서 추측적 디코딩(Speculative Decoding)의 효율을 극대화하는 기법이다. 타겟 모델의 특정 어텐션 헤드를 활용해 드래프터가 긴 문맥을 읽도록 설계되었다.
+publishedAt: 2026-12-29T22:00:04+0900
+tags:
+- SGLang
+- speculative decoding
+- KV cache
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.45079
+  title: 'LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader'
+  author: Xiaolin Lin
+  publishedAt: 2026-12-28T09:00:00+0900
+  words: 27938
+  image: https://arxiv.org/html/2612.45079v1/fig_arch.png
+paper:
+  arxivId: '2612.45079'
+  authors:
+  - Xiaolin Lin
+  - Jingcun Wang
+  - Kai-Chiang Wu
+  - Bing Li
+  - Grace Li Zhang
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 2
+---
+
+추측적 디코딩은 작은 모델이 미리 토큰을 예측하고 큰 모델이 이를 검증하는 방식이다. 하지만 입력이 길어질수록 전체 문맥을 참조하기 위해 방대한 KV 캐시와 긴 문맥 학습이 필요하다는 한계가 있다. 저자들은 타겟 모델이 이미 전체 입력을 읽었으므로, 드래프터에게도 특정 그룹의 어텐션 헤드를 공유해 줄 수 있다는 점을 발견했다.
+
+이 발견을 바탕으로 개발된 LEND(learn near, borrow far)는 드래프터가 최신 토큰에 집중하면서도 타겟 모델의 고정된 헤드를 통해 먼 거리의 문맥을 빌려 쓰는 구조다. 이 방식을 사용하면 드래프터는 4K 토큰 수준에서만 학습되어도 최대 1M 토큰까지 처리할 수 있으며, 고정된 크기의 KV 캐시만으로 작동한다.
+
+저자들의 주장에 따르면, Qwen3.5-4B 모델을 활용한 실험에서 LEND를 적용한 방식은 일반적인 방식보다 훨씬 높은 수용률을 기록했다. 특히 1M 토큰 근처에서 기존 방식보다 월등히 높은 성능을 보였으며, SGLang 환경에서 타겟 모델 단독 실행 대비 3.1~3.4배 빠른 디코딩 속도를 달성했다고 주장한다.
+
+---
+
+원문: [LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader](https://huggingface.co/papers/2612.45079)

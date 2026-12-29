@@ -1,0 +1,51 @@
+---
+title: DNA 언어 모델이 유전자 복제본과 변이를 제대로 구분할 수 있을까?
+category: papers
+axis: domain
+format: explainer
+summary: DNA 언어 모델의 유전자 복제본 식별 및 변이 탐지 능력을 평가하는 Codar-DNA-Bench가 공개되었다. 기존 모델들이 유사한 서열 사이의 미세한 차이를 정확히 구분하지 못한다는 한계가 확인되었다.
+publishedAt: 2026-12-29T22:00:04+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.44391
+  title: 'Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome'
+  author: Zhuoxiao Yang
+  publishedAt: 2026-12-28T09:00:00+0900
+  words: 19749
+paper:
+  arxivId: '2612.44391'
+  authors:
+  - Zhuoxiao Yang
+  - Yifan Fu
+  - Yuen Zeng
+  - Wenhao Fang
+  - Peilin Li
+  - Junye Zhang
+  - Zhangchi Feng
+  - Yangyifei Luo
+  - Yuanlong Yan
+  - Richong Zhang
+  - Jianxin Li
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: low
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 4
+---
+
+현재의 DNA 언어 모델들은 유전자의 기능이나 조절 활동을 예측하는 데에는 활용되지만, 특정 유전자 복제본을 정확히 찾아내거나 그 사이의 미세한 염기 차이를 식별하는 능력은 충분히 검증되지 않았다. 연구진은 이를 평가하기 위해 인간 유전체의 유사 유전자 구분, 복제본 위치 확인, 재배열, 하플로타입 재조합 및 탠덤 반복을 포함하는 555개의 통제된 항목으로 구성된 Codar-DNA-Bench를 개발했다.
+
+연구 결과, 6개의 DNA 언어 모델을 테스트한 결과 전반적인 점수는 9.41에서 42.42 사이로 나타났다. 이는 전용 알고리즘이 기록한 82.52점에 비해 현저히 낮은 수치다. 저자들의 주장에 따르면, GENERator-3B 모델이 유사 유전자 서열을 구분하는 데에서 우수한 성능을 보였으나, Evo 2 모델은 복제본 간의 뉴클레오타이드 차이를 거의 감지하지 못했다. 또한 어떤 모델도 100개의 윈도우에서 모든 복제본 경계를 정확하게 복구하지 못했으며, 정렬 방식은 81개에서 성공했다.
+
+모델 크기와 학습 방식에 따른 비교에서도 특이점이 발견되었다. 저자들은 Evo 2 40B 모델이 7B 모델보다 낮은 점수를 기록했다고 주장하며, PEFT LoRA를 적용했을 때 Evo 2 7B의 성능이 향상되었음을 확인했다. 하지만 고정된 측면(flanks) 조건에서는 단순히 길이 규칙만으로 반복 구간을 찾아낼 수 있다는 점도 확인되었다.
+
+결론적으로 유사한 서열을 인식할 수 있다는 것이 곧 정확한 위치 파악이나 변이 호출(variant calling)을 보장하는 것은 아니다. Codar-DNA-Bench는 이러한 능력들을 개별적으로 측정하며, 서열만으로는 답을 유일하게 결정할 수 없는 사례들을 식별해낸다.
+
+---
+
+원문: [Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome](https://huggingface.co/papers/2612.44391)

@@ -1,0 +1,31 @@
+---
+title: Hugging Face 계정 여러 개를 터미널에서 한 번에 관리하는 방법
+category: community
+axis: agent
+format: explainer
+summary: Hugging Face 계정 여러 개를 하나의 터미널에서 편리하게 전환하며 관리할 수 있는 오픈소스 도구 hfm이 공개되었다. 기존 CLI와 달리 기본 계정을 변경하지 않고도 명령 실행 시마다 특정 계정을 지정할 수 있는 것이 특징이다.
+publishedAt: 2026-12-29T22:00:04+0900
+tags:
+- MCP
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/hfm-manage-multiple-hugging-face-accounts-from-one-cli-with-mcp-support/194857
+  title: Hfm — Manage multiple Hugging Face accounts from one CLI, with MCP support
+  author: 4chain
+  publishedAt: 2026-12-29T18:43:36+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+개발자는 개인용과 업무용 계정을 혼용할 때 발생하는 불편함을 해결하기 위해 hfm을 개발했다. 기존의 hf auth switch는 저장된 계정 간의 전환을 처리하지만, hfm은 기본 설정을 유지하면서 개별 명령마다 다른 계정을 선택할 수 있게 해준다. 이를 통해 스크립트나 AI 에이전트 워크플로우에서 계정 전환을 반복할 필요가 없다.
+
+hfm은 별칭을 가진 여러 계정 관리, OAuth 인증을 통한 토큰 자동 갱신, 모델 및 데이터셋 관리 기능을 제공한다. 특히 AI 에이전트를 위한 로컬 MCP 서버 기능을 포함하고 있어, 에이전트가 여러 계정의 저장소를 탐색하고 비교하는 등의 작업을 수행할 수 있다. 읽기 전용 모드와 파괴적 작업에 대한 선택적 동의 기능도 포함되어 있다.
+
+현재 hfm은 초기 단계 프로젝트로 공식 Hugging Face CLI를 완전히 대체하기보다는 보조적인 도구로 설계되었다. 사용자는 공공 Hugging Face OAuth 애플리케이션을 등록하고 각 계정을 개별적으로 인증해야 하는 설정 과정이 필요하다. 설치는 pipx나 uvx를 통해 간편하게 진행할 수 있다.
+
+---
+
+원문: [Hfm — Manage multiple Hugging Face accounts from one CLI, with MCP support](https://discuss.huggingface.co/t/hfm-manage-multiple-hugging-face-accounts-from-one-cli-with-mcp-support/194857)

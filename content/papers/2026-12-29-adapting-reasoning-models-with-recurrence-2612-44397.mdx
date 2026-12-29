@@ -1,0 +1,45 @@
+---
+title: 기존 추론 모델을 더 똑똑하게 만드는 반복적 깊이 학습법, ReDAPT
+category: papers
+axis: serving
+format: explainer
+summary: 기존의 사전 학습된 트랜스포머 모델을 반복 구조로 변환하여 추론 능력을 강화하는 ReDAPT 기법이 제안되었다. 이 방법은 두 단계의 학습 과정을 통해 모델이 추가된 깊이를 효과적으로 활용하도록 훈련한다.
+publishedAt: 2026-12-29T22:00:04+0900
+tags:
+- distillation
+- fine-tuning
+- SFT
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.44397
+  title: 'ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models'
+  author: Yecheng Wu
+  publishedAt: 2026-12-28T09:00:00+0900
+  words: 20846
+paper:
+  arxivId: '2612.44397'
+  authors:
+  - Yecheng Wu
+  - Song Han
+  - Han Cai
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: low
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 3
+---
+
+Looped Transformers는 동일한 층을 반복적으로 통과시켜 각 토큰에 더 많은 연산량을 할당하는 구조다. 기존에는 이러한 모델을 처음부터 학습하거나 사전 학습된 모델을 반복 구조로 변환해야 했는데, 이번 연구에서는 ReDAPT라는 2단계 파이프라인을 통해 기존 모델을 효율적으로 변환하는 방법을 제시한다.
+
+ReDAPT는 먼저 지도 학습 미세 조정(SFT)을 통해 모델이 반복적인 구조에 적응하도록 만든다. 그 다음 온폴리시 증류(OPD)를 적용하여 모델 스스로의 반응에 대한 피드백을 활용하며, 추가된 깊이를 통해 더 효과적인 추론을 수행하도록 돕는다. 이 과정에서 반복 구조는 특히 어려운 수학 문제 해결에 집중된 성능 향상을 이끌어낸다.
+
+저자들의 주장에 따르면, ReDAPT를 적용한 모델은 경쟁 수학 분야에서 평균 13.4%p, 코드 생성에서 19.3%p, 그리고 Qwen3 모델 기반의 도구 사용에서 17.1%p의 성능 향상을 보였다. 동일한 학습 방식에서도 반복 구조를 가진 모델이 기존의 비반복 모델보다 모든 영역에서 우수한 성능을 기록했다.
+
+연구 결과에 따르면 SFT는 모델에게 반복적 깊이를 사용하는 법을 가르치고, 반복 구조는 OPD의 이득을 더 어려운 수학 문제로 이동시키는 역할을 한다. 또한 동일한 OPD 업데이트를 적용하더라도 첫 번째 반복보다 나중 반복에서 정확도가 더 많이 개선되는 특징을 보였다. 이 실험들은 ReDAPT가 기존 추론 모델을 더 강력한 반복 모델로 변환하는 효과적인 경로임을 입증한다.
+
+---
+
+원문: [ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models](https://huggingface.co/papers/2612.44397)

@@ -1,0 +1,29 @@
+---
+title: TheoremOS를 활용한 Lean 4 증명 결과의 오프라인 검증 방법
+category: community
+axis: agent
+format: explainer
+summary: TheoremOS 개발자는 모델 호출 없이도 증명 결과를 독립적으로 검증할 수 있는 방법을 제시했다. Rust CLI를 활용하면 실패한 시도와 수정 과정을 오프라인에서 재현하고 확인할 수 있다.
+publishedAt: 2026-12-29T22:00:04+0900
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/replaying-a-lean-4-proof-offline-with-the-theoremos-rust-cli/194851
+  title: Replaying a Lean 4 proof offline with the TheoremOS Rust CLI
+  author: LikC1606
+  publishedAt: 2026-12-29T15:42:43+0900
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+TheoremOS 개발자는 증명 과정에서 원래의 Lean 선언을 고정하고 호스트에서 독립적인 검증을 수행하는 방식을 설명했다. 특히 Rust CLI v0.1.0 릴리스를 통해 모델을 다시 호출하지 않고도 증명 시도와 수정 사항을 검토할 수 있는 오프라인 리플레이 기능을 제공한다.
+
+이 기능을 사용하려면 x86-64 Linux 환경에서 Git, Bubblewrap, 그리고 Elan으로 설치된 Lean 4.36.0이 필요하다. 사용자는 제공된 실행 파일을 통해 특정 디렉토리에서 리플레이를 실행하고, 결과 JSON 파일을 검토하여 로컬 검증 성공 여부를 확인할 수 있다.
+
+리플레이 결과에는 두 개의 후보가 포함되며, 첫 번째 시도에서 거부된 목표를 두 번째 후보가 수정하는 과정을 보여준다. 개발자는 다른 팀의 실행 결과를 검토할 때 어떤 파일이 유용한지 질문하며, 최종 증명과 고정된 툴체인 외에 거부된 후보나 Lean 진단 정보 중 무엇을 포함할 가치가 있는지 궁금해했다.
+
+---
+
+원문: [Replaying a Lean 4 proof offline with the TheoremOS Rust CLI](https://discuss.huggingface.co/t/replaying-a-lean-4-proof-offline-with-the-theoremos-rust-cli/194851)
