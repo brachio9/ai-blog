@@ -1,0 +1,32 @@
+---
+title: 소형 모델을 활용한 이슬람 상속 및 SQL 생성 파인튜닝 사례
+category: community
+axis: serving
+format: explainer
+summary: Faizan이라는 개발자가 Qwen 모델을 활용해 이슬람 상속 법률과 SQL 생성 태스크에서 파인튜닝을 진행한 결과다. 소형 모델에서도 적절한 학습 데이터를 통해 성능 향상이 가능함을 보여준다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/two-small-fine-tunes-qwen3-on-islamic-inheritance-qwen2-5-coder-on-text-to-sql/194897
+  title: 'Two small fine-tunes: Qwen3 on Islamic inheritance, Qwen2.5-Coder on text-to-SQL'
+  author: mr-faizan-asim
+  publishedAt: 2026-12-30T10:10:38+0900
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Faizan은 Qwen3 0.6B 및 1.7B 모델을 사용하여 이슬람 상속 관련 데이터를 학습시켰다. 그는 단순히 정답만 학습시키는 방식과 규칙 프로그램이 검증한 단계별 추론 과정을 학습시키는 방식을 비교했다. 실험 결과, 복잡한 가족 구성 사례에서 추론 과정을 포함한 모델이 훨씬 높은 정확도를 보였으나 실제 자유 형식의 질문에서는 추론 단계를 충분히 출력하지 못하는 한계도 확인했다.
+
+또한 Qwen2.5-Coder 0.5B 및 1.5B 모델을 활용해 텍스트를 SQL 쿼리로 변환하는 파인튜닝을 진행했다. Faizan은 모델이 생성한 쿼리를 실제 데이터베이스에서 실행하여 정확한 행을 반환하는지 확인하는 방식으로 성능을 측정했다. 이 실험을 통해 두 모델 모두 실행 정확도가 약 55%에서 75% 수준으로 향상되었으나, 윈도우 함수나 서브쿼리 처리에서는 여전히 약점이 남아있다는 점을 밝혔다.
+
+Faizan은 이번 실험을 통해 소형 모델이 특정 도메인 지식이나 코드 생성에서 효과적으로 작동할 수 있음을 증명했다. 그는 현재 이슬람 상속 모델이 자유 형식 질문에서도 추론 단계를 더 잘 출력하게 만드는 방법과, 실제 기업 데이터베이스 환경에서 SQL 모델의 성능을 검증할 수 있는 테스트 방안에 대해 의견을 구하고 있다.
+
+---
+
+원문: [Two small fine-tunes: Qwen3 on Islamic inheritance, Qwen2.5-Coder on text-to-SQL](https://discuss.huggingface.co/t/two-small-fine-tunes-qwen3-on-islamic-inheritance-qwen2-5-coder-on-text-to-sql/194897)

@@ -1,0 +1,37 @@
+---
+title: OpenVINO 기반 llama.cpp 성능 개선 및 GPU 버그 수정
+category: releases
+axis: serving
+format: explainer
+summary: OpenVINO 백엔드에서 NPU 캐시 히트 시 발생하는 불필요한 대기 시간을 제거했다. 또한 GPU 환경에서 발생하던 행렬 연산(MatMul)의 배치 확장 오류를 해결했다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- Copilot
+- quantization
+- LoRA
+- speculative decoding
+- KV cache
+- Whisper
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13812
+  title: b13812
+  author: github-actions[bot]
+  publishedAt: 2026-12-30T18:03:20+0900
+  words: 7074
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트에서는 OpenVINO를 사용하여 NPU에서 추론을 수행할 때 발생하는 병목 현상을 개선했다. 기존에는 모델 가중치를 해제하는 과정에서 공유 컴파일 뮤텍스를 매번 점유했기 때문에, 이미 캐싱된 데이터를 처리하는 과정에서도 불필요한 대기 시간이 발생했다. 이번 수정을 통해 캐시 히트 상황에서는 뮤텍스 점유를 건너뛰도록 개선하여 추론 지연을 줄였다.
+
+GPU 환경에서의 안정성도 강화되었다. TransposeFusion 작업 시 MatMul의 transpose_b 속성이 병합되는 과정에서 발생하는 버그를 수정했다. 기존에는 외부 배치 크기가 다를 때 잘못된 형태의 데이터를 참조하여 그래프가 거부되는 문제가 있었으나, 이제는 변환 전의 형태를 정확히 읽어와서 올바른 리셰이프(Reshape) 패턴을 유지한다.
+
+이 외에도 OpenVINO와 관련된 다양한 성능 개선 및 버그 수정이 포함되어 있다. 이번 릴리스는 전체 업데이트 내용 중 주요 개선 사항만을 요약한 것이며, 세부적인 모든 변경 사항이 포함되지는 않았다.
+
+---
+
+원문: [b13812](https://github.com/ggml-org/llama.cpp/releases/tag/b13812)

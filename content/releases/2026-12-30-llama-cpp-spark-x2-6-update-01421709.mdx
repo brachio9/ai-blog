@@ -1,0 +1,32 @@
+---
+title: 'llama.cpp 업데이트: Spark-X2.6 지원 및 4B 모델 레이블 개선'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp 최신 릴리즈에서 Spark-X2.6 모델을 위한 전용 채팅 템플릿과 4B 모델 레이블이 추가되었다. 이번 업데이트를 통해 추론 노력(reasoning_effort) 제어 및 도구 사용 기능이 강화되었다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13801
+  title: b13801
+  author: github-actions[bot]
+  publishedAt: 2026-12-29T22:35:55+0900
+  words: 748
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 llama.cpp 업데이트의 핵심은 Spark-X2.6 모델에 대한 최적화된 지원이다. 기존 Spark2.5 아키텍처를 공유하면서도, 새롭게 추가된 채팅 템플릿은 추론 노력 수준을 조절하는 지침과 압축된 도구 JSON 형식을 포함한다.
+
+기술적으로는 PEG 파서와 생성 프롬프트 테스트가 도입되었으며, 추론 과정에서의 제한 사항이 반영되었다. 또한 기존에 'unknown'으로 표시되던 36개 레이어의 4B 체크포인트에 정확한 레이블을 부여하여 모델 관리가 용이해졌다.
+
+이번 릴리즈는 Spark-X2.6 모델을 사용하는 사용자들에게 더 정교한 추론 제어와 도구 활용 환경을 제공하는 데 목적이 있다. 이번 업데이트에는 여러 변경 사항이 포함되어 있으나, 주요 변경점은 위에서 언급한 Spark 모델 지원과 레이블 개선에 집중되어 있다.
+
+---
+
+원문: [b13801](https://github.com/ggml-org/llama.cpp/releases/tag/b13801)

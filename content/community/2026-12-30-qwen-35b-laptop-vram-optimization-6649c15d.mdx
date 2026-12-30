@@ -1,0 +1,33 @@
+---
+title: VRAM 8GB 노트북에서 Qwen4-35B 모델 돌리는 법
+category: community
+axis: serving
+format: explainer
+summary: Strata를 활용해 제한된 VRAM 환경에서 대형 모델을 구동하는 최적화 사례다. 특정 설정 변경을 통해 추론 속도를 대폭 개선했다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- Codex
+- speculative decoding
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/qwen4-35b-on-a-laptop-with-8-gb-of-vram-testing-the-amd-npu-after-tuning-strata/194892
+  title: Qwen4-35B on a laptop with 8 GB of VRAM — testing the AMD NPU after tuning Strata
+  author: bigmax1132
+  publishedAt: 2026-12-30T06:22:56+0900
+  image: https://us1.discourse-cdn.com/hellohellohello/optimized/3X/6/c/6c675186c98970946f2c50a13cb18e2b82f5e69f_2_690x414.png
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Strata Canvas Tuning의 유지관리자인 bigmax113은 Razer Blade 16 노트북에서 Qwen4-35B-A3B 모델을 테스트했다. 이 테스트는 8GB VRAM이라는 제한적인 환경에서 MoE(Mixture-of-Experts) 구조를 어떻게 효율적으로 활용할 수 있는지에 초점을 맞췄다.
+
+bigmax113은 Strata를 사용하여 자주 사용되는 전문가(experts) 가중치를 VRAM에 유지하고, 캐시 미스가 발생할 때만 CPU나 PCIe를 통해 데이터를 전송하는 방식을 활용했다. 실험 결과, 2,500개 슬롯을 할당한 프로파일에서 82.88%의 전문가 캐시 적중률을 기록했다.
+
+최적화 전과 비교했을 때, bigmax113은 20개의 프로그래밍 과제를 수행하는 과정에서 전체 요청 시간을 9분 3초에서 5분 26초로 단축했다고 주장했다. 디코딩 처리량 또한 기존 78.54 tokens/s에서 91.64 tokens/s로 향상되었다.
+
+---
+
+원문: [Qwen4-35B on a laptop with 8 GB of VRAM — testing the AMD NPU after tuning Strata](https://discuss.huggingface.co/t/qwen4-35b-on-a-laptop-with-8-gb-of-vram-testing-the-amd-npu-after-tuning-strata/194892)

@@ -1,0 +1,36 @@
+---
+title: 인용 정보를 활용해 특허 검색 성능을 높인 PatentSim 모델
+category: papers
+axis: retrieval
+format: explainer
+summary: 80억 파라미터 규모의 모델을 활용해 전 세계 특허 데이터에서 관련 문헌을 더 정확하게 찾아내는 PatentSim이 공개되었다. 인용 정보를 반영한 임베딩 방식을 통해 기존 모델보다 우수한 검색 성능을 보여준다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- LoRA
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.46361
+  title: 'PatentSim: Improving Global Prior-Art Retrieval with Citation-Informed Embeddings'
+  author: Sebastian Erhardt
+  publishedAt: 2026-12-30T14:00:00+0900
+  words: 16687
+paper:
+  arxivId: '2612.46361'
+  authors:
+  - Sebastian Erhardt
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 2
+---
+
+PatentSim은 80억 개의 파라미터를 가진 범용 임베딩 모델을 기반으로 하며, 특정 특허 검토관들의 인용 데이터를 학습하여 특허 검색에 최적화했다. 연구진은 영어 특허의 제목과 초록 데이터를 활용해 LoRA 기법으로 모델을 미세 조정했다.
+
+저자들의 주장에 따르면 PatentSim은 50만 개의 특허 가족을 대상으로 한 벤치마크에서 90%의 쿼리에 대해 인용된 가족을 상위 22위 안에 찾아냈다. 이는 기존의 강력한 특허 인코더가 상위 47위까지 확인해야 했던 것보다 개선된 수치다. 또한 전 세계 7,420만 개의 영어 특허 가족 데이터에서도 PaECTER 인덱스나 BM25보다 높은 검색 정확도를 기록했다고 주장한다.
+
+독립적인 DAPFAM 벤치마크에서도 PatentSim은 모든 외부 베이스라인 모델보다 높은 순위를 기록했다. 연구진은 모델의 성능을 검증하기 위해 벤치마크와 코드, 그리고 어댑터 가중치를 공개적으로 배포했다.
+
+---
+
+원문: [PatentSim: Improving Global Prior-Art Retrieval with Citation-Informed Embeddings](https://arxiv.org/abs/2612.46361)

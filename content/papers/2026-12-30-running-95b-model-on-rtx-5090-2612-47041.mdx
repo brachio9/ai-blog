@@ -1,0 +1,38 @@
+---
+title: RTX 5090 한 장으로 950억 파라미터 모델을 돌리는 방법
+category: papers
+axis: serving
+format: explainer
+summary: RTX 5090의 32GB 메모리 한계를 극복하고 95B 규모의 대형 언어 모델을 단일 GPU에서 구동하는 ZeroLattice 엔진이 공개되었다. 이 기술은 메모리 효율을 극대화하여 긴 문맥 유지와 빠른 추론 속도를 동시에 확보하는 데 집중한다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- SWE-bench
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.47041
+  title: 'ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090'
+  author: Chafik Moucharaf
+  publishedAt: 2026-12-30T14:00:00+0900
+  words: 7818
+paper:
+  arxivId: '2612.47041'
+  authors:
+  - Chafik Moucharaf
+  - Ashish Gupta
+  - Prayush Adhikari
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+최근 공개된 ZeroLattice는 95.2B 파라미터를 가진 Mistral 5 Nano 모델을 소비자용 GPU인 RTX 5090에서 구동하기 위한 전용 엔진이다. 일반적으로 이 정도 규모의 모델을 4비트 정밀도로 실행하려면 58GB 이상의 메모리가 필요하지만, ZeroLattice는 이를 32GB VRAM 안에 모두 수용하며 호스트 메모리 오프로딩 없이 작동한다.
+
+저자들은 모델의 무게를 줄이는 것보다 중요한 것이 Python 오버헤드, KV 캐시 성장, 반복적인 상태 롤백으로 인한 GPU 대기 시간을 줄이는 것이라고 주장한다. 이를 위해 C++20과 CUDA 기반의 독립 엔진을 구축했으며, 혼합 정밀도 압축과 2스트림 실행, 그리고 2비트 희소 KV 압축 기술을 결합하여 메모리 효율을 극대화했다.
+
+저자들의 주장에 따르면 ZeroLattice는 기본 클록에서 320~333 tok/s의 디코딩 속도를 달성하며 llama.cpp 대비 약 1.58~1.64배 빠른 성능을 보여준다. 또한 200만 토큰에 달하는 단일 GPU 문맥 유지와 높은 수준의 벤치마크 점수를 기록했다고 주장하며, 실제 소프트웨어 엔지니어링 과제에서도 llama.cpp보다 빠른 해결 성능을 보였다고 설명한다.
+
+---
+
+원문: [ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090](https://arxiv.org/abs/2612.47041)

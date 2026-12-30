@@ -1,0 +1,32 @@
+---
+title: 'llama.cpp 업데이트: 프롬프트 캐시 보안 및 안정성 강화'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp의 최신 릴리즈에서는 서버의 디스크 프롬프트 캐시 파일 생성 방식이 개선되었다. 보안과 안정성을 위해 파일 권한 설정 및 임시 파일 쓰기 방식이 변경되었다.
+publishedAt: 2026-12-30T22:00:02+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13808
+  title: b13808
+  author: github-actions[bot]
+  publishedAt: 2026-12-30T07:25:08+0900
+  words: 721
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 llama.cpp b13808 업데이트에서 가장 눈에 띄는 변화는 서버의 디스크 프롬프트 캐시 파일 생성 방식이다. 기존 방식에서 개선된 보안 설정이 적용되어, 캐시 파일이 생성될 때 권한 모드가 0600으로 제한된다. 이는 파일 접근 권한을 최소화하여 보안을 강화하려는 의도다.
+
+또한 시스템 안정성을 위해 디스크 프롬프트 캐시를 기록할 때 고유한 임시 파일을 사용하여 쓰는 방식이 도입되었다. 이러한 변경 사항은 서버 환경에서 캐시 데이터를 다룰 때 발생할 수 있는 충돌이나 보안 취약점을 방지하는 데 도움을 준다.
+
+이번 릴리즈는 다양한 플랫폼과 가속기를 지원하며, 특히 CUDA 12 및 13, Vulkan, OpenVINO 등 다양한 환경에서의 실행 파일이 포함되어 있다. 다만 이번 요약에서는 핵심적인 변경 사항인 캐시 관리 개선 부분만을 다루었으며, 전체 릴리즈 노트에는 더 많은 세부 사항이 포함되어 있다.
+
+---
+
+원문: [b13808](https://github.com/ggml-org/llama.cpp/releases/tag/b13808)
