@@ -1,0 +1,30 @@
+---
+title: LLM 어텐션 기법 83개를 한눈에 비교하는 시각화 도구
+category: community
+axis: serving
+format: explainer
+summary: 파이토치 한국 사용자 모임에서 개발한 Attention Lab은 다양한 LLM 어텐션 기법의 연산 과정을 시각적으로 비교해 주는 웹 사이트다. 초기 어텐션부터 최신 희소 어텐션까지 83개의 기법을 동일한 조건에서 비교할 수 있다.
+publishedAt: 2026-12-31T22:00:03+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/attention-lab-llm-83-by-pytorchkr/13010
+  title: 'Attention Lab: 여러 LLM 어텐션 기법들(83개)의 연산 과정을 시각화 및 비교하는 사이트 (by PyTorchKR🇰🇷)'
+  author: 9bow
+  publishedAt: 2026-12-28T14:00:05+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/5/9/59301bd87a8815dba0f66edf168a8bff17b85b8a_2_1028x694.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+트랜스포머와 대형 언어 모델의 핵심인 어텐션은 모델마다 GQA, MLA, 희소 어텐션 등 다양한 변형으로 존재한다. 하지만 논문마다 수식 표기와 그림이 달라 여러 기법을 나란히 놓고 비교하기는 쉽지 않다는 문제가 있다. Attention Lab은 이러한 불편함을 해결하기 위해 동일한 예문과 단계를 사용하여 83개의 어텐션 기법을 동일한 형식으로 정리했다.
+
+이 프로젝트는 별도의 설치 없이 웹 브라우저에서 한국어와 영어를 지원하며, 사용자는 특정 단어를 선택해 가중치와 출력이 계산되는 과정을 직접 확인할 수 있다. 또한 두 기법을 나란히 배치하여 비교하는 화면과 9가지 실험 조건을 제공한다. 제작자는 이 사이트를 GPT-6.2 Astra 모델의 성능 확인을 겸하여 제작했다고 밝혔다.
+
+사이트에서는 각 기법의 대표 논문을 바탕으로 정리한 수식과 해설, 실행 가능한 NumPy 예제 코드를 제공하며 오프라인용 PDF 학습서도 함께 제공한다. 다만 사이트에 표시되는 수치들은 제작자가 설정한 작은 벡터로 계산한 예시 값이므로, 이를 실제 모델의 가중치나 기법 간의 성능 차이로 해석해서는 안 된다.
+
+---
+
+원문: [Attention Lab: 여러 LLM 어텐션 기법들(83개)의 연산 과정을 시각화 및 비교하는 사이트 (by PyTorchKR🇰🇷)](https://discuss.pytorch.kr/t/attention-lab-llm-83-by-pytorchkr/13010)

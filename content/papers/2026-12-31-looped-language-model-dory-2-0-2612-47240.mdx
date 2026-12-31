@@ -1,0 +1,48 @@
+---
+title: 파라미터 추가 없이 성능을 높이는 반복형 언어 모델 Dory2.0
+category: papers
+axis: serving
+format: explainer
+summary: Dory2.0은 반복 구조를 활용해 추론 비용에 따라 성능을 조절하는 40억 파라미터 규모의 언어 모델이다. 동일한 체크포인트로 반복 횟수를 늘려 정확도를 높이는 것이 특징이다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- distillation
+- speculative decoding
+draft: false
+source:
+  url: https://huggingface.co/papers/2612.47240
+  title: 'Dory2.0 4B: A Looped Language Model That Teaches Itself'
+  author: Faisal Ladhak
+  publishedAt: 2026-12-29T09:00:00+0900
+  words: 15911
+  image: https://arxiv.org/html/2612.47240v1/assets/huggingface-color.png
+paper:
+  arxivId: '2612.47240'
+  authors:
+  - Faisal Ladhak
+  - Shantanu Acharya
+  - Adi Renduchintala
+  - Brian Chmiel
+  - Santiago Akle Serano
+  - Simeng Sun
+  - Krishna C Puvvada
+  - Boris Ginsburg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+  popularity:
+    kind: hf-upvotes
+    count: 8
+---
+
+Dory2.0은 Gated DeltaProduct와 어텐션 레이어를 결합하고, 공유 재귀 블록을 1회에서 4회까지 반복적으로 적용하는 하이브리드 구조를 채택했다. 이 방식은 추가적인 파라미터 증가 없이도 추론 계산량에 따라 모델의 성능을 유연하게 조절할 수 있게 한다. 모델은 각 토큰의 은닉 상태 변화량을 학습하는 적응형 델타 업데이트와 반복 횟수 내의 위치를 알려주는 루프 조건화 메커니즘을 포함한다.
+
+저자들은 모델의 성능을 극대화하기 위해 깊이 증류(depth distillation) 기법을 도입했다. 이는 더 많은 반복 횟수를 가진 모델을 교사로 삼아 적은 반복 횟수의 모델을 학습시키는 사후 학습 단계로, 모든 반복 횟수에서 평균 점수를 개선하는 효과를 얻었다. 특히 1회 반복 모델에서 가장 큰 성능 향상이 나타났다.
+
+저자들의 주장에 따르면 Dory2.0은 13개 벤치마크에서 반복 횟수를 1회에서 4회로 늘릴 때 평균 점수가 43.3에서 58.6으로 상승했으며, 이는 약 9배 더 많은 파라미터를 가진 모델과 대등한 수준이다. 동시에 출력 길이를 44% 줄이는 효과도 확인되었다. 또한 추론 효율을 높이기 위해 마지막 루프의 KV 캐싱과 자기 투기적 디코딩(self-speculative decoding)을 적용하여 동일 체크포인트에서 표준 4회 반복 디코딩 대비 최대 1.78배의 처리량을 달성했다고 주장한다.
+
+---
+
+원문: [Dory2.0 4B: A Looped Language Model That Teaches Itself](https://huggingface.co/papers/2612.47240)

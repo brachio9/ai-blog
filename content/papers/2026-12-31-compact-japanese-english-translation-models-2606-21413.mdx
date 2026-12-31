@@ -1,0 +1,41 @@
+---
+title: 저사양 환경에서도 돌아가는 일본어-영어 번역 모델, CAT-Translate
+category: papers
+axis: serving
+format: explainer
+summary: 제한된 GPU 자원과 개인정보 보호가 중요한 비즈니스 환경을 위해 최적화된 일본어-영어 번역 모델이 공개되었다. 0.8B에서 7B 규모의 모델은 CPU 환경에서도 구동이 가능하며 실용적인 성능을 제공한다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- quantization
+- fine-tuning
+- GRPO
+draft: false
+source:
+  url: https://arxiv.org/abs/2606.21413
+  title: 'Beyond WMT: Building Compact Open-Source Models for Real-World Japanese-English Translation'
+  author: Yuu Jinnai
+  publishedAt: 2026-12-30T14:00:00+0900
+  words: 14907
+  image: https://arxiv.org/html/2606.21413v2/benchmark_correlation.png
+paper:
+  arxivId: '2606.21413'
+  authors:
+  - Yuu Jinnai
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+기업이 법률이나 의료 문서를 번역할 때는 단순히 높은 성능뿐만 아니라 개인정보 보호와 제한된 GPU 예산 같은 실질적인 제약 조건을 고려해야 한다. 기존의 대형 모델은 비용이 많이 들거나 외부 호스팅이 필요할 수 있어, 특정 배포 환경에 맞는 모델 선택이 중요하다.
+
+연구진은 이러한 문제를 해결하기 위해 0.8B에서 7B 파라미터 규모의 오픈소스 일본어-영어 양방향 번역 모델인 CAT-Translate를 개발했다. 이 모델들은 정제된 합성 병렬 데이터와 2단계 지도 학습, 그리고 Multi-Objective GRPO 기법을 통해 학습되었으며 모델과 학습 데이터가 모두 공개되었다.
+
+저자들의 주장에 따르면 CAT-Translate-7B는 7B 이하의 다운로드 가능한 모델 중 가장 높은 평균 BLEU 점수를 기록했다. 또한 CPU 측정 결과에 따르면 양자화된 0.8B 및 1.4B 모델은 보급형 스마트폰이나 데스크톱 CPU에서 로컬로 실행될 수 있으며, 품질과 속도 사이의 명확한 트레이드오프를 보여준다.
+
+이번 연구는 실제 배포 제약 조건 하에서 특정 애플리케이션에 적합한 모델을 선택하는 데 필요한 실무적인 학습 레시피와 실증적 근거를 제공한다.
+
+---
+
+원문: [Beyond WMT: Building Compact Open-Source Models for Real-World Japanese-English Translation](https://arxiv.org/abs/2606.21413)

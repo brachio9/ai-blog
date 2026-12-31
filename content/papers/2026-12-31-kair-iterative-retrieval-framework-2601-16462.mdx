@@ -1,0 +1,46 @@
+---
+title: 복잡한 질문에 답하는 RAG의 한계와 KAIR의 해결책
+category: papers
+axis: retrieval
+format: explainer
+summary: 기존 RAG 시스템은 여러 문서에 흩어진 정보를 통합하고 추론하는 데 어려움을 겪는다. KAIR는 반복적 검색 과정에서 핵심 정보를 고정하는 인덱스를 구축하여 모델의 추론 능력을 강화한다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- RAG
+draft: false
+source:
+  url: https://arxiv.org/abs/2601.16462
+  title: 'Finding What Matters: Anchoring Context Knowledge with Evolving Indices for Iterative Retrieval'
+  author: Mingyan Wu
+  publishedAt: 2026-12-30T14:00:00+0900
+  words: 14097
+  image: https://arxiv.org/html/2601.16462v3/intro_fig.png
+paper:
+  arxivId: '2601.16462'
+  authors:
+  - Mingyan Wu
+  - Zhenghao Liu
+  - Xinze Li
+  - Yuqing Lan
+  - Yukun Yan
+  - Shuo Wang
+  - Cheng Yang
+  - Minghe Yu
+  - Zheni Zeng
+  - Maosong Sun
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+검색 증강 생성(RAG)은 외부 지식을 활용해 LLM의 환각 현상을 줄이는 주요 방식이지만, 노이즈가 많은 문서들 사이에서 핵심 증거를 찾아내는 데는 여전히 한계가 있다. 특히 여러 단계를 거쳐야 답을 얻을 수 있는 멀티홉(multi-hop) 시나리오에서 기존 시스템은 흩어진 정보를 효과적으로 연결하지 못하는 문제를 드러낸다.
+
+이 문제를 해결하기 위해 제안된 KAIR는 반복적 검색 과정에서 핵심 지식을 고정하는 'Knowledge Anchoring' 프레임워크다. KAIR는 검색된 문서에서 중요한 증거를 추출하여 지식 인덱스를 점진적으로 업데이트하며, 이 인덱스는 LLM이 현재 확보한 지식의 충분성을 판단하고 다음 검색 쿼리를 생성하는 데 필요한 나침반 역할을 수행한다.
+
+최종적으로 모델은 검색된 문서와 완성된 인덱스를 동시에 활용하여 답변을 생성한다. 저자들의 주장에 따르면, KAIR는 4개의 멀티홉 질의응답 벤치마크에서 기존의 강력한 RAG 베이스라인 모델들보다 일관된 성능 우위를 보여주었다. 분석 결과 KAIR는 검색 과정에서 발생하는 컨텍스트 노이즈를 줄이고, 분산된 증거들을 연결하여 추론하는 능력을 효과적으로 개선하는 것으로 나타났다.
+
+---
+
+원문: [Finding What Matters: Anchoring Context Knowledge with Evolving Indices for Iterative Retrieval](https://arxiv.org/abs/2601.16462)

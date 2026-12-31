@@ -1,0 +1,37 @@
+---
+title: 16GB 맥북에서도 돌아가는 26B급 추론 모델, Neutrino-2 등장
+category: community
+axis: agent
+format: explainer
+summary: Fermion Research가 Inkling 2 Mini 모델을 4.8GB로 압축한 Neutrino-2를 공개했다. 이 모델은 메모리 제한이 있는 노트북 환경에서 고성능 추론 모델을 구동할 수 있게 해준다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- MCP
+- distillation
+- MMLU
+- GPQA
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/neutrino-2-16gb-m5-inkling-2-mini-4-8gb/13016
+  title: Neutrino-2, 16GB M5 맥북에서 사용이 가능하도록 Inkling 2 Mini를 4.8GB로 압축한 공개 모델 (단, 상업 이용은 조건부 무료)
+  author: 9bow
+  publishedAt: 2026-12-28T08:30:32+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/f/0/f0c0bcbe7d3db66c399d0e9d0ef7e6f55dc6c6c9_2_1028x682.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+Fermion Research는 26.4B 파라미터를 가진 Inkling 2 Mini 모델을 4.8GB 크기로 압축한 Neutrino-2를 발표했다. 이는 기존 16비트 가중치 대비 약 11분의 1 수준이며, 공식 4비트 양자화 버전보다도 4분의 1이나 작은 크기다. 덕분에 16GB 메모리를 가진 M5 맥북 에어에서도 원활하게 구동이 가능하다.
+
+Fermion Research는 9종의 벤치마크를 통해 이 모델이 공식 배포판 성능의 98.8%를 유지한다고 주장했다. 다만 대학원 수준의 과학 문제를 다루는 GPQA-Diamond 항목에서는 성능 하락이 관찰되었다. 실제 사용 환경에서는 추측 디코딩 기술을 활용해 초당 최대 102.1토큰의 생성 속도를 보여주며 효율적인 추론 성능을 제공한다.
+
+이 모델은 루프 트랜스포머 구조를 가진 Inkling 2 Mini를 기반으로 하며, 압축 과정에서 발생하는 오차가 누적되기 쉬운 루프 구조의 특성을 고려하여 설계되었다. Fermion Research는 모델 가중치 외에도 전용 실행 엔진과 KV 캐시 압축 기법 등을 함께 제공하며 로컬 환경에서의 활용성을 높였다.
+
+Neutrino-2는 Fermion Community License 1.1을 따르며, 연 매출과 투자금이 100만 달러 미만인 조직에 한해 조건부 무료로 상업적 이용이 가능하다. 현재 Apple Silicon 및 NVIDIA, AMD, Intel GPU 환경에서 실행이 가능하며, 이미지 입력이나 공식 GGUF 파일은 지원하지 않는다.
+
+---
+
+원문: [Neutrino-2, 16GB M5 맥북에서 사용이 가능하도록 Inkling 2 Mini를 4.8GB로 압축한 공개 모델 (단, 상업 이용은 조건부 무료)](https://discuss.pytorch.kr/t/neutrino-2-16gb-m5-inkling-2-mini-4-8gb/13016)

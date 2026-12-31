@@ -1,0 +1,32 @@
+---
+title: 'llama.cpp 업데이트: KV 캐시 복원 시 SWA 셀 유지 개선'
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp b13791 버전에서 KV 캐시 복원 시 발생하는 데이터 불일치 문제를 해결했다. --swa-full 옵션 사용 시 특정 조건에서 재처리되던 슬롯을 유지하도록 개선되었다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- Claude Code
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13791
+  title: b13791
+  author: github-actions[bot]
+  publishedAt: 2026-12-29T08:52:06+0900
+  words: 787
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 KV 캐시 관리 방식의 개선이다. 기존에는 --swa-full 옵션을 활성화하더라도 특정 윈도우를 벗어나는 슬롯이 재활용되거나 상태 기록에서 제외되는 문제가 있었다. 이로 인해 복원된 슬롯이 윈도우보다 깊은 위치에서 어긋날 경우 전체가 다시 처리되는 비효율이 발생했다.
+
+이를 해결하기 위해 swa_keep_all 플래그가 도입되었다. 이 플래그는 --swa-full이 활성화될 때 llama_kv_cache_iswa에 의해 설정되며, 슬롯을 찾는 경로와 상태 기록 과정에서 모두 체크된다. 이를 통해 복원된 슬롯이 윈도우 밖의 접두사를 재사용하더라도 데이터가 유실되지 않도록 보장한다.
+
+개발팀은 서버 테스트를 통해 64개 토큰 윈도우 환경에서 --swa-full을 사용할 때, 복원된 슬롯이 윈도우 외부의 접두사를 올바르게 재사용하는지 확인했다. 이번 업데이트는 전체 릴리스 노트 중 일부 내용이며, 다른 변경 사항이 포함되어 있을 수 있다.
+
+---
+
+원문: [b13791](https://github.com/ggml-org/llama.cpp/releases/tag/b13791)

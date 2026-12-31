@@ -1,0 +1,32 @@
+---
+title: PLaMo 2 모델의 수치 오류 해결을 위한 스케일링 업데이트
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp b13755 버전에서 PLaMo 2 모델의 수치 안정성을 개선하는 업데이트가 포함되었다. 특정 연산에서 발생하는 NaN 오류를 방지하기 위해 입력값 스케일링 로직이 추가되었다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- quantization
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13755
+  title: b13755
+  author: github-actions[bot]
+  publishedAt: 2026-12-28T23:35:56+0900
+  words: 861
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 릴리스의 핵심은 PLaMo 2 모델을 사용할 때 발생하는 수치 오류를 해결한 것이다. 기존에는 Mamba 출력 투영 단계에서 입력값이 1e10을 초과하는 경우가 발생했는데, 이로 인해 F16이나 양자화된 가중치를 사용할 때 CUDA 환경에서 NaN이 발생하거나 CPU에서 Q8_0 사용 시 문제가 생기는 현상이 있었다.
+
+이를 해결하기 위해 각 토큰을 평균 크기로 나누고 다시 곱하는 선형 스케일링 방식을 도입했다. 특히 입력 임베딩이 모두 0인 경우 발생할 수 있는 0으로 나누기 오류를 방지하기 위해 스케일 값을 최소 1로 제한하는 안전 장치도 함께 마련되었다.
+
+이번 수정 사항은 F32나 BF16 가중치를 사용하는 경우에는 적용되지 않는다. 해당 형식들은 이미 반정밀도(half float)를 초과하는 범위를 처리할 수 있기 때문에 기존의 행렬 곱셈 방식을 그대로 유지한다. 이번 업데이트는 PLaMo 2 모델의 안정적인 추론을 위해 필수적인 개선 사항이다.
+
+---
+
+원문: [b13755](https://github.com/ggml-org/llama.cpp/releases/tag/b13755)

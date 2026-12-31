@@ -1,0 +1,36 @@
+---
+title: 루프 언어 모델의 생성 속도를 획기적으로 높이는 2DSD 기술
+category: community
+axis: serving
+format: explainer
+summary: UC Berkeley와 FuriosaAI 연구진은 루프 언어 모델의 추론 속도를 개선하는 2DSD 기법을 공개했다. 이 기술은 토큰과 루프라는 두 축에서 동시에 추측 디코딩을 수행하여 생성 효율을 극대화한다.
+publishedAt: 2026-12-31T22:00:03+0900
+tags:
+- vLLM
+- distillation
+- speculative decoding
+- KV cache
+- GPQA
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/2dsd-uc-berkeley/13052
+  title: '2DSD: UC Berkeley 연구진이 공개한, 루프 언어 모델을 토큰과 루프 두 축에서 가속하는 추측 디코딩'
+  author: 9bow
+  publishedAt: 2026-12-30T08:30:42+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/a/d/add946198572422e4776dd08bb3fc5d701e27114_2_1028x706.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+루프 언어 모델은 동일한 가중치의 층을 반복 적용하여 파라미터 증가 없이 모델의 깊이를 확보하는 방식이다. 하지만 토큰 생성 시 루프 횟수만큼 시간이 늘어나고 KV 캐시 메모리도 비례해서 증가한다는 단점이 있다. 연구진은 이를 해결하기 위해 토큰과 루프라는 두 방향에서 동시에 추측 디코딩을 적용하는 2DSD(Two-Dimensional Speculative Decoding)를 제안했다.
+
+2DSD는 작은 초안 모델이 여러 토큰을 한꺼번에 추측하는 토큰 축과, 앞쪽 루프의 중간 예측을 활용해 다음 토큰의 계산을 미리 시작하는 루프 축을 결합한 방식이다. 기존의 DFlash-2가 토큰 블록 단위로만 겹쳐서 진행했다면, 2DSD는 블록 단위로 루프를 겹쳐서 진행하기 때문에 더 빠르게 토큰을 확정할 수 있다. 또한 루프마다 따로 저장하던 KV 캐시를 대부분 하나로 공유하여 메모리 효율도 높였다.
+
+연구진은 H100 GPU 한 장에서 Ouro-2.6B 모델을 테스트했을 때, 일반 디코딩 대비 평균 6.7배에서 9.0배 빠른 생성 속도를 확인했다고 주장했다. 다만 루프 횟수가 적은 모델에서는 기존 방식인 DFlash-2가 더 빠를 수 있으며, 현재 공개된 코드는 단일 요청 처리를 위한 연구용 구현이므로 실제 서버 환경에서의 성능은 확인되지 않았다.
+
+---
+
+원문: [2DSD: UC Berkeley 연구진이 공개한, 루프 언어 모델을 토큰과 루프 두 축에서 가속하는 추측 디코딩](https://discuss.pytorch.kr/t/2dsd-uc-berkeley/13052)
