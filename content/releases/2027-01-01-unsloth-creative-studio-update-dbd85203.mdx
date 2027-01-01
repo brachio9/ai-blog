@@ -1,0 +1,36 @@
+---
+title: 'Unsloth Creative Studio 업데이트: Qwen4 성능 개선 및 편의성 강화'
+category: releases
+axis: serving
+format: explainer
+summary: Unsloth Creative Studio가 350개 이상의 개선 사항을 포함한 대규모 업데이트를 공개했다. 이번 업데이트는 모델 로딩 속도 개선과 Qwen4 모델의 성능 최적화에 집중했다.
+publishedAt: 2027-01-01T22:00:02+0900
+tags:
+- LoRA
+- fine-tuning
+- GRPO
+draft: false
+source:
+  url: https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta
+  title: Creative Studio Fixes + Faster Qwen4
+  author: shimmyshimmer
+  publishedAt: 2026-12-31T22:18:42+0900
+  words: 672
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 사용자 경험을 개선하는 속도와 안정성이다. 모델을 처음 실행할 때 전체 파일을 확인하며 대기하는 시간이 사라졌으며, 이미지나 비디오 작업 중 모델을 교체해도 기존 작업 내용이 유지되도록 개선되었다. 또한 리눅스 환경에서 메모리보다 큰 모델을 실행할 수 있게 되는 등 하드웨어 활용도도 높아졌다.
+
+성능 측면에서는 Qwen4 모델에 대한 최적화가 눈에 띈다. Unsloth 측은 12GB NVIDIA GPU 환경에서 Qwen4의 프롬프트 읽기 속도가 최대 1.45배 빨라졌으며, 컨텍스트 길이를 기존 32K에서 최대 131K까지 확장할 수 있다고 주장한다. M5 맥 사용자 역시 최신 OS 환경에서 속도 향상을 체감할 수 있다.
+
+기타 편의 기능도 대폭 강화되었다. 비디오 클립을 하나로 합치는 기능이 추가되었고, SDXL 모델의 다운로드 크기가 절반 수준으로 줄어들었다. 채팅 인터페이스에서는 수식 중복 표시 오류가 수정되었으며, 백업 복구 시에도 고정된 채팅이나 프로젝트 지침이 유지되는 등 세부적인 사용성 개선이 이루어졌다.
+
+이번 업데이트는 단순히 버그 수정에 그치지 않고, 더 적은 자원으로 더 긴 문맥을 처리하고 더 빠른 반응 속도를 확보하는 데 초점을 맞추고 있다. 특히 Qwen4 모델을 활용하는 사용자들에게는 컨텍스트 확장과 속도 개선이 큰 변화로 다가올 것이다.
+
+---
+
+원문: [Creative Studio Fixes + Faster Qwen4](https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta)

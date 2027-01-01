@@ -1,0 +1,43 @@
+---
+title: 음성 AI 에이전트의 실시간 도구 활용 능력을 평가하는 FD-ToolBench 공개
+category: papers
+axis: agent
+format: explainer
+summary: 음성 AI 에이전트가 대화 도중 외부 도구를 호출하고 결과를 처리하는 전 과정을 평가하는 FD-ToolBench가 발표되었다. 기존 벤치마크가 개별 요소에 집중했다면, 이 지표는 실시간 대화의 흐름과 상호작용 타이밍을 통합적으로 측정한다.
+publishedAt: 2027-01-01T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.50110
+  title: 'FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery'
+  author: Yewei Zhou
+  publishedAt: 2027-01-01T14:00:00+0900
+paper:
+  arxivId: '2612.50110'
+  authors:
+  - Yewei Zhou
+  - Xinru Wang
+  - Yihua Teng
+  - Xudong Xie
+  - Linpeng Chen
+  - Hao Chen
+  - Shaojun Zhang
+  - Guoliang Fan
+  - Bin Zhang
+  - Zhiwei Xu
+  - Pengjie Ren
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 2
+---
+
+최근 음성 모델의 발전으로 대화 중에 외부 도구를 사용하는 풀듀플렉스(Full-Duplex) 음성 에이전트가 가능해졌다. 하지만 기존의 평가 방식은 도구 호출이나 결과 전달과 같은 개별적인 단계만을 따로 평가하는 데 그치는 한계가 있었다. 이를 해결하기 위해 연구진은 실시간 대화 시나리오를 포함한 통합 벤치마크인 FD-ToolBench를 제안했다.
+
+FD-ToolBench는 실시간 도구 호출과 비동기 결과 전달 과정에서 발생하는 7가지 핵심 의사결정 단계를 포괄한다. 이 프레임워크는 단순히 작업의 정확도만 보는 것이 아니라, 각 단계에서 발생하는 상호작용의 타이밍까지 함께 평가하는 특징이 있다. 이를 통해 에이전트가 실제 대화 흐름 속에서 얼마나 적절하게 반응하는지 확인할 수 있다.
+
+연구진은 11개의 상용 및 오픈소스 에이전트를 대상으로 실험을 진행했다. 저자들의 주장에 따르면, 에이전트들은 도구 호출 단계와 결과 전달 단계에서 뚜렷한 성능 차이를 보였으며 에이전트 구조에 따라 서로 다른 실패 패턴이 나타났다. 이러한 결과는 음성 에이전트를 평가할 때 전체 상호작용 프로세스를 종합적으로 고려해야 한다는 점을 시사한다.
+
+---
+
+원문: [FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery](https://arxiv.org/abs/2612.50110)

@@ -1,0 +1,32 @@
+---
+title: llama.cpp에 Granite Docling V2 모델 지원 추가
+category: releases
+axis: serving
+format: explainer
+summary: llama.cpp 최신 업데이트에서 Granite Docling V2 모델에 대한 핵심 지원이 추가되었다. 이미지 전처리, 타일링, 시각적 토큰 순서 및 비전 그래프 통합 기능이 포함되었다.
+publishedAt: 2027-01-01T22:00:02+0900
+tags:
+- OpenCode
+draft: false
+source:
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b13844
+  title: b13844
+  author: github-actions[bot]
+  publishedAt: 2026-12-31T09:04:10+0900
+  words: 1072
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+이번 업데이트의 핵심은 Granite Docling V2 모델을 llama.cpp에서 원활하게 실행할 수 있도록 하는 구조적 지원이다. 개발팀은 이미지 전처리 및 타일링 시스템을 구축하고, 시각적 토큰의 순서와 비전 그래프 지원을 포함하여 모델의 핵심 기능을 통합했다.
+
+기술적으로는 딥스택(deepstack) 통합과 시각적 구성 요소의 정렬을 위한 개선이 이루어졌다. 특히 현재는 추론 시 코스(coarse) 경로를 기본으로 사용하며, 향후 업데이트를 고려하여 파인(fine) 텐서와 관련 매개변수들을 보존하는 방식으로 구현되었다.
+
+기타 변경 사항으로는 GGML 관련 행렬 곱셈 및 Metal 융합 CI 오류 수정이 포함되었다. 이번 릴리스는 전체 변경 사항 중 Granite Docling V2 지원에 집중되어 있으며, 상세한 기술적 수정 사항은 전체 릴리스 노트에서 확인할 수 있다.
+
+---
+
+원문: [b13844](https://github.com/ggml-org/llama.cpp/releases/tag/b13844)

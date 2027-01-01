@@ -1,0 +1,43 @@
+---
+title: 멀티모달 데이터를 위한 고성능 LLM 에이전트 메모리 시스템, SuperMem
+category: papers
+axis: agent
+format: explainer
+summary: LLM 에이전트가 텍스트, 이미지, 오디오, 비디오 등 다양한 모달리티를 포함한 장기 기억을 효율적으로 관리하도록 돕는 SuperMem이 공개되었다. 이 시스템은 하이퍼그래프 구조를 활용해 모달리티 간의 간극을 줄이고 반복되는 정보를 효과적으로 통합한다.
+publishedAt: 2027-01-01T22:00:02+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.51000
+  title: 'SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents'
+  author: Haoran Luo
+  publishedAt: 2027-01-01T14:00:00+0900
+  words: 26123
+  image: https://arxiv.org/html/2612.51000v1/fig1_overview.png
+paper:
+  arxivId: '2612.51000'
+  authors:
+  - Haoran Luo
+  - Yifan Zhu
+  - Mohan Zhu
+  - Kaiwen Xue
+  - Fangyu Hao
+  - Yu Feng
+  - Luu Anh Tuan
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 에이전트 메모리 시스템은 텍스트 중심의 하이퍼그래프 구조나 단순한 평면 구조의 멀티모달 저장 방식에 머물러 있었다. 이로 인해 저장 시 모달리티가 붕괴되거나, 정보 인출 시 모달리티 간의 차이가 발생하고, 업데이트 과정에서 반복되는 정보 처리에 어려움을 겪는 문제가 존재했다.
+
+연구진은 이러한 문제를 해결하기 위해 'SuperMem'이라는 온니-네이티브(omni-native) 슈퍼-하이퍼그래프 메모리 구조를 제안했다. 이 방식은 각 단위의 텍스트와 미디어 데이터를 첫 번째 수준의 하이퍼엣지에 결합하고, 이를 다시 에피소드 단위의 두 번째 수준 하이퍼엣지에 중첩하는 구조를 취한다. 이 과정에서 추가적인 LLM 호출 없이도 효율적인 구조화가 가능하다.
+
+SuperMem은 각 모달리티가 쿼리별 중앙값 이상의 기여도를 가질 때만 인식하는 공동 교차 모달리티 인출 방식을 사용하며, 반복되는 정보는 통합하고 수정된 정보는 대체하는 보수적 통합 방식을 채택했다. 이를 통해 데이터의 손실 없이 효율적인 메모리 업데이트를 수행한다.
+
+저자들의 주장에 따르면, SuperMem은 9개의 텍스트, 멀티모달, 온니-모달 벤치마크에서 13개의 기존 메모리 모델 대비 가장 우수한 평균 성능을 기록했다. 특히 가장 강력한 기존 모델보다 평균 9.5점 높은 점수를 기록했다고 주장하며, 관련 소프트웨어와 데이터는 공개적으로 제공된다.
+
+---
+
+원문: [SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents](https://arxiv.org/abs/2612.51000)

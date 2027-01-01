@@ -1,0 +1,36 @@
+---
+title: 내 컴퓨터에서 돌아가는 AI 에이전트 구축하기
+category: community
+axis: agent
+format: explainer
+summary: 스탠퍼드 대학교 학생 연구실인 The Local AI Lab이 로컬 환경에서 실행 가능한 AI 에이전트 강의와 연구 결과를 공개했다. 외부 서비스 없이 개인 하드웨어에서 작동하는 오픈소스 기반의 에이전트 구축 방법과 하네스 성능 비교 데이터를 확인할 수 있다.
+publishedAt: 2027-01-01T22:00:02+0900
+tags:
+- RAG
+- Aider
+- quantization
+- LoRA
+- fine-tuning
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/the-local-ai-lab-ai/13044
+  title: 'The Local AI Lab: 스탠퍼드 학생 연구실이 공개한, 로컬 AI 에이전트 강의와 하네스 비교 연구'
+  author: 9bow
+  publishedAt: 2027-01-01T18:30:59+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/4/8/4878333d02b606e5933e467eba3f69b46f4344e8_2_1028x704.jpeg
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+The Local AI Lab은 외부로 데이터를 전송하지 않고 개인 장비에서 AI를 실행하는 것을 목표로 하는 스탠퍼드 대학교 학생 연구실이다. 이들은 오픈소스 모델 사용과 로컬 하드웨어 기반 실행, 그리고 사용자 승인 데이터를 통한 사후 학습이라는 세 가지 원칙을 고수한다. 연구실은 에이전트 구축을 위한 실습 노트북과 소스 코드를 공개하며 로컬 환경에서의 AI 활용법을 공유하고 있다.
+
+연구실에서 제공하는 강의는 스탠퍼드의 AI 에이전트 수업을 바탕으로 구성되어 있으며 에이전트 루프, 컨텍스트 관리, RAG, 도구 활용 등을 다룬다. 학습자들은 별도의 API 키 없이도 Google Colab이나 개인 컴퓨터의 Ollama를 활용해 Llama 3.1 8B 모델로 실습을 진행할 수 있다.
+
+연구실은 모델을 고정하고 하네스(harness)만 변경하여 성능을 비교하는 실험을 진행했다. 연구실 측의 측정 결과에 따르면 자체 개발한 하네스는 모델에 따라 기존 비교 대상보다 최대 28.0%p 높거나 51.6%p 낮은 정답률을 기록했다. 특히 코딩 과제에서는 높은 통과율을 보였으나 법률 문서 검색에서는 낮은 정밀도와 재현율을 나타내는 등 과제 성격에 따라 결과가 달랐다.
+
+---
+
+원문: [The Local AI Lab: 스탠퍼드 학생 연구실이 공개한, 로컬 AI 에이전트 강의와 하네스 비교 연구](https://discuss.pytorch.kr/t/the-local-ai-lab-ai/13044)

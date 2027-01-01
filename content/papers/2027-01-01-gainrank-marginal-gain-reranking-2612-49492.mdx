@@ -1,0 +1,41 @@
+---
+title: 검색 에이전트의 효율을 높이는 증분 이득 기반 재순위화 기술
+category: papers
+axis: retrieval
+format: explainer
+summary: 검색 에이전트가 이미 확인한 정보와 중복되지 않는 새로운 정보를 우선적으로 탐색하게 만드는 GainRank 기술을 소개한다. 이 방식은 에이전트의 탐색 단계를 줄이면서도 답변의 정확도를 높이는 효과가 있다.
+publishedAt: 2027-01-01T22:00:02+0900
+tags:
+- reranking
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.49492
+  title: 'GainRank: Marginal-Gain Reranking for Deep-Research Agents'
+  author: Haodong Chen
+  publishedAt: 2027-01-01T14:00:00+0900
+  words: 9787
+  image: https://arxiv.org/html/2612.49492v1/figures/tpl/ielab.png
+paper:
+  arxivId: '2612.49492'
+  authors:
+  - Haodong Chen
+  - Shuai Wang
+  - Shengyao Zhuang
+  - Guido Zuccon
+  - Teerapong Leelanupab
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+딥 리서치 에이전트가 정보를 수집할 때 가장 중요한 것은 기존에 방문한 문서에서 얻은 정보 외에 새로운 가치를 더해주는 증거를 찾는 것이다. 단순히 관련성이 높은 문서라도 이미 확인한 내용과 중복된다면 에이전트의 결과 슬롯을 낭비하게 되기 때문이다. 이를 해결하기 위해 저자들은 기존 방문 이력을 고려하여 아직 확인되지 않은 정보를 우선적으로 배치하는 증분 이득(marginal-gain) 재순위화 방식을 제안한다.
+
+저자들은 방문 이력을 바탕으로 후보 문서의 증분 이득을 점수화하는 콤팩트한 크로스 인코더인 GainRank를 개발했다. 이 모델은 별도의 정답지 없이 Qwen3.5-27B 모델을 활용해 생성된 관련성 및 커버리지 기반의 증분 이득 라벨로 학습되었다. 실험 결과, GainRank는 기존의 단순 관련성 재순위화 방식보다 에이전트의 탐색 단계를 줄이는 데 효과적임을 보여주었다.
+
+저자들의 주장에 따르면 GainRank는 InfoSeek-Eval에서 평균 7.0%포인트, BrowseComp-Plus에서 8.0%포인트의 정확도 향상을 기록했으며 두 벤치마크 모두에서 에이전트의 탐색 단계를 단축했다. 특히 제한된 턴 수 내에서 탐색이 이루어질 때 미방문 골드 문서를 우선적으로 노출함으로써 성능을 개선하는 것으로 분석되었다. 분석 결과 방문 이력과 증분 이득 감독 모두가 성능 향상에 기여하는 것으로 확인되었다.
+
+---
+
+원문: [GainRank: Marginal-Gain Reranking for Deep-Research Agents](https://arxiv.org/abs/2612.49492)

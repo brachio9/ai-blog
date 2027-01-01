@@ -1,0 +1,34 @@
+---
+title: 'LiveKit Agents 1.9.8 업데이트: 새로운 모델 지원과 안정성 개선'
+category: releases
+axis: voice
+format: explainer
+summary: LiveKit Agents 1.9.8 버전에서는 새로운 TTS 및 LLM 모델 지원이 추가되었으며, 기존 모델의 지원 종료에 따른 변경 사항이 포함되었다. 특히 OpenAI와 AWS 모델의 기본 설정 변경 및 안정성 개선이 주요 업데이트 내용이다.
+publishedAt: 2027-01-01T22:00:02+0900
+tags:
+- TTS
+draft: false
+source:
+  url: https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.8
+  title: livekit-agents@1.9.8
+  author: github-actions[bot]
+  publishedAt: 2027-01-01T04:42:52+0900
+  words: 790
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+이번 업데이트에서는 다양한 플랫폼의 새로운 모델과 플러그인이 추가되었다. BreezeBlue를 통한 양방향 스트리밍 음성 지원과 Mistral의 Voxtral 3.1 TTS가 새롭게 포함되었으며, OpenAI의 Realtime TTS 기능도 강화되었다. 이는 개발자들이 더 다양한 음성 합성 옵션을 선택할 수 있게 해준다.
+
+기존에 사용하던 일부 모델과 설정에는 중요한 변경 사항이 있다. AWS의 Nova Sonic 1 지원이 종료됨에 따라 Nova 2 또는 2.5 Sonic으로 전환해야 하며, Fish Audio의 s1 모델 역시 s3-pro로 업데이트가 필요하다. 또한 OpenAI의 기본 모델이 GPT-5.4로 변경되고 Hosted TTS의 기본 설정이 Realtime으로 조정되는 등 주요 서비스의 기본 동작 방식이 달라졌다.
+
+시스템 안정성 측면에서도 개선이 이루어졌다. 여러 작업이 동시에 실행될 때 로그가 섞이는 문제가 해결되었으며, 오디오 중단이나 STT 전환 시의 연결 안정성이 향상되었다. 특히 Sarvam 모델의 STT 기능과 세션 유지 기능이 개선되어 더욱 매끄러운 대화 경험을 제공한다.
+
+이번 릴리스는 전체 업데이트 내용 중 주요 변경 사항만을 요약한 것이며, 세부적인 버그 수정이나 개별 플러그인의 세부 파라미터 조정은 공식 릴리스 노트를 참조해야 한다.
+
+---
+
+원문: [livekit-agents@1.9.8](https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.8)

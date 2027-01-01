@@ -1,0 +1,32 @@
+---
+title: RTX 5090에서 테스트한 초압축 모델 Neutrino-2 성능 리포트
+category: community
+axis: agent
+format: explainer
+summary: Fermion Research가 공개한 Neutrino-2 모델을 RTX 5090 환경에서 테스트한 결과다. 2비트 미만 압축 기술을 통해 4.80GB 수준의 낮은 메모리 점유율과 높은 생성 속도를 확인했다.
+publishedAt: 2027-01-01T22:00:02+0900
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/fermion-neutrino-2-26-4b-4-80gb-2-rtx-5090-250-t-s-11-1/13083
+  title: 'Fermion Neutrino-2 (26.4B, 4.80GB 2비트 미만) RTX 5090 테스트: 250 t/s, 11.1만 토큰, 장문 반복 한계'
+  author: wkdalxpfl12
+  publishedAt: 2027-01-01T00:38:09+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/7/2/7211cf55d9f44292608b5e4f58df0e18c8e6dfc7_2_1028x534.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+파이토치 한국모임의 한 사용자가 Fermion Research에서 공개한 Neutrino-2 모델을 RTX 5090 32GB 환경에서 직접 테스트했다. 이 모델은 26.4B 파라미터를 가졌음에도 불구하고 2비트 미만 전용 형식을 사용하여 약 4.80GB의 크기로 압축된 것이 특징이다. 테스트는 표준 GGUF가 아닌 전용 런타임과 드래프트 헤드를 활용하여 진행되었다.
+
+테스트 결과, Neutrino-2는 다양한 컨텍스트 설정에서 안정적인 성능을 보여주었다. 특히 기본 4슬롯 설정에서 32k 컨텍스트 기준 약 250 t/s의 빠른 생성 속도를 기록했다. 이는 65k 컨텍스트 설정에서도 243.7 t/s 수준의 속도를 유지하며 효율적인 추론 성능을 증명했다.
+
+메모리 사용량 측면에서도 효율적인 관리가 확인되었다. 32k 컨텍스트에서 약 10.19 GiB의 VRAM을 점유했으며, 65k 컨텍스트에서도 10.41 GiB 수준으로 증가폭이 크지 않았다. 이는 모델의 압축 기술이 대규모 컨텍스트 처리 시에도 메모리 부담을 효과적으로 억제하고 있음을 보여준다.
+
+해당 테스트는 특정 사용자가 RTX 5090 하드웨어에서 직접 측정한 결과이며, 다른 모델들과의 비교를 통해 Neutrino-2의 성능 지표를 확인했다. 특히 드래프트 헤드 활성화 여부에 따른 속도 차이와 컨텍스트 길이에 따른 변화를 종합적으로 분석하여 모델의 실질적인 구동 성능을 검증했다.
+
+---
+
+원문: [Fermion Neutrino-2 (26.4B, 4.80GB 2비트 미만) RTX 5090 테스트: 250 t/s, 11.1만 토큰, 장문 반복 한계](https://discuss.pytorch.kr/t/fermion-neutrino-2-26-4b-4-80gb-2-rtx-5090-250-t-s-11-1/13083)
