@@ -1,0 +1,38 @@
+---
+title: 래블업이 공개한 확산 언어 모델 미르(MIR-11B)의 특징
+category: community
+axis: serving
+format: explainer
+summary: 래블업이 국내 최초로 처음부터 학습한 확산 언어 모델(dLLM)인 미르(MIR-11B) 연구용 프리뷰 2종을 공개했다. 이 모델은 기존의 자기회귀 방식과 달리 빈칸을 동시에 채우는 방식을 사용하여 추론 효율을 높이는 데 목적이 있다.
+publishedAt: 2027-01-02T22:00:01+0900
+tags:
+- vLLM
+- quantization
+- speculative decoding
+- DPO
+- SFT
+- KMMLU
+- HAE-RAE
+draft: false
+source:
+  url: https://discuss.pytorch.kr/t/11-9b-mir-11b-2/13074
+  title: 래블업, 처음부터 학습한 11.9B 확산 언어 모델 미르(MIR-11B) 연구용 프리뷰 2종 공개
+  author: 9bow
+  publishedAt: 2026-12-31T15:30:06+0900
+  image: https://discuss.pytorch.kr/uploads/default/optimized/3X/4/7/4761766416d912457933ca4e7279f8e663906c04_2_1028x692.jpeg
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: mid
+  crossSources: 1
+---
+
+래블업은 약 119억 개의 파라미터를 가진 확산 언어 모델 미르(MIR-11B)를 공개했다. 이 모델은 기존 모델의 가중치를 재사용하지 않고 처음부터 학습되었으며, 한국어를 포함한 대규모 데이터를 학습했다. 래블업은 이 모델이 상용 서비스용이라기보다 dLLM의 학습 및 추론 과정을 연구하기 위한 기준점이라고 설명한다.
+
+미르는 답변을 블록 단위로 나누어 빈칸을 동시에 채우는 블록 확산 방식을 사용한다. 래블업의 측정 결과에 따르면, 자기 추측 디코딩 방식을 사용할 때 코드 생성에서 3.4배, 대화에서 1.8배 빠른 속도를 기록했다. 다만 검증 없이 확산만으로 생성할 경우 속도 향상은 미미하며 정답 수도 줄어드는 것으로 나타났다.
+
+현재 공개된 모델은 연구용 프리뷰로, 한국어 지식 평가나 안전성 학습이 충분히 이루어지지 않은 상태다. 따라서 실제 서비스에 바로 적용하기보다는 dLLM 연구나 추론 최적화에 관심 있는 사용자들에게 유용한 참고 자료가 될 것이다. 모델을 제대로 실행하기 위해서는 데이터센터용 GPU가 필요하다.
+
+---
+
+원문: [래블업, 처음부터 학습한 11.9B 확산 언어 모델 미르(MIR-11B) 연구용 프리뷰 2종 공개](https://discuss.pytorch.kr/t/11-9b-mir-11b-2/13074)

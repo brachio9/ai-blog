@@ -1,0 +1,38 @@
+---
+title: 언어 모델의 내부 작동 원리를 체계적으로 분석하는 CIMA 툴킷
+category: papers
+axis: domain
+format: explainer
+summary: 언어 모델의 메커니즘을 분석할 때 발생하는 파편화된 실험 단계를 하나로 통합한 오픈소스 툴킷 CIMA가 공개되었다. 이 도구는 회로 발견부터 인과적 검증까지 전 과정을 체계적으로 관리하며 연구의 재현성을 높인다.
+publishedAt: 2027-01-02T22:00:01+0900
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.49266
+  title: 'CIMA: Toolkit for Circuit Investigation and Model Analysis'
+  author: Nura Aljaafari
+  publishedAt: 2027-01-01T14:00:00+0900
+  words: 6354
+  image: https://arxiv.org/html/2612.49266v1/figures/github-mark.png
+paper:
+  arxivId: '2612.49266'
+  authors:
+  - Nura Aljaafari
+  - Andr\'e Freitas
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 2
+---
+
+기존의 언어 모델 기계론적 분석은 작업 구축, 회로 발견, 인과적 검증, 표현 분석이 각각 독립적으로 이루어지는 한계가 있었다. 이로 인해 서로 다른 실험 결과를 체계적으로 비교하거나 연구 결과를 재현하는 데 어려움이 따랐다. CIMA는 이러한 단계들을 하나의 실험 워크플로우로 통합하여 연구자가 일관된 환경에서 분석을 수행할 수 있도록 돕는다.
+
+CIMA는 사용자가 대비적 프롬프트를 생성하거나 가져와 모델에 맞게 필터링할 수 있는 기능을 제공한다. 또한 8가지 방법으로 후보 회로를 발견하고, 벤치마크 지표, 참조 회로, 가설 테스트 및 4가지 절제 실험을 통해 이를 평가할 수 있다. 저자들은 CIMA가 43개의 사전 정의된 작업과 사용자 정의 작업을 지원하며, 각 회로의 충실도와 평가 프롬프트, 설정 등을 저장하여 모델 체크포인트나 프롬프트 구성에 따른 변화를 비교할 수 있게 한다고 주장한다.
+
+구성 요소 및 표현 분석을 위해 CIMA는 직접적인 로짓 속성 분석, 로짓 렌즈, 어텐션 역할 프로파일링, 활성화 패칭, 인과 추적, 프로빙, 내재적 차원 및 헤시안 스펙트럼 등의 기법을 포함한다. 저자들은 Pythia-14M 모델을 활용한 주어-동사 일치 사례 연구를 통해, 이 워크플로우가 프롬프트 구성에 따른 회로 중첩과 검증되지 않은 충실도의 변화를 효과적으로 드러낸다고 주장한다.
+
+결과적으로 CIMA는 다양한 모델과 작업, 훈련 단계에 걸쳐 기계론적 분석을 체계적이고 재현 가능하게 수행할 수 있는 기반을 제공한다.
+
+---
+
+원문: [CIMA: Toolkit for Circuit Investigation and Model Analysis](https://arxiv.org/abs/2612.49266)

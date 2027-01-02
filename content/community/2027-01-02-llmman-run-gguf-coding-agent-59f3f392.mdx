@@ -1,0 +1,35 @@
+---
+title: 명령어 한 줄로 GGUF 모델 기반 코딩 에이전트 실행하는 llmman 도구
+category: community
+axis: serving
+format: explainer
+summary: Hugging Face의 GGUF 모델을 활용해 로컬 환경에서 코딩 에이전트를 즉시 실행할 수 있는 오픈소스 도구 llmman이 공개되었다. Rust로 작성된 이 도구는 모델 다운로드부터 서버 실행까지의 과정을 자동화한다.
+publishedAt: 2027-01-02T22:00:01+0900
+tags:
+- Claude Code
+- Codex
+- OpenCode
+- vLLM
+- SGLang
+draft: false
+source:
+  url: https://discuss.huggingface.co/t/llmman-start-a-coding-agent-on-any-gguf-from-the-hub-with-one-command/195195
+  title: 'Llmman: start a coding agent on any GGUF from the Hub with one command'
+  author: ericcurtin
+  publishedAt: 2026-12-31T23:33:28+0900
+selection:
+  axisBy: keyword
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+개발자는 Rust로 작성된 커맨드라인 도구 llmman을 통해 Hugging Face 허브의 GGUF 모델을 사용하여 코딩 에이전트를 실행할 수 있다. 사용자는 `llmman launch` 명령어를 통해 자신의 메모리 용량에 맞는 모델을 선택할 수 있으며, 도구는 해당 모델에 맞는 llama.cpp 릴리스를 찾아 서버를 구동한다.
+
+llmman은 모델을 수정하지 않고 그대로 서빙하며, 특정 리비전을 고정하거나 실행 전 파일을 스캔하여 잠재적인 위험 요소를 확인하는 기능을 제공한다. 또한 네트워크 연결이 제한된 환경을 위해 모델을 자체 컨테이너 레지스트리로 전송하는 기능도 포함하고 있다.
+
+이 도구는 Linux, macOS, Windows를 모두 지원하며 Claude Code나 Codex와 같은 에이전트들을 지원한다. 개발자는 현재 허브 모델 중 로드가 실패하거나 에이전트와 호환성이 떨어지는 사례를 수집하고 있으며, 오픈소스 기여를 환영한다는 입장을 밝혔다.
+
+---
+
+원문: [Llmman: start a coding agent on any GGUF from the Hub with one command](https://discuss.huggingface.co/t/llmman-start-a-coding-agent-on-any-gguf-from-the-hub-with-one-command/195195)

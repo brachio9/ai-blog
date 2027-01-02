@@ -1,0 +1,41 @@
+---
+title: GUI 조작 성능을 극대화한 40억 파라미터 규모의 가벼운 시각 언어 모델
+category: papers
+axis: serving
+format: explainer
+summary: Qwen3.5-4B를 기반으로 한 Manina-4B-HD-2.0은 GUI 환경에서 정확한 좌표를 찾아내는 그라운딩 성능에 최적화된 모델이다. 별도의 추가 헤드 없이 순수하게 모델 자체의 성능을 활용하며, 다양한 양자화 환경에서도 원활하게 작동하도록 설계되었다.
+publishedAt: 2027-01-02T22:00:01+0900
+tags:
+- quantization
+- fine-tuning
+- GRPO
+- SFT
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.49343
+  title: 'Manina-4B-HD-2.0: Pure Native GUI Grounding with Coordinate GRPO and Foveated Refinement'
+  author: Henry Yuan
+  publishedAt: 2027-01-01T14:00:00+0900
+  words: 4915
+paper:
+  arxivId: '2612.49343'
+  authors:
+  - Henry Yuan
+selection:
+  axisBy: llm
+  axisConfidence: high
+  band: high
+  crossSources: 1
+---
+
+기존의 시각 언어 모델들은 특정 공간 정보를 읽어내기 위해 별도의 헤드를 추가하는 방식을 사용했지만, 이는 양자화나 다양한 플랫폼 배포에서 호환성 문제를 일으키는 원인이 되었다. Manina-4B-HD-2.0은 이러한 문제를 해결하기 위해 별도의 구조 변경 없이 모델 자체의 성능을 활용하는 순수 네이티브 방식을 채택했다.
+
+이 모델은 다중 스케일 학습과 좌표 기반의 정책 최적화 기법을 적용하여 GUI 요소의 위치를 정확하게 파악한다. 특히 해상도와 신뢰도에 따라 조절되는 이중 통과 정밀화 과정을 통해 화면상의 좌표를 더욱 정교하게 추출하며, 이는 실제 사용자 인터페이스 조작에서 중요한 역할을 한다.
+
+저자들의 주장에 따르면, 이 모델은 OSWorld-G-Refined와 ScreenSpot-v2 등 주요 벤치마크에서 뛰어난 성능을 보여주었다. 특히 llama.cpp의 Q4_K_M 양자화 환경에서도 높은 정확도를 유지하며 실제 배포 환경에서의 실용성을 입증했다.
+
+연구팀은 모델의 활용성을 높이기 위해 다양한 양자화 포맷을 지원하며, Ollama나 LM Studio와 같은 대중적인 도구에서도 바로 사용할 수 있도록 배포했다. 이는 고성능 GUI 그라운딩 모델을 가벼운 리소스 환경에서도 효율적으로 구동할 수 있음을 의미한다.
+
+---
+
+원문: [Manina-4B-HD-2.0: Pure Native GUI Grounding with Coordinate GRPO and Foveated Refinement](https://arxiv.org/abs/2612.49343)

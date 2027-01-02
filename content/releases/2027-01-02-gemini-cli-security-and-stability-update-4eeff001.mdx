@@ -1,0 +1,30 @@
+---
+title: Gemini CLI 보안 및 실행 안정성 강화 업데이트
+category: releases
+axis: vibe-coding
+format: explainer
+summary: Gemini CLI의 최신 업데이트는 보안 강화와 실행 안정성에 집중했다. 워크스페이스 신뢰 확인 프로세스가 개선되었으며, 샌드박스 및 서브에이전트 실행의 안정성이 대폭 강화되었다.
+publishedAt: 2027-01-02T22:00:01+0900
+draft: false
+source:
+  url: https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb
+  title: Release v0.76.0-nightly.20261230.g4b0312ccb
+  author: gemini-cli-robot
+  publishedAt: 2026-12-31T09:15:33+0900
+  words: 230
+selection:
+  axisBy: source
+  axisConfidence: high
+  band: low
+  crossSources: 1
+---
+
+이번 업데이트에서 가장 눈에 띄는 변화는 보안 및 권한 관리의 강화다. IDE 신뢰 확인 프로세스가 워크스페이스 평가보다 먼저 실행되도록 동기화되었으며, 워크스페이스 외부의 쉘 파일 읽기 시 사용자 확인을 거치도록 개선되었다. 이는 개발 환경에서 의도치 않은 파일 접근을 방지하는 데 중요한 역할을 한다.
+
+실행 환경의 안정성 또한 대폭 개선되었다. 로컬 서브에이전트 실행 시 실패에 대한 피드백이 강화되었고, 헤드리스 환경에서 실행 계획 모드가 의도치 않게 실행되는 현상을 방지하는 로직이 추가되었다. 또한 프로젝트 샌드박스 파일에 폴더 신뢰 권한을 적용하고 실행 기본값을 조정하여 더 안전한 실행 환경을 제공한다.
+
+기타 내부적인 개선 사항으로는 빌드 프로세스에서 번들 폴더를 정리하는 로직이 추가되었으며, CI 워크플로우의 컨텍스트 검증과 권한 관리가 강화되었다. 이번 업데이트는 전체 변경 사항 중 일부 핵심적인 개선 사항만을 요약한 것이며, 상세한 변경 내역은 공식 릴리즈 노트를 참조해야 한다.
+
+---
+
+원문: [Release v0.76.0-nightly.20261230.g4b0312ccb](https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb)

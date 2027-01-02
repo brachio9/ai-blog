@@ -1,0 +1,39 @@
+---
+title: AI 에이전트의 규제 준수를 위한 검증 가능한 데이터베이스, ZizkaDB
+category: papers
+axis: domain
+format: explainer
+summary: AI 에이전트 운영 시 필수적인 기록 유지, 데이터 삭제, 접근 제어 및 감사 기능을 제공하는 ZizkaDB의 성능을 검증한 연구다. 저자들은 실제 소프트웨어를 활용한 11가지 실험을 통해 규제 준수 요구사항에 대한 대응 능력을 확인했다.
+publishedAt: 2027-01-02T22:00:01+0900
+tags:
+- EU AI Act
+- GDPR
+draft: false
+source:
+  url: https://arxiv.org/abs/2612.49247
+  title: 'An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR'
+  author: Mir Arshad Ali Talpur
+  publishedAt: 2027-01-01T14:00:00+0900
+  words: 7522
+paper:
+  arxivId: '2612.49247'
+  authors:
+  - Mir Arshad Ali Talpur
+selection:
+  axisBy: llm
+  axisConfidence: low
+  band: high
+  crossSources: 1
+---
+
+AI 에이전트가 규제 대상 업무에 투입될 때는 EU AI Act, DORA, GDPR 등 다양한 법적 요구사항을 준수해야 한다. 조직은 에이전트의 활동을 자동으로 기록하고 조작이나 삭제를 방지해야 하며, 개인정보 삭제 요청에 대응하고 인간이 에이전트를 통제할 수 있는 환경을 보장해야 한다. 본 논문은 이러한 의무 사항을 충족하기 위해 설계된 에이전트 전용 준수 데이터베이스인 ZizkaDB의 핵심 기능을 평가한다.
+
+저자들은 17가지의 데이터베이스 수정 시나리오를 바탕으로 검증 실험을 수행했다. 실험 결과, 서버 자체 체크는 7가지, 오프라인 검증기는 9가지, 감사용 추출 데이터를 활용한 오프라인 검증기는 15가지의 공격을 탐지했다. 또한 데이터 삭제 시 행, 인덱스, 벡터, 캐시, 로그 등에서 데이터가 제거되는 과정을 정량적으로 측정했으며, 에이전트 중단 명령 시 50회의 시도 중 50회 모두 추가 동작이 중단되었음을 확인했다.
+
+성능 측면에서 저자들은 1,000만 건의 이벤트를 포함한 기록을 189초 이내에 58MB의 메모리로 오프라인 검증할 수 있다고 주장한다. 연구 과정에서 발견된 5가지 결함은 논문 발표 전 모두 수정되었으며, 특히 DORA 최종 보고서용 사건 시계 지연 문제와 삭제된 이벤트가 숨겨진 경우를 감지하지 못하는 문제를 해결했다.
+
+연구팀은 기존의 널리 쓰이는 관측 플랫폼인 Arize Phoenix와 Langfuse가 수정되거나 삭제된 트레이스를 보고하지 않으며, 기록을 독립적으로 검증할 수 있는 수단을 제공하지 않는다는 점을 지적했다. 논문은 검증된 소프트웨어와 원시 데이터를 공개하여 연구의 투명성을 확보했다.
+
+---
+
+원문: [An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR](https://arxiv.org/abs/2612.49247)
